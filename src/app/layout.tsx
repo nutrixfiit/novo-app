@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Criado com a Lasy",
-  description: "Projeto criado com Lasy AI",
+  title: "NutriX | Nutrição personalizada",
+  description: "Plano alimentar personalizado de 6 dias, com contas conferidas, substituições e a assistente Luna. R$ 19,90/mês.",
 };
 
 export default function RootLayout({
