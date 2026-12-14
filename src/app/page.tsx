@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fraunces } from "next/font/google";
+import "@fontsource/inter/800.css";
 import {
   Activity,
   BadgeCheck,
@@ -30,7 +30,6 @@ import {
   X,
 } from "lucide-react";
 
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 
 const PRECO = "19,90";
 const PRECO_DIA = "0,67";
@@ -431,7 +430,7 @@ function CelulaComparativo({ v }: { v: Celula }) {
 
 export default function Inicio() {
   return (
-    <div className={`${serif.variable} min-h-screen bg-[#f7f6f2] text-zinc-900`}>
+    <div className={`min-h-screen bg-[#f7f6f2] text-zinc-900`}>
       {/* Navegação */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto mt-3 flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-zinc-950/70 px-5 text-white shadow-lg shadow-black/20 backdrop-blur-xl sm:mx-auto mx-3">
@@ -479,9 +478,9 @@ export default function Inicio() {
               <Selo>
                 <Sparkles className="h-3.5 w-3.5" aria-hidden /> Nutrição personalizada com inteligência
               </Selo>
-              <h1 className="mt-7 font-[family-name:var(--font-serif)] text-5xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="mt-7 font-[family-name:var(--font-inter)] font-bold text-5xl leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
                 Sua dieta, feita sob medida.{" "}
-                <span className="bg-gradient-to-r from-emerald-300 via-lime-200 to-emerald-400 bg-clip-text italic text-transparent">
+                <span className="bg-gradient-to-r from-emerald-300 via-lime-200 to-emerald-400 bg-clip-text text-transparent">
                   Com as contas certas.
                 </span>
               </h1>
@@ -518,7 +517,7 @@ export default function Inicio() {
             <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 lg:grid-cols-4">
               {numeros.map((n) => (
                 <div key={n.rotulo} className="px-2 text-center lg:border-l lg:border-white/10 lg:first:border-l-0">
-                  <dt className="font-[family-name:var(--font-serif)] text-4xl text-white sm:text-5xl">{n.valor}</dt>
+                  <dt className="font-[family-name:var(--font-inter)] font-bold text-4xl text-white sm:text-5xl">{n.valor}</dt>
                   <dd className="mt-2 text-sm text-zinc-400">{n.rotulo}</dd>
                 </div>
               ))}
@@ -531,7 +530,7 @@ export default function Inicio() {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <SeloClaro>O problema</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Dieta pronta da internet não foi feita para você.
               </h2>
             </div>
@@ -560,7 +559,7 @@ export default function Inicio() {
                 <Selo>
                   <Stethoscope className="h-3.5 w-3.5" aria-hidden /> Acompanhamento profissional
                 </Selo>
-                <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                   Todo plano passa pelas mãos de um nutricionista.
                 </h2>
                 <p className="mt-6 text-lg leading-relaxed text-zinc-300">
@@ -594,7 +593,7 @@ export default function Inicio() {
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
             <div className="max-w-2xl">
               <SeloClaro>Como funciona</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Do questionário ao prato em quatro passos.
               </h2>
             </div>
@@ -605,7 +604,7 @@ export default function Inicio() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-950 text-emerald-400">
                       <Icone className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="font-[family-name:var(--font-serif)] text-5xl text-zinc-200">0{i + 1}</span>
+                    <span className="font-[family-name:var(--font-inter)] font-bold text-5xl text-zinc-200">0{i + 1}</span>
                   </div>
                   <h3 className="mt-6 text-xl font-semibold">{titulo}</h3>
                   <p className="mt-3 leading-relaxed text-zinc-600">{texto}</p>
@@ -621,7 +620,7 @@ export default function Inicio() {
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <Selo>O método NutriX</Selo>
-                <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                   Ciência da nutrição, aplicada aos seus números.
                 </h2>
                 <p className="mt-6 text-lg leading-relaxed text-zinc-400">
@@ -679,7 +678,7 @@ export default function Inicio() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <SeloClaro>Seu cardápio</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Seis dias de comida de verdade.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-zinc-600">
@@ -694,7 +693,7 @@ export default function Inicio() {
             {dias.map(({ dia, refeicoes, livre }) => (
               <div key={dia} className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-serif)] text-2xl">{dia}</span>
+                  <span className="font-[family-name:var(--font-inter)] font-bold text-2xl">{dia}</span>
                   <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-500">4 refeições · 2 opções</span>
                 </div>
                 <ul className="mt-5 space-y-3">
@@ -734,7 +733,7 @@ export default function Inicio() {
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
             <div className="mx-auto max-w-3xl text-center">
               <SeloClaro>Nossos compromissos</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Regras que o seu plano nunca quebra.
               </h2>
             </div>
@@ -760,7 +759,7 @@ export default function Inicio() {
               <Selo>
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden /> Assistente 24h
               </Selo>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Conheça a Luna. Ela está com você em cada refeição.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-zinc-400">
@@ -812,7 +811,7 @@ export default function Inicio() {
             </div>
             <div className="order-1 lg:order-2">
               <SeloClaro>Acompanhamento contínuo</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 O peso oscila. O seu plano não entra em pânico.
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -841,7 +840,7 @@ export default function Inicio() {
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
               <div>
                 <SeloClaro>Para quem é</SeloClaro>
-                <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                   Um plano para cada objetivo.
                 </h2>
                 <p className="mt-6 text-lg leading-relaxed text-zinc-600">
@@ -868,7 +867,7 @@ export default function Inicio() {
         <section className="mx-auto max-w-5xl px-5 py-24 lg:py-32">
           <div className="text-center">
             <SeloClaro>Comparativo</SeloClaro>
-            <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+            <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
               Por que a NutriX é diferente.
             </h2>
           </div>
@@ -931,7 +930,7 @@ export default function Inicio() {
           <div className="relative mx-auto max-w-6xl px-5 py-24 lg:py-32">
             <div className="mx-auto max-w-2xl text-center">
               <Selo>Assinatura</Selo>
-              <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
                 Tudo isso por menos de {"R$\u00a0" + PRECO_DIA} por dia.
               </h2>
             </div>
@@ -943,7 +942,7 @@ export default function Inicio() {
                 </div>
                 <p className="mt-6 flex items-baseline gap-2">
                   <span className="text-lg text-zinc-400">R$</span>
-                  <span className="font-[family-name:var(--font-serif)] text-7xl">{PRECO}</span>
+                  <span className="font-[family-name:var(--font-inter)] font-bold text-7xl">{PRECO}</span>
                   <span className="text-zinc-400">/mês</span>
                 </p>
                 <p className="mt-2 text-sm text-zinc-400">Cobrança automática no cartão. Cancele quando quiser.</p>
@@ -975,7 +974,7 @@ export default function Inicio() {
         <section className="mx-auto max-w-3xl px-5 py-24 lg:py-32">
           <div className="text-center">
             <SeloClaro>Dúvidas</SeloClaro>
-            <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+            <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
               Perguntas frequentes.
             </h2>
           </div>
@@ -998,7 +997,7 @@ export default function Inicio() {
         <section className="px-5 pb-24">
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-emerald-600 via-emerald-700 to-zinc-950 px-8 py-16 text-center text-white sm:px-16 sm:py-24">
             <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-lime-300/20 blur-3xl" />
-            <h2 className="relative mx-auto max-w-3xl font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-6xl">
+            <h2 className="relative mx-auto max-w-3xl font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-6xl">
               Comece hoje a comer do seu jeito, com método.
             </h2>
             <p className="relative mx-auto mt-6 max-w-xl text-lg text-emerald-50/80">
