@@ -1,7 +1,7 @@
 -- NutriX: esquema inicial
 -- Princípio: valores nutricionais vêm só da tabela `alimentos` (TACO/TBCA/rótulo); planos guardam ids + gramas.
 
-create extension if not exists unaccent;
+create extension if not exists unaccent with schema extensions;
 
 -- Tipos ---------------------------------------------------------------------
 create type public.sexo as enum ('masculino', 'feminino');
@@ -79,6 +79,7 @@ create table public.alimentos (
 );
 create index alimentos_tags_idx on public.alimentos using gin (tags);
 create index alimentos_nome_idx on public.alimentos (lower(nome));
+create index on public.alimentos (user_id);
 
 create table public.medidas_caseiras (
   id bigint generated always as identity primary key,
@@ -101,6 +102,7 @@ create table public.alimentos_rejeitados (
   check (alimento_id is not null or termo is not null or tag is not null)
 );
 create index on public.alimentos_rejeitados (user_id);
+create index on public.alimentos_rejeitados (alimento_id);
 
 -- Metas calculadas (histórico) ------------------------------------------------
 create table public.metas (
@@ -117,6 +119,8 @@ create table public.metas (
   created_at timestamptz not null default now()
 );
 create unique index metas_uma_vigente on public.metas (user_id) where vigente;
+create index on public.metas (user_id);
+create index on public.metas (anamnese_id);
 
 -- Planos alimentares ----------------------------------------------------------
 create table public.planos (
@@ -131,6 +135,8 @@ create table public.planos (
   arquivado_em timestamptz
 );
 create unique index planos_um_ativo on public.planos (user_id) where status = 'ativo';
+create index on public.planos (user_id);
+create index on public.planos (meta_id);
 
 -- Acompanhamento --------------------------------------------------------------
 create table public.avaliacoes (
@@ -155,6 +161,9 @@ create table public.adaptacoes (
   decisao jsonb not null,
   created_at timestamptz not null default now()
 );
+create index on public.adaptacoes (user_id);
+create index on public.adaptacoes (meta_anterior_id);
+create index on public.adaptacoes (meta_nova_id);
 
 create table public.substituicoes (
   id uuid primary key default gen_random_uuid(),
@@ -171,6 +180,9 @@ create table public.substituicoes (
   created_at timestamptz not null default now()
 );
 create index on public.substituicoes (user_id, created_at desc);
+create index on public.substituicoes (plano_id);
+create index on public.substituicoes (alimento_original_id);
+create index on public.substituicoes (alimento_novo_id);
 
 -- Luna ------------------------------------------------------------------------
 create table public.luna_mensagens (
@@ -224,3 +236,5 @@ create policy "avaliacoes: inserir" on public.avaliacoes for insert to authentic
 
 create policy "substituicoes: ler" on public.substituicoes for select to authenticated using (user_id = (select auth.uid()));
 create policy "luna: ler" on public.luna_mensagens for select to authenticated using (user_id = (select auth.uid()));
+
+revoke execute on function public.criar_profile() from public, anon, authenticated;
