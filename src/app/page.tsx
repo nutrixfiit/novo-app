@@ -202,7 +202,8 @@ const incluso = [
   "Modo de preparo e foto de cada prato",
   "Substituições inteligentes",
   "Luna, assistente disponível 24 horas",
-  "Ajustes conforme sua evolução e histórico completo",
+  "Acompanhamento semanal com ajustes conforme sua evolução",
+  "Histórico completo de peso, medidas e planos",
 ];
 
 const perguntas = [
@@ -345,7 +346,7 @@ function MockupPlano() {
         <p className="mt-3 text-center text-[10px] text-zinc-500">Exemplo ilustrativo da tela do plano</p>
       </div>
 
-      <div className="absolute -left-10 top-36 hidden rounded-2xl border border-white/10 bg-zinc-900/90 px-4 py-3 shadow-xl backdrop-blur sm:block">
+      <div className="absolute -left-10 -bottom-14 hidden rounded-2xl border border-white/10 bg-zinc-900/90 px-4 py-3 shadow-xl backdrop-blur sm:block">
         <p className="text-[10px] uppercase tracking-widest text-zinc-500">Meta do dia</p>
         <p className="text-sm font-semibold text-white">1.850 kcal · 2,4 L de água</p>
       </div>
@@ -430,8 +431,9 @@ export default function Inicio() {
       {/* Navegação */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto mt-3 flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-zinc-950/70 px-5 text-white shadow-lg shadow-black/20 backdrop-blur-xl sm:mx-auto mx-3">
-          <Link href="/" className="text-lg font-semibold tracking-tight">
-            Nutri<span className="text-emerald-400">X</span>
+          <Link href="/" aria-label="NutriX, página inicial" className="flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-6 w-auto sm:h-7" />
           </Link>
           <nav className="flex items-center gap-1 text-sm">
             <a href="#metodo" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
@@ -496,7 +498,7 @@ export default function Inicio() {
                 </a>
               </div>
               <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-400">
-                {["Sem fidelidade", "Dados no Brasil, conforme a LGPD", "Base de alimentos TACO"].map((t) => (
+                {["Acompanhamento semanal", "Sem fidelidade", "Dados no Brasil, conforme a LGPD", "Base de alimentos TACO"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-emerald-400" aria-hidden /> {t}
                   </li>
@@ -766,7 +768,7 @@ export default function Inicio() {
               <p className="mt-3 text-center text-[11px] text-zinc-400">Gráfico ilustrativo</p>
             </div>
             <div className="order-1 lg:order-2">
-              <SeloClaro>Acompanhamento</SeloClaro>
+              <SeloClaro>Acompanhamento contínuo</SeloClaro>
               <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
                 O peso oscila. O seu plano não entra em pânico.
               </h2>
@@ -833,7 +835,7 @@ export default function Inicio() {
                 <tr className="border-b border-zinc-200">
                   <th className="p-5 text-left font-medium text-zinc-500">Recurso</th>
                   <th className="bg-zinc-950 p-5 text-center font-semibold text-white">
-                    Nutri<span className="text-emerald-400">X</span>
+                    <span className="tracking-[0.2em]">NUTRIX</span>
                   </th>
                   <th className="p-5 text-center font-medium text-zinc-500">Dieta da internet</th>
                   <th className="p-5 text-center font-medium text-zinc-500">Planilha por conta própria</th>
@@ -972,9 +974,8 @@ export default function Inicio() {
       <footer className="bg-zinc-950 text-zinc-400">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <p className="text-xl font-semibold text-white">
-              Nutri<span className="text-emerald-400">X</span>
-            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-8 w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               Nutrição personalizada com cálculos reconhecidos e valores da Tabela Brasileira de Composição de Alimentos.
             </p>
