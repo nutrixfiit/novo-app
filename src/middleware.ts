@@ -1,0 +1,38 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+
+// Renova a sessão do Supabase e protege a área do assinante.
+export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (lista) => {
+          lista.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          lista.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        },
+      },
+    },
+  );
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const protegida = request.nextUrl.pathname.startsWith("/app") || request.nextUrl.pathname.startsWith("/assinar");
+  if (protegida && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/entrar";
+    url.searchParams.set("depois", request.nextUrl.pathname);
+    return NextResponse.redirect(url);
+  }
+  return response;
+}
+
+export const config = {
+  matcher: ["/app/:path*", "/assinar/:path*", "/entrar", "/auth/:path*"],
+};
