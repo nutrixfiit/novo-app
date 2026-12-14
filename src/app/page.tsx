@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Fraunces } from "next/font/google";
 import {
   Activity,
+  BadgeCheck,
+  Stethoscope,
   ArrowRight,
   Ban,
   Calculator,
@@ -61,7 +63,7 @@ const passos = [
     icone: Utensils,
     titulo: "Você recebe o cardápio",
     texto:
-      "6 dias de refeições, cada uma com 2 opções equivalentes, quantidades em gramas e em medidas caseiras, modo de preparo e foto do prato.",
+      "6 dias de refeições revisadas por nutricionista, cada uma com 2 opções equivalentes, quantidades em gramas e em medidas caseiras, modo de preparo e foto do prato.",
   },
   {
     icone: LineChart,
@@ -167,9 +169,9 @@ const regras = [
   },
   {
     icone: HeartPulse,
-    titulo: "Responsabilidade em primeiro lugar",
+    titulo: "Revisão de nutricionista em todo plano",
     texto:
-      "A NutriX não faz diagnóstico nem promete resultados. Em caso de doença, gestação ou sintomas, orientamos você a procurar um profissional de saúde.",
+      "Todo plano é revisado por um nutricionista antes de chegar até você. A NutriX não faz diagnóstico nem promete resultados, e em caso de doença ou gestação orientamos um atendimento individual.",
   },
 ];
 
@@ -185,6 +187,7 @@ const objetivos = [
 
 type Celula = boolean | "parcial";
 const comparativo: { item: string; nutrix: Celula; internet: Celula; planilha: Celula }[] = [
+  { item: "Plano revisado por nutricionista", nutrix: true, internet: false, planilha: false },
   { item: "Calculado para o seu corpo e objetivo", nutrix: true, internet: false, planilha: "parcial" },
   { item: "Respeita o que você não come", nutrix: true, internet: false, planilha: "parcial" },
   { item: "Valores conferidos pela tabela TACO", nutrix: true, internet: false, planilha: "parcial" },
@@ -195,6 +198,7 @@ const comparativo: { item: string; nutrix: Celula; internet: Celula; planilha: C
 ];
 
 const incluso = [
+  "Todo plano revisado por nutricionista",
   "Questionário completo e cálculo das suas metas",
   "Plano alimentar personalizado de 6 dias",
   "2 opções equivalentes em cada refeição",
@@ -208,8 +212,8 @@ const incluso = [
 
 const perguntas = [
   {
-    p: "A NutriX substitui o nutricionista?",
-    r: "Não. A NutriX é uma ferramenta de apoio para organizar sua alimentação com base em cálculos reconhecidos. Em caso de doenças, gestação, uso de medicamentos ou qualquer necessidade clínica, procure um nutricionista ou médico.",
+    p: "Tem nutricionista acompanhando o meu plano?",
+    r: "Sim. Todo plano montado pela NutriX é revisado por um nutricionista antes de ser liberado para você, e cada novo ajuste passa pela mesma revisão. Para doenças, gestação ou uso de medicamentos, recomendamos também uma consulta individual.",
   },
   {
     p: "Como as calorias e os macros são calculados?",
@@ -483,7 +487,8 @@ export default function Inicio() {
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-300">
                 A NutriX calcula suas metas a partir do seu corpo, objetivo e rotina e monta um cardápio de 6 dias com
-                comida de verdade, do jeito que você gosta. Cada grama é conferida na tabela brasileira de alimentos.
+                comida de verdade, do jeito que você gosta. Cada grama é conferida na tabela brasileira de alimentos e
+                todo plano é revisado por um nutricionista.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
@@ -498,7 +503,7 @@ export default function Inicio() {
                 </a>
               </div>
               <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-400">
-                {["Acompanhamento semanal", "Sem fidelidade", "Dados no Brasil, conforme a LGPD", "Base de alimentos TACO"].map((t) => (
+                {["Plano revisado por nutricionista", "Acompanhamento semanal", "Sem fidelidade", "Dados no Brasil, conforme a LGPD", "Base de alimentos TACO"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-emerald-400" aria-hidden /> {t}
                   </li>
@@ -542,6 +547,44 @@ export default function Inicio() {
               <p className="font-medium text-zinc-900">
                 Simples por fora, criteriosa por dentro.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Acompanhamento profissional */}
+        <section className="px-5 pb-24 lg:pb-32">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-zinc-950 px-8 py-14 text-white sm:px-14 lg:py-20">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-500/25 blur-[100px]" />
+            <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+              <div>
+                <Selo>
+                  <Stethoscope className="h-3.5 w-3.5" aria-hidden /> Acompanhamento profissional
+                </Selo>
+                <h2 className="mt-6 font-[family-name:var(--font-serif)] text-4xl leading-tight tracking-tight sm:text-5xl">
+                  Todo plano passa pelas mãos de um nutricionista.
+                </h2>
+                <p className="mt-6 text-lg leading-relaxed text-zinc-300">
+                  A tecnologia faz o trabalho pesado e um profissional revisa o resultado. Nenhum cardápio é liberado
+                  sem essa revisão, e cada ajuste da sua dieta passa pelo mesmo cuidado.
+                </p>
+              </div>
+              <ol className="grid gap-4">
+                {[
+                  { icone: Sparkles, t: "A inteligência artificial monta", d: "Combinações variadas com os alimentos que você gosta e aceita." },
+                  { icone: Calculator, t: "O motor de cálculo confere", d: "Calorias, macros, equivalência das opções e restrições pela tabela TACO." },
+                  { icone: BadgeCheck, t: "O nutricionista revisa e aprova", d: "Só depois disso o plano chega até você, e o mesmo vale para cada ajuste." },
+                ].map(({ icone: Icone, t, d }, i) => (
+                  <li key={t} className={`flex gap-4 rounded-3xl border p-6 ${i === 2 ? "border-emerald-400/40 bg-emerald-400/10" : "border-white/10 bg-white/[0.03]"}`}>
+                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-white/5 text-emerald-300">
+                      <Icone className="h-5 w-5" aria-hidden />
+                    </span>
+                    <div>
+                      <p className="font-semibold">{t}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-zinc-400">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -617,11 +660,11 @@ export default function Inicio() {
                   <div className="flex items-start gap-4">
                     <Database className="mt-1 h-6 w-6 flex-none text-emerald-300" aria-hidden />
                     <div>
-                      <h3 className="text-lg font-semibold">A IA escolhe, o código confere</h3>
+                      <h3 className="text-lg font-semibold">A IA escolhe, o código confere, o nutricionista aprova</h3>
                       <p className="mt-2 leading-relaxed text-zinc-300">
                         A inteligência artificial monta combinações saborosas e variadas. Depois, um motor de cálculo
                         soma cada alimento pela tabela TACO, confere as metas do dia, a equivalência das opções e as suas
-                        restrições. Se algo não bate, o plano é corrigido antes de chegar até você.
+                        restrições. Por fim, um nutricionista revisa e aprova o plano antes de ele chegar até você.
                       </p>
                     </div>
                   </div>
@@ -1003,7 +1046,7 @@ export default function Inicio() {
             <p className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" aria-hidden /> Dados protegidos conforme a LGPD.
             </p>
-            <p>A NutriX não substitui o acompanhamento de um nutricionista ou médico.</p>
+            <p>Todos os planos são revisados por nutricionista. Em caso de condição clínica, procure também atendimento individual.</p>
           </div>
         </div>
       </footer>
