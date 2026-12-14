@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
   const corpo = await request.text();
   let evento: Stripe.Event;
   try {
-    evento = stripe.webhooks.constructEvent(corpo, assinatura ?? "", process.env.STRIPE_WEBHOOK_SECRET ?? "");
+    evento = stripe().webhooks.constructEvent(corpo, assinatura ?? "", process.env.STRIPE_WEBHOOK_SECRET ?? "");
   } catch {
     return NextResponse.json({ erro: "assinatura inválida" }, { status: 400 });
   }
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
         const sessao = evento.data.object;
         const subId = idDe(sessao.subscription);
         if (sessao.mode === "subscription" && subId) {
-          const sub = await stripe.subscriptions.retrieve(subId);
+          const sub = await stripe().subscriptions.retrieve(subId);
           await salvarAssinatura(sub, sessao.client_reference_id);
         }
         break;
