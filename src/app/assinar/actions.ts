@@ -15,7 +15,7 @@ export async function iniciarAssinatura() {
   const admin = criarClienteAdmin();
   const { data: atual } = await admin.from("assinaturas").select("cliente_id").eq("user_id", user.id).maybeSingle();
 
-  const sessao = await stripe.checkout.sessions.create({
+  const sessao = await stripe().checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: PRECO_MENSAL_ID, quantity: 1 }],
     client_reference_id: user.id,
@@ -43,7 +43,7 @@ export async function abrirPortal() {
   const { data } = await supabase.from("assinaturas").select("cliente_id").eq("user_id", user.id).maybeSingle();
   if (!data?.cliente_id) redirect("/assinar");
 
-  const portal = await stripe.billingPortal.sessions.create({
+  const portal = await stripe().billingPortal.sessions.create({
     customer: data.cliente_id,
     return_url: `${URL_SITE}/app`,
   });
