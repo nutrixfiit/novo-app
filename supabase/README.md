@@ -16,4 +16,4 @@ ingredientes não são detalhados na TACO.
 
 Pendente: medidas caseiras (gramas por colher, unidade, filé etc.) e produtos de rótulo como whey.
 
-Projeto Supabase: **NutriXclaude** (ref `bovvigaocfkarjuajymo`). As duas migrações foram aplicadas em 14/12/2026.
+Projeto Supabase: **NutriX** (ref `ojesgcolwdfbtebpzaqh`, região São Paulo). As duas migrações foram aplicadas em 14/12/2026.
