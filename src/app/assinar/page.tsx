@@ -30,7 +30,7 @@ export default async function Assinar({ searchParams }: { searchParams: Promise<
         )}
         <ul className="mt-8 space-y-3 text-left">
           {[
-            "Plano alimentar personalizado de 6 dias",
+            "Plano alimentar personalizado de 7 dias, de segunda a domingo",
             "Substituições ilimitadas e Luna 24h",
             "Ajustes conforme sua evolução",
             "Cancele quando quiser, sem fidelidade",

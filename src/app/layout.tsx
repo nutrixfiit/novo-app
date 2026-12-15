@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "NutriX | Nutrição personalizada",
-  description: "Plano alimentar personalizado de 6 dias, com contas conferidas, substituições e a assistente Luna. R$ 19,90/mês.",
+  description: "Plano alimentar personalizado de 7 dias, de segunda a domingo, com contas conferidas, substituições e a assistente Luna. R$ 19,90/mês.",
 };
 
 export default function RootLayout({
