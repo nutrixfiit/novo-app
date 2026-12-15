@@ -320,7 +320,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
     iniciar(async () => {
       const res = await enviarQuestionario(r);
       if (res.ok) {
-        router.push("/app?questionario=ok");
+        router.push(res.plano ? "/app?questionario=ok" : "/app?questionario=erro");
         return;
       }
       setErros(res.erros);
@@ -814,7 +814,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
               disabled={enviando}
               className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 font-semibold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60"
             >
-              {enviando ? "Enviando..." : "Enviar questionário"} <Check className="h-4 w-4" />
+              {enviando ? "Montando seu plano..." : "Enviar e montar meu plano"} <Check className="h-4 w-4" />
             </button>
           )}
         </div>

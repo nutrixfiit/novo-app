@@ -19,8 +19,8 @@ export default function CascaQuestionario({ nome }: { nome: string }) {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">Questionário inicial</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">Vamos montar seu plano.</h1>
           <p className="mt-3 text-zinc-600">
-            Leva uns 5 minutos. Com essas respostas a NutriX calcula suas metas, monta seu cardápio de 7 dias e um
-            nutricionista revisa antes de liberar.
+            Leva uns 5 minutos. Com essas respostas a NutriX calcula suas metas, monta seu cardápio de 7 dias na hora, e a
+            equipe de nutricionistas revisa o seu plano.
           </p>
         </div>
         <Formulario nomeInicial={nome} />

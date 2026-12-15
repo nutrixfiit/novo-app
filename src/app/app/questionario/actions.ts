@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { gerarPlanoDoUsuario } from "@/lib/gerador/gerar";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import {
   esquemaQuestionario,
@@ -10,7 +11,7 @@ import {
   type RespostasQuestionario,
 } from "@/lib/questionario/esquema";
 
-export type ResultadoEnvio = { ok: false; erros: Record<string, string> } | { ok: true };
+export type ResultadoEnvio = { ok: false; erros: Record<string, string> } | { ok: true; plano: boolean };
 
 export async function enviarQuestionario(respostas: RespostasQuestionario): Promise<ResultadoEnvio> {
   const supabase = await criarClienteServidor();
@@ -106,5 +107,11 @@ export async function enviarQuestionario(respostas: RespostasQuestionario): Prom
   }
 
   await supabase.from("profiles").update({ nome: q.nome }).eq("id", user.id);
-  return { ok: true };
+
+  // Monta o plano de 7 dias na hora. Se falhar, as respostas ficam salvas e o painel oferece tentar de novo.
+  const plano = await gerarPlanoDoUsuario(user.id).catch((e) => {
+    console.error("gerar plano", e);
+    return { ok: false as const, erro: "falha" };
+  });
+  return { ok: true, plano: plano.ok };
 }

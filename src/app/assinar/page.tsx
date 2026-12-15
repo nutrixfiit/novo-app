@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { PAGAMENTO_ATIVO } from "@/lib/config";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { iniciarAssinatura } from "./actions";
 
@@ -8,6 +9,8 @@ export const metadata = { title: "Assinar | NutriX" };
 
 export default async function Assinar({ searchParams }: { searchParams: Promise<{ cancelado?: string }> }) {
   const { cancelado } = await searchParams;
+  // Fase de testes: sem cobrança, segue direto para a área do usuário.
+  if (!PAGAMENTO_ATIVO) redirect("/app");
   const supabase = await criarClienteServidor();
   const { data: ativa } = await supabase.rpc("assinatura_ativa");
   if (ativa) redirect("/app");
