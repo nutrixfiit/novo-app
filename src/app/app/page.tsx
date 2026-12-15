@@ -10,19 +10,20 @@ const dataBR = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { time
 export default async function AreaDoAssinante({
   searchParams,
 }: {
-  searchParams: Promise<{ assinatura?: string }>;
+  searchParams: Promise<{ assinatura?: string; questionario?: string }>;
 }) {
-  const { assinatura: retorno } = await searchParams;
+  const { assinatura: retorno, questionario } = await searchParams;
   const supabase = await criarClienteServidor();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/entrar");
 
-  const [{ data: perfil }, { data: assinatura }, { data: ativa }] = await Promise.all([
+  const [{ data: perfil }, { data: assinatura }, { data: ativa }, { data: ultimaAnamnese }] = await Promise.all([
     supabase.from("profiles").select("nome").eq("id", user.id).maybeSingle(),
     supabase.from("assinaturas").select("status, periodo_fim, cancela_no_fim").eq("user_id", user.id).maybeSingle(),
     supabase.rpc("assinatura_ativa"),
+    supabase.from("anamneses").select("created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
 
   // Logo após o pagamento o webhook pode levar alguns segundos para chegar.
@@ -51,10 +52,28 @@ export default async function AreaDoAssinante({
         ) : (
           <section className="rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold">Seu plano alimentar</h2>
-            <p className="mt-2 text-zinc-600">
-              O questionário e a geração do seu cardápio de 7 dias chegam na próxima etapa. Você será avisado assim que
-              estiver disponível.
-            </p>
+            {questionario === "ok" && (
+              <p className="mt-3 rounded-xl bg-emerald-50 p-4 text-emerald-800">
+                Questionário recebido! Agora a NutriX calcula suas metas e monta seu plano de 7 dias, que passa pela
+                revisão do nutricionista antes de ser liberado.
+              </p>
+            )}
+            {ultimaAnamnese ? (
+              <p className="mt-2 text-zinc-600">
+                Você respondeu o questionário em {dataBR(ultimaAnamnese.created_at)}. Seu cardápio de 7 dias aparece aqui
+                assim que for aprovado.
+              </p>
+            ) : (
+              <p className="mt-2 text-zinc-600">
+                Para montar seu cardápio de 7 dias, primeiro precisamos conhecer você. Leva uns 5 minutos.
+              </p>
+            )}
+            <Link
+              href="/app/questionario"
+              className="mt-4 inline-flex rounded-full bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700"
+            >
+              {ultimaAnamnese ? "Atualizar meu questionário" : "Responder o questionário"}
+            </Link>
           </section>
         )}
 

@@ -9,6 +9,7 @@ import type {
   OpcaoRefeicao,
   PerfilRestricoes,
   PlanoAlimentar,
+  DiaPlano,
 } from "./types";
 
 export type BaseAlimentos = Map<string, Alimento>;
@@ -24,7 +25,7 @@ export const TOLERANCIAS = {
   /** Total do dia x metas. */
   diaKcalPct: 0.05,
   diaMacroPct: 0.1,
-  diasPlano: 6,
+  diasPlano: 7,
   maxRefeicoesLivres: 1,
   maxRepeticoesMesmaOpcao: 2,
 };
@@ -129,7 +130,12 @@ export function validarPlano(
   const contagemOpcoes = new Map<string, number>();
 
   if (plano.dias.length !== tol.diasPlano)
-    erros.push(`O plano deve ter ${tol.diasPlano} dias (tem ${plano.dias.length}).`);
+    erros.push(`O plano deve ter ${tol.diasPlano} dias, de segunda a domingo (tem ${plano.dias.length}).`);
+  const diasVistos = new Set(plano.dias.map((d) => d.dia));
+  for (let d = 1; d <= tol.diasPlano; d++)
+    if (!diasVistos.has(d as DiaPlano["dia"])) erros.push(`Falta o dia ${d} da semana no plano.`);
+  if (diasVistos.size !== plano.dias.length) erros.push("O plano tem dias da semana repetidos.");
+  const diaLivreEscolhido = restricoes.refeicaoLivre?.dia ?? null;
 
   for (const dia of plano.dias) {
     const porOpcao: Macros[] = [ZERO, ZERO];
@@ -140,6 +146,10 @@ export function validarPlano(
       if (ref.livre) {
         temLivre = true;
         refeicoesLivres++;
+        if (diaLivreEscolhido === null)
+          erros.push(`${local}: refeição livre incluída, mas o usuário não pediu refeição livre.`);
+        else if (dia.dia !== diaLivreEscolhido)
+          erros.push(`${local}: refeição livre no dia errado (o usuário escolheu o dia ${diaLivreEscolhido}).`);
         continue;
       }
       if (ref.opcoes.length !== 2) {
@@ -225,6 +235,8 @@ export function validarPlano(
     });
   }
 
+  if (diaLivreEscolhido !== null && refeicoesLivres === 0)
+    erros.push(`O usuário pediu refeição livre no dia ${diaLivreEscolhido}, mas o plano não tem nenhuma.`);
   if (refeicoesLivres > tol.maxRefeicoesLivres)
     erros.push(`Máximo de ${tol.maxRefeicoesLivres} refeição livre no plano (tem ${refeicoesLivres}).`);
 

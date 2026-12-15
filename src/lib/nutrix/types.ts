@@ -75,8 +75,21 @@ export interface Refeicao {
   opcoes: OpcaoRefeicao[]; // 2 opções, exceto refeição livre
 }
 
+/** 1 = segunda, 2 = terça, ..., 7 = domingo. O plano cobre a semana inteira. */
+export type DiaSemana = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export const NOMES_DIAS: Record<DiaSemana, string> = {
+  1: "Segunda",
+  2: "Terça",
+  3: "Quarta",
+  4: "Quinta",
+  5: "Sexta",
+  6: "Sábado",
+  7: "Domingo",
+};
+
 export interface DiaPlano {
-  dia: number; // 1..6
+  dia: DiaSemana; // 1 = segunda ... 7 = domingo
   refeicoes: Refeicao[];
 }
 
@@ -90,4 +103,9 @@ export interface PerfilRestricoes {
   /** Tags proibidas por alergia, intolerância ou dieta (ex.: "lactose", "carne"). */
   tagsProibidas: string[];
   usaEGostaDeWhey: boolean;
+  /**
+   * Refeição livre semanal: opcional, escolhida pelo usuário no questionário.
+   * null/ausente = sem refeição livre (os 7 dias completos).
+   */
+  refeicaoLivre?: { dia: DiaSemana } | null;
 }
