@@ -59,53 +59,59 @@ function Formulario() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-emerald-50 px-5 py-12">
-      <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          Nutri<span className="text-emerald-600">X</span>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-zinc-950 px-5 py-12 text-white">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-lime-300/10 blur-[100px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      </div>
+      <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-zinc-900/70 p-8 shadow-2xl backdrop-blur">
+        <Link href="/" aria-label="Voltar para o início" className="inline-block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-7 w-auto" />
         </Link>
-        <h1 className="mt-6 text-2xl font-bold">{modo === "entrar" ? "Entrar na sua conta" : "Criar sua conta"}</h1>
+        <h1 className="mt-8 text-2xl font-bold tracking-tight">{modo === "entrar" ? "Entrar na sua conta" : "Criar sua conta"}</h1>
 
         <form onSubmit={enviar} className="mt-6 space-y-4">
           {modo === "cadastrar" && (
             <label className="block">
-              <span className="text-sm font-medium">Nome</span>
+              <span className="text-sm font-medium text-zinc-300">Nome</span>
               <input
                 required
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-zinc-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-zinc-500 outline-none focus:border-emerald-400"
                 autoComplete="name"
               />
             </label>
           )}
           <label className="block">
-            <span className="text-sm font-medium">E-mail</span>
+            <span className="text-sm font-medium text-zinc-300">E-mail</span>
             <input
               required
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-zinc-200 px-4 py-3 outline-none focus:border-emerald-600"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-zinc-500 outline-none focus:border-emerald-400"
               autoComplete="email"
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium">Senha</span>
+            <span className="text-sm font-medium text-zinc-300">Senha</span>
             <input
               required
               type="password"
               minLength={8}
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-zinc-200 px-4 py-3 outline-none focus:border-emerald-600"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-zinc-500 outline-none focus:border-emerald-400"
               autoComplete={modo === "entrar" ? "current-password" : "new-password"}
             />
           </label>
 
           {modo === "cadastrar" && (
-            <label className="flex items-start gap-3 text-sm text-zinc-600">
-              <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-1" />
+            <label className="flex items-start gap-3 text-sm text-zinc-400">
+              <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-1 accent-emerald-400" />
               <span>
                 Autorizo a NutriX a usar meus dados pessoais e de saúde (peso, medidas, restrições) para montar e ajustar
                 meu plano alimentar, conforme a LGPD.
@@ -113,24 +119,24 @@ function Formulario() {
             </label>
           )}
 
-          {erro && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{erro}</p>}
-          {aviso && <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{aviso}</p>}
+          {erro && <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{erro}</p>}
+          {aviso && <p className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{aviso}</p>}
 
           <button
             type="submit"
             disabled={carregando}
-            className="w-full rounded-full bg-emerald-600 py-3 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="w-full rounded-full bg-emerald-400 py-3.5 font-semibold text-zinc-950 shadow-[0_0_40px_-8px] shadow-emerald-400/60 transition hover:bg-emerald-300 disabled:opacity-60"
           >
             {carregando ? "Aguarde..." : modo === "entrar" ? "Entrar" : "Criar conta"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-zinc-400">
           {modo === "entrar" ? "Ainda não tem conta?" : "Já tem conta?"}{" "}
           <button
             type="button"
             onClick={() => setModo(modo === "entrar" ? "cadastrar" : "entrar")}
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-emerald-400 hover:underline"
           >
             {modo === "entrar" ? "Criar conta" : "Entrar"}
           </button>
