@@ -15,7 +15,7 @@ export interface ContextoIA {
   favoritos?: string;
 }
 
-const MODELO = process.env.NUTRIX_MODELO_IA || "claude-opus-5-5";
+export const MODELO_IA = process.env.NUTRIX_MODELO_IA || "claude-opus-5-5";
 
 const ORIENTACAO: Record<TipoRefeicao, string> = {
   cafe: "um pão ou aveia + uma proteína leve + uma fruta",
@@ -26,8 +26,8 @@ const ORIENTACAO: Record<TipoRefeicao, string> = {
   ceia: "uma proteína leve (pode ter uma fruta)",
 };
 
-export async function escolherComIA(c: ContextoIA): Promise<Escolhas | null> {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
+/** Monta o pedido para a IA (texto + formato da resposta). Separado para poder comparar modelos. */
+export function pedidoIA(c: ContextoIA) {
   const tipos = (ESTRUTURA[c.refeicoesPorDia] ?? ESTRUTURA[5]!).map(([t]) => t);
   const permitidos = alimentosPermitidos(c.restricoes).filter((i) => i.alimento.id !== WHEY_ID);
   const lista = permitidos.map((i) => `${i.alimento.id} | ${i.nome} | ${i.categoria}`).join("\n");
@@ -73,11 +73,25 @@ A lista abaixo já exclui tudo o que a pessoa não come, não gosta, ou que é p
 Alimentos permitidos (id | nome | categoria):
 ${lista}`;
 
+  return { tipos, prompt, schema };
+}
+
+/** Lê a resposta JSON da IA e devolve as combinações por refeição. */
+export function lerRespostaIA(texto: string, tipos: TipoRefeicao[]): Escolhas | null {
+  const json = JSON.parse(texto) as { refeicoes: { tipo: TipoRefeicao; combinacoes: string[][] }[] };
+  const escolhas: Escolhas = {};
+  for (const r of json.refeicoes) if (tipos.includes(r.tipo) && r.combinacoes.length) escolhas[r.tipo] = r.combinacoes;
+  return Object.keys(escolhas).length ? escolhas : null;
+}
+
+export async function escolherComIA(c: ContextoIA): Promise<Escolhas | null> {
+  if (!process.env.ANTHROPIC_API_KEY) return null;
+  const { tipos, prompt, schema } = pedidoIA(c);
   const client = new Anthropic();
   try {
     const resposta = await client.beta.messages.create(
       {
-        model: MODELO,
+        model: MODELO_IA,
         max_tokens: 8000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
@@ -88,10 +102,7 @@ ${lista}`;
     );
     if (resposta.stop_reason === "refusal" || resposta.stop_reason === "max_tokens") return null;
     const texto = resposta.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-    const json = JSON.parse(texto) as { refeicoes: { tipo: TipoRefeicao; combinacoes: string[][] }[] };
-    const escolhas: Escolhas = {};
-    for (const r of json.refeicoes) if (tipos.includes(r.tipo) && r.combinacoes.length) escolhas[r.tipo] = r.combinacoes;
-    return Object.keys(escolhas).length ? escolhas : null;
+    return lerRespostaIA(texto, tipos);
   } catch (erro) {
     console.error("IA: falha ao escolher alimentos, usando o rodízio", erro);
     return null;
