@@ -52,7 +52,7 @@ export default async function AreaDoAssinante({
           <section className="rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold">Seu plano alimentar</h2>
             <p className="mt-2 text-zinc-600">
-              O questionário e a geração do seu cardápio de 6 dias chegam na próxima etapa. Você será avisado assim que
+              O questionário e a geração do seu cardápio de 7 dias chegam na próxima etapa. Você será avisado assim que
               estiver disponível.
             </p>
           </section>

@@ -39,7 +39,7 @@ const PRECO_DIA = "0,67";
 /* ------------------------------------------------------------------ */
 
 const numeros = [
-  { valor: "6", rotulo: "dias de cardápio completo" },
+  { valor: "7", rotulo: "dias de cardápio, de segunda a domingo" },
   { valor: "2", rotulo: "opções equivalentes por refeição" },
   { valor: "500+", rotulo: "alimentos da tabela brasileira TACO" },
   { valor: "24h", rotulo: "de suporte com a Luna" },
@@ -62,7 +62,7 @@ const passos = [
     icone: Utensils,
     titulo: "Você recebe o cardápio",
     texto:
-      "6 dias de refeições revisadas por nutricionista, cada uma com 2 opções equivalentes, quantidades em gramas e em medidas caseiras, modo de preparo e foto do prato.",
+      "7 dias de refeições, de segunda a domingo, revisadas por nutricionista, cada uma com 2 opções equivalentes, quantidades em gramas e em medidas caseiras, modo de preparo e foto do prato.",
   },
   {
     icone: LineChart,
@@ -124,14 +124,18 @@ const dias = [
   },
   {
     dia: "Sex",
-    refeicoes: ["Crepioca com queijo", "Arroz, feijão, tilápia e salada", "Mix de frutas", "Refeição livre"],
-    livre: 3,
+    refeicoes: ["Crepioca com queijo", "Arroz, feijão, tilápia e salada", "Mix de frutas", "Frango xadrez com arroz integral"],
   },
   {
     dia: "Sáb",
-    refeicoes: ["Panqueca de banana e aveia", "Strogonoff de frango leve com arroz", "Torrada com cottage", "Carne assada com abóbora"],
+    refeicoes: ["Panqueca de banana e aveia", "Strogonoff de frango leve com arroz", "Torrada com cottage", "Refeição livre (opcional)"],
+    livre: 3,
   },
-];
+  {
+    dia: "Dom",
+    refeicoes: ["Pão integral com queijo branco e fruta", "Carne assada com arroz, feijão e abóbora", "Iogurte com morango", "Caldo de legumes com frango"],
+  },
+] as { dia: string; refeicoes: string[]; livre?: number }[];
 
 const nomesRefeicao = ["Café da manhã", "Almoço", "Lanche", "Jantar"];
 
@@ -199,7 +203,8 @@ const comparativo: { item: string; nutrix: Celula; internet: Celula; planilha: C
 const incluso = [
   "Todo plano revisado por nutricionista",
   "Questionário completo e cálculo das suas metas",
-  "Plano alimentar personalizado de 6 dias",
+  "Plano alimentar personalizado de 7 dias, de segunda a domingo",
+  "Refeição livre semanal opcional, no dia que você escolher",
   "2 opções equivalentes em cada refeição",
   "Gramas, medidas caseiras e macros por refeição e por dia",
   "Modo de preparo e foto de cada prato",
@@ -232,7 +237,7 @@ const perguntas = [
   },
   {
     p: "O que é a refeição livre?",
-    r: "É uma refeição da semana em que você come o que quiser, sem cardápio. Ela é a única exceção à regra das 2 opções por refeição.",
+    r: "É opcional. No questionário você diz se quer uma refeição livre por semana e escolhe o dia. A NutriX monta o plano já contando com ela, e os outros dias seguem normalmente. Se não quiser, os 7 dias vêm completos, de segunda a domingo.",
   },
   {
     p: "Quem é a Luna?",
@@ -485,7 +490,7 @@ export default function Inicio() {
                 </span>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-300">
-                A NutriX calcula suas metas a partir do seu corpo, objetivo e rotina e monta um cardápio de 6 dias com
+                A NutriX calcula suas metas a partir do seu corpo, objetivo e rotina e monta um cardápio de 7 dias, de segunda a domingo, com
                 comida de verdade, do jeito que você gosta. Cada grama é conferida na tabela brasileira de alimentos e
                 todo plano é revisado por um nutricionista.
               </p>
@@ -673,23 +678,23 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* Cardápio de 6 dias */}
+        {/* Cardápio de 7 dias */}
         <section id="cardapio" className="scroll-mt-24 mx-auto max-w-6xl px-5 py-24 lg:py-32">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <SeloClaro>Seu cardápio</SeloClaro>
               <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Seis dias de comida de verdade.
+                Segunda a domingo, comida de verdade.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-                Refeições brasileiras, ingredientes fáceis de achar e uma refeição livre na semana. Cada refeição tem
-                duas opções equivalentes, gramas, medidas caseiras, modo de preparo e foto.
+                Seu plano cobre os 7 dias da semana, com refeições brasileiras e ingredientes fáceis de achar. Cada
+                refeição tem duas opções equivalentes, gramas, medidas caseiras, modo de preparo e foto.
               </p>
             </div>
             <p className="text-sm text-zinc-500">Exemplo ilustrativo. O seu é montado com base nas suas respostas.</p>
           </div>
 
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {dias.map(({ dia, refeicoes, livre }) => (
               <div key={dia} className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between">
@@ -709,6 +714,16 @@ export default function Inicio() {
                 </ul>
               </div>
             ))}
+            <div className="flex flex-col justify-between rounded-3xl border border-amber-200 bg-amber-50 p-6">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">Refeição livre</span>
+                <p className="mt-3 text-lg font-bold text-zinc-900">Opcional e no dia que você escolher.</p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-700">
+                  No questionário você marca se quer uma refeição livre por semana e em qual dia. A NutriX monta o plano
+                  contando com ela. Se não quiser, os 7 dias vêm completos.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -1001,7 +1016,7 @@ export default function Inicio() {
               Comece hoje a comer do seu jeito, com método.
             </h2>
             <p className="relative mx-auto mt-6 max-w-xl text-lg text-emerald-50/80">
-              Responda o questionário em poucos minutos e receba seu plano de 6 dias.
+              Responda o questionário em poucos minutos e receba seu plano de 7 dias.
             </p>
             <Link
               href="/assinar"
