@@ -27,7 +27,7 @@ const refeicao = (nome: string): Refeicao => ({
   ],
 });
 const planoBase = (): PlanoAlimentar => ({
-  dias: [1, 2, 3, 4, 5, 6].map((dia) => ({ dia, refeicoes: ["Café", "Almoço", "Lanche", "Jantar"].map(refeicao) })),
+  dias: ([1, 2, 3, 4, 5, 6, 7] as const).map((dia) => ({ dia, refeicoes: ["Café", "Almoço", "Lanche", "Jantar"].map(refeicao) })),
 });
 // 4 refeições x (207 + 360 + 90) kcal
 const metas = { kcal: 2628, proteinaG: 204, carboidratoG: 336, gorduraG: 52 };
@@ -61,12 +61,13 @@ describe("validarPlano", () => {
     const r = validarPlano(preencherTotais(p, base), base, metas, sem);
     expect(r.erros.some((e) => e.includes("não equivalentes"))).toBe(true);
   });
-  it("exige 6 dias e 2 opções", () => {
+  it("exige 7 dias (segunda a domingo) e 2 opções", () => {
     const p = planoBase();
     p.dias.pop();
     p.dias[0]!.refeicoes[0]!.opcoes.pop();
     const r = validarPlano(preencherTotais(p, base), base, metas, sem);
-    expect(r.erros.some((e) => e.includes("6 dias"))).toBe(true);
+    expect(r.erros.some((e) => e.includes("7 dias"))).toBe(true);
+    expect(r.erros.some((e) => e.includes("Falta o dia 7"))).toBe(true);
     expect(r.erros.some((e) => e.includes("exatamente 2 opções"))).toBe(true);
   });
   it("regra do whey nos dois sentidos", () => {
@@ -77,13 +78,25 @@ describe("validarPlano", () => {
     const r = validarPlano(preencherTotais(p, base), base, metas, sem);
     expect(r.erros.some((e) => e.includes("whey incluído"))).toBe(true);
   });
-  it("refeição livre: dispensa 2 opções, máximo 1 no plano", () => {
+  it("refeição livre só se o usuário pediu, no dia escolhido, no máximo 1", () => {
+    const comLivre = (dia: number) => {
+      const p = planoBase();
+      p.dias[dia - 1]!.refeicoes[3] = { nome: "Jantar livre", livre: true, opcoes: [] };
+      return preencherTotais(p, base);
+    };
+    // não pediu refeição livre
+    expect(validarPlano(comLivre(6), base, metas, sem).erros.some((e) => e.includes("não pediu"))).toBe(true);
+    // pediu no sábado (6) e o plano tem no sábado
+    expect(validarPlano(comLivre(6), base, metas, { ...sem, refeicaoLivre: { dia: 6 } }).ok).toBe(true);
+    // pediu no sábado, mas veio no domingo
+    expect(validarPlano(comLivre(7), base, metas, { ...sem, refeicaoLivre: { dia: 6 } }).erros.some((e) => e.includes("dia errado"))).toBe(true);
+    // pediu, mas o plano não tem
+    expect(validarPlano(preencherTotais(planoBase(), base), base, metas, { ...sem, refeicaoLivre: { dia: 6 } }).erros.some((e) => e.includes("não tem nenhuma"))).toBe(true);
+    // duas refeições livres
     const p = planoBase();
     p.dias[5]!.refeicoes[3] = { nome: "Jantar livre", livre: true, opcoes: [] };
-    const r = validarPlano(preencherTotais(p, base), base, metas, sem);
-    expect(r.ok).toBe(true);
-    p.dias[4]!.refeicoes[3] = { nome: "Jantar livre", livre: true, opcoes: [] };
-    expect(validarPlano(preencherTotais(p, base), base, metas, sem).ok).toBe(false);
+    p.dias[5]!.refeicoes[1] = { nome: "Almoço livre", livre: true, opcoes: [] };
+    expect(validarPlano(preencherTotais(p, base), base, metas, { ...sem, refeicaoLivre: { dia: 6 } }).erros.some((e) => e.includes("Máximo"))).toBe(true);
   });
   it("detecta dia fora da meta", () => {
     const r = validarPlano(preencherTotais(planoBase(), base), base, { ...metas, kcal: 2000 }, sem);

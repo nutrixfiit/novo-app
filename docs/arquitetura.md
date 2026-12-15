@@ -12,7 +12,7 @@ Questionário ──> Motor de cálculo (metas) ──> IA monta cardápio (só 
                          Ajuste de quantidades ──> Validador ──(erros)──> IA corrige
                                                      │ ok
                                                      v
-                              Salva plano + histórico ──> App (6 dias, 2 opções, imagens)
+                              Salva plano + histórico ──> App (7 dias, 2 opções, imagens)
                                                                 │
                                                      Luna (consulta plano/histórico, sugere trocas)
 ```
@@ -33,7 +33,7 @@ Questionário ──> Motor de cálculo (metas) ──> IA monta cardápio (só 
 2. Repositório GitHub + Supabase: tabelas de perfil, questionário, alimentos, planos, pesagens, histórico
 3. Importar a base TBCA/TACO e medidas caseiras
 4. Questionário inicial (tela) + cálculo de metas
-5. Geração do plano de 6 dias com validação
+5. Geração do plano de 7 dias (segunda a domingo) com validação
 6. Tela do plano (dias, refeições, opções, macros, preparo)
 7. Substituições inteligentes
 8. Acompanhamento semanal e adaptação
