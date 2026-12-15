@@ -22,6 +22,8 @@ Antes de gerar qualquer dieta, o sistema deverá coletar as informações necess
 
 **Rotina alimentar** (perguntar): quantas refeições costuma realizar diariamente; horário em que acorda; horário em que dorme; horários em que prefere se alimentar; trabalha de dia ou à noite; horários fixos ou rotina variável; facilidade para preparar refeições; costuma comer fora de casa. A dieta deverá respeitar a realidade do usuário, sem impor horários incompatíveis com sua rotina.
 
+**Refeição livre** (opcional, perguntar): quer uma refeição livre por semana? (sim/não). Se sim, em qual dia: segunda, terça, quarta, quinta, sexta, sábado ou domingo. A IA monta o plano conforme essa escolha.
+
 **Preferências alimentares** (o usuário informa): alimentos favoritos; alimentos que gostaria de consumir frequentemente; fontes de proteínas preferidas; fontes de carboidratos preferidas; frutas favoritas; verduras e legumes que gosta; alimentos que não gosta; alimentos que não consegue consumir.
 
 **REGRA FUNDAMENTAL:** Todo alimento informado como rejeitado ou não aceito deverá ser excluído de TODAS as refeições e opções da dieta. Ex.: se o usuário não gosta de batata-doce, ela não pode aparecer no café, almoço, jantar, lanches nem em nenhuma alternativa de substituição. Não adianta colocar o alimento na segunda opção.
@@ -40,15 +42,15 @@ Utilizar fórmulas reconhecidas, como Mifflin-St Jeor, quando aplicável. Consid
 A dieta deverá apresentar: calorias totais diárias; proteínas (g); carboidratos (g); gorduras (g); fibras; água recomendada. Macronutrientes calculados de acordo com objetivo e características individuais. **Não utilizar uma porcentagem fixa de macronutrientes para todos os usuários.**
 
 ## 4. Geração do plano alimentar
-Plano de **6 dias**. Cada dia com todas as refeições, conforme a rotina e a quantidade de refeições do questionário.
+Plano de **7 dias, de segunda a domingo** (atualizado em 15/12/2026, antes eram 6 dias). Cada dia com todas as refeições, conforme a rotina e a quantidade de refeições do questionário.
 
 **Estrutura obrigatória:** para cada refeição, **duas opções** diferentes, nutricionalmente equivalentes ou muito próximas em calorias e macros. A segunda opção não pode ser aleatória; precisa ter a mesma finalidade nutricional.
 
 Exemplo — Café da manhã. Opção 1: 3 ovos inteiros, 2 fatias de pão integral, 1 banana. Opção 2: 1 iogurte natural, 40 g de aveia, 1 porção de fruta.
 
-**Refeição livre:** pode ser incluída conforme objetivo e estratégia. É exceção à regra de duas opções, aparece claramente identificada e não deve comprometer desnecessariamente a estratégia semanal.
+**Refeição livre:** é **opcional e escolhida pelo usuário**. No questionário ele marca se quer uma refeição livre por semana e escolhe o dia (segunda a domingo). Só nesse caso a IA inclui a refeição livre, no dia escolhido; sem essa escolha, os 7 dias vêm completos. É exceção à regra de duas opções, aparece claramente identificada e não deve comprometer desnecessariamente a estratégia semanal. No máximo 1 por semana.
 
-Os seis dias devem ter variedade, evitando repetições excessivas. Pode reaproveitar ingredientes para facilitar compras e preparo, com diversidade suficiente.
+Os sete dias devem ter variedade, evitando repetições excessivas. Pode reaproveitar ingredientes para facilitar compras e preparo, com diversidade suficiente.
 
 ## 5. Quantidades e medidas
 Quantidades precisas sempre. Nada de "um pouco de arroz", "uma porção de frango", "algumas frutas", "uma quantidade de aveia".
@@ -86,7 +88,7 @@ Não é um gerador de dietas estáticas. Solicitar periodicamente: peso; medidas
 **Histórico:** dietas anteriores; calorias anteriores; macros anteriores; pesos; medidas; substituições; preferências; evolução. Nova dieta considera o histórico.
 
 ## 12. Experiência do usuário
-Interface moderna, organizada e fácil. O usuário consegue: ver os seis dias; navegar entre refeições; alternar opção 1 e 2; ver imagens; consultar quantidades e medidas; consultar calorias e macros; ver modo de preparo; solicitar substituições; consultar totais diários; acompanhar evolução; revisar o plano e suas informações nutricionais.
+Interface moderna, organizada e fácil. O usuário consegue: ver os sete dias (segunda a domingo); navegar entre refeições; alternar opção 1 e 2; ver imagens; consultar quantidades e medidas; consultar calorias e macros; ver modo de preparo; solicitar substituições; consultar totais diários; acompanhar evolução; revisar o plano e suas informações nutricionais.
 
 ## 13. Assistente Luna
 Assistente virtual 24h para dúvidas sobre alimentação e plano. **A Luna não cria a dieta original** (isso é exclusivo da inteligência NutriX).
@@ -101,7 +103,7 @@ A Luna não altera silenciosamente a dieta oficial: informa a alteração e, qua
 Não recomendar dietas extremamente restritivas. Não recomendar algo incompatível com condições médicas informadas. Não inventar valores nutricionais. Não ignorar alergias e intolerâncias. Não sugerir alimentos rejeitados. Não alterar quantidades sem recalcular macros. Não apresentar informações contraditórias. Não prometer resultados específicos. Não substituir acompanhamento profissional quando necessário. Respeitar privacidade de dados pessoais e de saúde (LGPD).
 
 ## 15. Resultado esperado
-1. Receber os dados do usuário. 2. Interpretar objetivos. 3. Calcular necessidades. 4. Considerar preferências e restrições. 5. Criar dieta personalizada de seis dias. 6. Duas opções por refeição, exceto refeição livre. 7. Gramas e medidas caseiras. 8. Imagens dos alimentos. 9. Calorias e macros. 10. Modos de preparo. 11. Validar matematicamente todos os totais. 12. Substituições inteligentes. 13. Acompanhar evolução semanal. 14. Adaptar gradualmente. 15. Histórico completo. 16. Integração com a Luna.
+1. Receber os dados do usuário. 2. Interpretar objetivos. 3. Calcular necessidades. 4. Considerar preferências e restrições. 5. Criar dieta personalizada de sete dias (segunda a domingo), com refeição livre só se o usuário pediu, no dia escolhido. 6. Duas opções por refeição, exceto refeição livre. 7. Gramas e medidas caseiras. 8. Imagens dos alimentos. 9. Calorias e macros. 10. Modos de preparo. 11. Validar matematicamente todos os totais. 12. Substituições inteligentes. 13. Acompanhar evolução semanal. 14. Adaptar gradualmente. 15. Histórico completo. 16. Integração com a Luna.
 
 ## Visão do produto
 A NutriX deve entregar muito mais do que uma dieta pronta: uma experiência de nutrição personalizada, inteligente e adaptativa, em que cada plano considere a individualidade do usuário, suas preferências, rotina e evolução. O objetivo é tornar a alimentação prática, sustentável e compatível com a vida real de cada pessoa.
