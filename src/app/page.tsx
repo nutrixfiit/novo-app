@@ -29,6 +29,10 @@ import {
   Wheat,
   X,
 } from "lucide-react";
+import { PAGAMENTO_ATIVO } from "@/lib/config";
+
+// Com a cobrança desligada (fase de testes), os botões levam direto ao cadastro.
+const LINK_CTA = PAGAMENTO_ATIVO ? "/assinar" : "/entrar?modo=cadastrar";
 
 
 const PRECO = "19,90";
@@ -460,7 +464,7 @@ export default function Inicio() {
               Entrar
             </Link>
             <Link
-              href="/assinar"
+              href={LINK_CTA}
               className="rounded-full bg-emerald-400 px-4 py-2 font-semibold text-zinc-950 transition hover:bg-emerald-300"
             >
               Assinar
@@ -496,7 +500,7 @@ export default function Inicio() {
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/assinar"
+                  href={LINK_CTA}
                   className="group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-base font-semibold text-zinc-950 shadow-[0_0_40px_-8px] shadow-emerald-400/60 transition hover:bg-emerald-300"
                 >
                   Montar meu plano por R$ {PRECO}/mês
@@ -972,7 +976,7 @@ export default function Inicio() {
                   ))}
                 </ul>
                 <Link
-                  href="/assinar"
+                  href={LINK_CTA}
                   className="mt-10 flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-lg font-semibold text-zinc-950 transition hover:bg-emerald-300"
                 >
                   Assinar agora <ArrowRight className="h-5 w-5" aria-hidden />
@@ -1019,7 +1023,7 @@ export default function Inicio() {
               Responda o questionário em poucos minutos e receba seu plano de 7 dias.
             </p>
             <Link
-              href="/assinar"
+              href={LINK_CTA}
               className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-semibold text-zinc-950 transition hover:bg-emerald-50"
             >
               Quero meu plano por R$ {PRECO}/mês <ArrowRight className="h-5 w-5" aria-hidden />
@@ -1050,7 +1054,7 @@ export default function Inicio() {
             <p className="font-semibold text-white">Conta</p>
             <ul className="mt-4 space-y-2">
               <li><Link href="/entrar" className="hover:text-white">Entrar</Link></li>
-              <li><Link href="/assinar" className="hover:text-white">Assinar</Link></li>
+              <li><Link href={LINK_CTA} className="hover:text-white">Assinar</Link></li>
               <li><Link href="/app" className="hover:text-white">Área do assinante</Link></li>
             </ul>
           </div>
