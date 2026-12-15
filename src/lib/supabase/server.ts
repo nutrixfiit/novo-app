@@ -1,4 +1,5 @@
 import "server-only";
+import { SUPABASE_CHAVE_PUBLICA, SUPABASE_URL } from "@/lib/supabase/config";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
@@ -7,8 +8,8 @@ import { cookies } from "next/headers";
 export async function criarClienteServidor() {
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    SUPABASE_URL,
+    SUPABASE_CHAVE_PUBLICA,
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
@@ -27,7 +28,7 @@ export async function criarClienteServidor() {
 /** Cliente administrativo (ignora RLS). Usar só no servidor, em webhooks e tarefas internas. */
 export function criarClienteAdmin() {
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    SUPABASE_URL,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
