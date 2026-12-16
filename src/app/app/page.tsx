@@ -49,7 +49,7 @@ export default async function AreaDoUsuario({
   } = await supabase.auth.getUser();
   if (!user) redirect("/entrar");
 
-  const [{ data: perfil }, { data: assinatura }, { data: ativa }, { data: anamnese }, { data: plano }, { data: meta }, restricoes] = await Promise.all([
+  const [{ data: perfil }, { data: assinatura }, { data: ativa }, { data: anamnese }, { data: plano }, { data: meta }, restricoes, { data: ultimoCheckin }] = await Promise.all([
     supabase.from("profiles").select("nome").eq("id", user.id).maybeSingle(),
     supabase.from("assinaturas").select("status, periodo_fim, cancela_no_fim").eq("user_id", user.id).maybeSingle(),
     supabase.rpc("assinatura_ativa"),
@@ -68,6 +68,7 @@ export default async function AreaDoUsuario({
       .eq("vigente", true)
       .maybeSingle(),
     restricoesDoUsuario(supabase, user.id),
+    supabase.from("avaliacoes").select("data").eq("user_id", user.id).order("data", { ascending: false }).limit(1).maybeSingle(),
   ]);
 
   // Com a cobrança ligada, só assinantes entram. Logo após o pagamento o webhook pode levar alguns segundos.
@@ -80,8 +81,21 @@ export default async function AreaDoUsuario({
   const sup = (anamnese?.suplementos ?? {}) as Record<string, unknown>;
   const conteudo = plano?.conteudo as { dias: DiaSalvo[] } | undefined;
 
+  // Lembrete do check-in semanal: 7 dias depois do último (ou do plano, se ainda não houve nenhum).
+  const desde = ultimoCheckin?.data ?? (plano ? plano.created_at.slice(0, 10) : null);
+  const horaDoCheckin = !!plano && !!desde && Date.now() - Date.parse(desde) >= 7 * 86_400_000;
+
   const avisos = (
     <>
+      {horaDoCheckin && (
+        <Aviso tipo="ok">
+          <strong className="font-semibold text-white">Hora do check-in semanal.</strong> Registre seu peso e suas medidas para a NutriX ajustar o plano se
+          precisar.{" "}
+          <Link href="/app/progresso#checkin" className="font-semibold text-nx-verde underline-offset-4 hover:underline">
+            Fazer check-in
+          </Link>
+        </Aviso>
+      )}
       {PAGAMENTO_ATIVO && !ativa && retorno === "ok" && (
         <Aviso tipo="ok">Pagamento recebido! Estamos confirmando sua assinatura. Atualize a página em alguns segundos.</Aviso>
       )}
@@ -136,7 +150,10 @@ export default async function AreaDoUsuario({
                 </a>
               </>
             )}
-            <Link href="/app/questionario" className="hidden px-3 py-2 text-zinc-300 hover:text-white sm:block">
+            <Link href="/app/progresso" className="px-3 py-2 text-zinc-300 hover:text-white">
+              Progresso
+            </Link>
+            <Link href="/app/questionario" className="hidden px-3 py-2 text-zinc-300 hover:text-white lg:block">
               Refazer questionário
             </Link>
             <form action="/auth/sair" method="post">
