@@ -131,6 +131,9 @@ export default async function AreaDoUsuario({
                 <a href="#cardapio" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
                   Cardápio
                 </a>
+                <a href="#marmita" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
+                  Marmita
+                </a>
                 <a href="#compras" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
                   Lista de compras
                 </a>
