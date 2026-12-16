@@ -66,14 +66,14 @@ export default function TrocarAlimento({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={`Trocar ${infoAtual?.nome}`}>
-      <button className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onFechar} aria-label="Fechar" />
-      <div className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] border border-white/10 bg-zinc-900 shadow-2xl sm:rounded-[2rem]">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[30rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[80px]" />
+      <button className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onFechar} aria-label="Fechar" />
+      <div className="nx-entra nx-vidro-forte relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] sm:rounded-[2rem]">
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[30rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.3),rgba(43,214,123,0.12),transparent)] blur-2xl" />
 
         {/* Cabeçalho */}
         <div className="relative flex items-start justify-between gap-4 p-6 pb-4">
           <div>
-            <p className="text-[11px] uppercase tracking-widest text-emerald-300">
+            <p className="text-[11px] uppercase tracking-widest text-nx-verde">
               {ref.nome} · {nomeDia} · Opção {alvo.opcao === 0 ? "A" : "B"}
             </p>
             <h2 className="mt-1 text-xl font-semibold text-white">Trocar {infoAtual?.nome.toLowerCase()}</h2>
@@ -88,7 +88,7 @@ export default function TrocarAlimento({
         </div>
 
         <div className="relative px-6">
-          <label className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 focus-within:border-emerald-400/50">
+          <label className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 focus-within:border-nx-verde/50">
             <Search className="h-4 w-4 text-zinc-500" aria-hidden />
             <input
               value={busca}
@@ -108,11 +108,11 @@ export default function TrocarAlimento({
                 <button
                   onClick={() => setNovoId(c.alimento.id)}
                   className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition ${
-                    sel ? "border-emerald-400/60 bg-emerald-400/10" : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                    sel ? "border-nx-verde/50 bg-nx-verde/[0.07] shadow-[0_0_30px_-12px_rgba(43,214,123,0.8)]" : "border-white/10 bg-white/[0.02] hover:border-white/20"
                   }`}
                 >
                   <span
-                    className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border ${sel ? "border-emerald-400 bg-emerald-400 text-zinc-950" : "border-white/20"}`}
+                    className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border ${sel ? "border-nx-verde bg-nx-verde text-zinc-950" : "border-white/20"}`}
                   >
                     {sel && <Check className="h-3.5 w-3.5" aria-hidden />}
                   </span>
@@ -152,7 +152,7 @@ export default function TrocarAlimento({
                 const mudouAlimento = k === alvo.item;
                 return (
                   <li key={k} className="flex items-center justify-between gap-2">
-                    <span className={mudouAlimento ? "text-emerald-200" : "text-zinc-300"}>{infoItem(it.alimentoId)?.nome}</span>
+                    <span className={mudouAlimento ? "text-white" : "text-zinc-300"}>{infoItem(it.alimentoId)?.nome}</span>
                     <span className="flex items-center gap-1.5 text-zinc-400">
                       {!mudouAlimento && antesG !== it.gramas && (
                         <>
@@ -195,13 +195,13 @@ export default function TrocarAlimento({
             <div className="grid grid-cols-2 gap-1 rounded-2xl bg-black/30 p-1 text-xs sm:w-80">
               <button
                 onClick={() => setSemana(false)}
-                className={`rounded-xl px-3 py-2 font-medium ${!semana ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-400/40" : "text-zinc-400"}`}
+                className={`rounded-xl px-3 py-2 font-medium ${!semana ? "bg-white/10 text-white ring-1 ring-white/20" : "text-zinc-400"}`}
               >
                 Só nesta refeição
               </button>
               <button
                 onClick={() => setSemana(true)}
-                className={`rounded-xl px-3 py-2 font-medium ${semana ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-400/40" : "text-zinc-400"}`}
+                className={`rounded-xl px-3 py-2 font-medium ${semana ? "bg-white/10 text-white ring-1 ring-white/20" : "text-zinc-400"}`}
               >
                 Na semana toda ({naSemana}×)
               </button>
@@ -212,7 +212,7 @@ export default function TrocarAlimento({
           <button
             disabled={!escolhida}
             onClick={() => onConfirmar(pedido(semana && naSemana > 1))}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+            className="nx-botao px-6 py-3 text-sm disabled:cursor-not-allowed"
           >
             <RefreshCw className="h-4 w-4" aria-hidden /> Confirmar troca
           </button>

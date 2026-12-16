@@ -30,6 +30,9 @@ import {
   X,
 } from "lucide-react";
 import { PAGAMENTO_ATIVO } from "@/lib/config";
+import Efeitos from "@/components/cinema/Efeitos";
+import Fundo from "@/components/cinema/Fundo";
+import Palavras from "@/components/cinema/Palavras";
 
 // Com a cobrança desligada (fase de testes), os botões levam direto ao cadastro.
 const LINK_CTA = PAGAMENTO_ATIVO ? "/assinar" : "/entrar?modo=cadastrar";
@@ -269,19 +272,33 @@ const perguntas = [
 /* Peças visuais                                                       */
 /* ------------------------------------------------------------------ */
 
+const TITULO = "font-[family-name:var(--font-inter)] font-bold tracking-[-0.035em]";
+const H2 = `${TITULO} text-4xl leading-[1.05] sm:text-5xl lg:text-6xl`;
+
 function Selo({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-emerald-300">
+    <span className="nx-selo">
+      <span className="nx-ponto" aria-hidden />
       {children}
     </span>
   );
 }
 
-function SeloClaro({ children }: { children: React.ReactNode }) {
+function Cabecalho({ selo, titulo, destaque, texto, centro }: { selo: string; titulo: string; destaque?: string; texto?: string; centro?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-700/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-emerald-800">
-      {children}
-    </span>
+    <div data-revelar className={centro ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
+      <Selo>{selo}</Selo>
+      <h2 className={`mt-6 ${H2}`}>
+        <span className="nx-texto-prata">{titulo}</span>
+        {destaque && (
+          <>
+            {" "}
+            <span className="nx-texto-luz">{destaque}</span>
+          </>
+        )}
+      </h2>
+      {texto && <p className={`mt-6 text-lg leading-relaxed text-zinc-400 ${centro ? "mx-auto max-w-2xl" : ""}`}>{texto}</p>}
+    </div>
   );
 }
 
@@ -295,8 +312,8 @@ function BarraMacro({ nome, valor, meta, cor }: { nome: string; valor: number; m
           {valor} g <span className="text-zinc-500">/ {meta} g</span>
         </span>
       </div>
-      <div className="mt-1 h-1.5 rounded-full bg-white/10">
-        <div className={`h-1.5 rounded-full ${cor}`} style={{ width: `${pct}%` }} />
+      <div className="mt-1 h-1.5 rounded-full bg-white/[0.07]">
+        <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, background: cor, boxShadow: `0 0 12px ${cor}` }} />
       </div>
     </div>
   );
@@ -304,100 +321,128 @@ function BarraMacro({ nome, valor, meta, cor }: { nome: string; valor: number; m
 
 function MockupPlano() {
   return (
-    <div className="relative mx-auto w-full max-w-sm">
-      <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-emerald-500/30 via-lime-300/10 to-transparent blur-2xl" />
-      <div className="relative rounded-[2rem] border border-white/10 bg-zinc-900/80 p-5 shadow-2xl shadow-black/50 backdrop-blur">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[11px] uppercase tracking-widest text-zinc-500">Terça · Dia 2</p>
-            <p className="text-lg font-semibold text-white">Almoço</p>
-          </div>
-          <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-[11px] font-medium text-emerald-300">
-            Conferido pela TACO
-          </span>
-        </div>
+    <div className="relative mx-auto w-full max-w-sm [perspective:1400px]">
+      {/* Órbitas e halo */}
+      <div className="nx-orbita gira pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+      <div className="nx-orbita gira lenta pointer-events-none absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+      <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.25),rgba(43,214,123,0.12),transparent)] blur-2xl" aria-hidden />
 
-        <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 p-2 text-center font-medium text-emerald-200">
-            Opção A
-          </div>
-          <div className="rounded-xl border border-white/10 p-2 text-center text-zinc-400">Opção B</div>
-        </div>
-
-        <ul className="mt-4 space-y-2.5 text-sm">
-          {[
-            ["Arroz branco cozido", "120 g", "4 col. de sopa"],
-            ["Feijão carioca cozido", "86 g", "1 concha média"],
-            ["Peito de frango grelhado", "110 g", "1 filé médio"],
-            ["Salada de folhas e tomate", "à vontade", "1 prato raso"],
-            ["Azeite de oliva", "5 g", "1 col. de chá"],
-          ].map(([nome, g, medida]) => (
-            <li key={nome} className="flex items-start justify-between gap-3">
-              <span className="text-zinc-200">{nome}</span>
-              <span className="text-right">
-                <span className="block font-medium text-white">{g}</span>
-                <span className="block text-[11px] text-zinc-500">{medida}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5 rounded-2xl bg-white/5 p-4">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs text-zinc-400">Total da refeição</span>
-            <span className="text-xl font-semibold text-white">
-              458 <span className="text-xs font-normal text-zinc-400">kcal</span>
+      <div data-tilt="8" className="nx-entra relative" style={{ "--atraso": "500ms" } as React.CSSProperties}>
+        <div className="nx-borda nx-vidro-forte nx-scan relative rounded-[2rem] p-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Terça · Dia 2</p>
+              <p className="text-lg font-semibold text-white">Almoço</p>
+            </div>
+            <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-zinc-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-nx-verde shadow-[0_0_8px_#2bd67b]" /> Conferido pela TACO
             </span>
           </div>
-          <div className="mt-3 space-y-2.5">
-            <BarraMacro nome="Proteínas" valor={43} meta={45} cor="bg-emerald-400" />
-            <BarraMacro nome="Carboidratos" valor={50} meta={52} cor="bg-lime-300" />
-            <BarraMacro nome="Gorduras" valor={10} meta={11} cor="bg-amber-300" />
-          </div>
-        </div>
-        <p className="mt-3 text-center text-[10px] text-zinc-500">Exemplo ilustrativo da tela do plano</p>
-      </div>
 
-      <div className="absolute -left-10 -bottom-14 hidden rounded-2xl border border-white/10 bg-zinc-900/90 px-4 py-3 shadow-xl backdrop-blur sm:block">
-        <p className="text-[10px] uppercase tracking-widest text-zinc-500">Meta do dia</p>
-        <p className="text-sm font-semibold text-white">1.850 kcal · 2,4 L de água</p>
+          <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-black/40 p-1 text-xs">
+            <div className="rounded-lg bg-white/10 p-2 text-center font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">Opção A</div>
+            <div className="p-2 text-center text-zinc-500">Opção B</div>
+          </div>
+
+          <ul className="mt-4 space-y-2.5 text-sm">
+            {[
+              ["Arroz branco cozido", "120 g", "4 col. de sopa"],
+              ["Feijão carioca cozido", "86 g", "1 concha média"],
+              ["Peito de frango grelhado", "110 g", "1 filé médio"],
+              ["Salada de folhas e tomate", "à vontade", "1 prato raso"],
+              ["Azeite de oliva", "5 g", "1 col. de chá"],
+            ].map(([nome, g, medida]) => (
+              <li key={nome} className="flex items-start justify-between gap-3">
+                <span className="text-zinc-300">{nome}</span>
+                <span className="text-right">
+                  <span className="block font-medium text-white">{g}</span>
+                  <span className="block text-[11px] text-zinc-500">{medida}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 rounded-2xl border border-white/5 bg-white/[0.04] p-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-xs text-zinc-400">Total da refeição</span>
+              <span className="text-xl font-semibold text-white">
+                458 <span className="text-xs font-normal text-zinc-400">kcal</span>
+              </span>
+            </div>
+            <div className="mt-3 space-y-2.5">
+              <BarraMacro nome="Proteínas" valor={43} meta={45} cor="#2bd67b" />
+              <BarraMacro nome="Carboidratos" valor={50} meta={52} cor="#38bdf8" />
+              <BarraMacro nome="Gorduras" valor={10} meta={11} cor="#8b7cf6" />
+            </div>
+          </div>
+          <p className="mt-3 text-center text-[10px] text-zinc-600">Exemplo ilustrativo da tela do plano</p>
+        </div>
+
+        {/* Cartões flutuantes */}
+        <div className="nx-flutua nx-vidro-forte absolute -left-16 bottom-28 hidden rounded-2xl px-4 py-3 sm:block" style={{ transform: "translateZ(60px)" }}>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Meta do dia</p>
+          <p className="text-sm font-semibold text-white">1.850 kcal · 2,4 L de água</p>
+        </div>
+        <div className="nx-flutua atraso nx-vidro-forte absolute -right-12 -top-7 hidden items-center gap-2 rounded-2xl px-4 py-3 lg:flex">
+          <BadgeCheck className="h-4 w-4 text-nx-verde" aria-hidden />
+          <p className="text-xs font-medium text-zinc-200">Revisado por nutricionista</p>
+        </div>
       </div>
     </div>
   );
 }
 
 function MockupLuna() {
+  const msgs: [boolean, string][] = [
+    [true, "Não tenho frango em casa hoje. O que coloco no almoço?"],
+    [false, "Você pode usar 100 g de patinho moído ou 130 g de filé de tilápia. As duas trocas mantêm a proteína da refeição. Quer que eu registre a substituição?"],
+    [true, "Patinho! E quanto é 100 g em medida caseira?"],
+    [false, "Mais ou menos 3 colheres de sopa cheias, já cozido. Registrei aqui ✔"],
+  ];
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-400/20 to-transparent blur-2xl" />
-      <div className="relative rounded-[1.75rem] border border-white/10 bg-zinc-900 p-5 shadow-2xl">
+    <div className="relative mx-auto w-full max-w-md" data-revelar>
+      <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(139,124,246,0.3),rgba(56,189,248,0.12),transparent)] blur-2xl" aria-hidden />
+      <div data-tilt="6" className="nx-borda nx-vidro-forte relative rounded-[1.75rem] p-5">
         <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600 text-sm font-bold text-zinc-950">
-            L
+          <div className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[conic-gradient(from_180deg,#2bd67b,#38bdf8,#8b7cf6,#2bd67b)] p-[2px]">
+            <span className="flex h-full w-full items-center justify-center rounded-full bg-nx-tinta text-sm font-bold text-white">L</span>
           </div>
           <div>
             <p className="font-semibold text-white">Luna</p>
-            <p className="flex items-center gap-1.5 text-xs text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> disponível agora
+            <p className="flex items-center gap-2 text-xs text-zinc-400">
+              <span className="nx-ponto" /> disponível agora
             </p>
           </div>
         </div>
         <div className="mt-4 space-y-3 text-sm">
-          <p className="ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-emerald-500 px-4 py-2.5 text-zinc-950">
-            Não tenho frango em casa hoje. O que coloco no almoço?
-          </p>
-          <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/5 px-4 py-2.5 text-zinc-200">
-            Você pode usar 100 g de patinho moído ou 130 g de filé de tilápia. As duas trocas mantêm a proteína
-            da refeição. Quer que eu registre a substituição?
-          </p>
-          <p className="ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-emerald-500 px-4 py-2.5 text-zinc-950">
-            Patinho! E quanto é 100 g em medida caseira?
-          </p>
-          <p className="max-w-[85%] rounded-2xl rounded-bl-md bg-white/5 px-4 py-2.5 text-zinc-200">
-            Mais ou menos 3 colheres de sopa cheias, já cozido. Registrei aqui ✔
-          </p>
+          {msgs.map(([eu, t], i) =>
+            eu ? (
+              <p
+                key={i}
+                data-revelar
+                style={{ "--atraso": `${i * 350}ms` } as React.CSSProperties}
+                className="ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-gradient-to-br from-white to-zinc-300 px-4 py-2.5 text-zinc-950 shadow-[0_10px_30px_-10px_rgba(56,189,248,0.5)]"
+              >
+                {t}
+              </p>
+            ) : (
+              <p
+                key={i}
+                data-revelar
+                style={{ "--atraso": `${i * 350}ms` } as React.CSSProperties}
+                className="max-w-[85%] rounded-2xl rounded-bl-md border border-white/5 bg-white/[0.05] px-4 py-2.5 text-zinc-200"
+              >
+                {t}
+              </p>
+            ),
+          )}
+          <div className="flex w-16 items-center justify-center gap-1 rounded-2xl rounded-bl-md bg-white/[0.05] px-3 py-3" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400" style={{ animationDelay: `${i * 150}ms` }} />
+            ))}
+          </div>
         </div>
-        <p className="mt-4 text-center text-[10px] text-zinc-500">Exemplo ilustrativo de conversa</p>
+        <p className="mt-4 text-center text-[10px] text-zinc-600">Exemplo ilustrativo de conversa</p>
       </div>
     </div>
   );
@@ -409,29 +454,78 @@ function GraficoTendencia() {
   const max = 83.2;
   const min = 79.8;
   const w = 320;
-  const h = 140;
+  const h = 150;
   const x = (i: number) => 16 + (i * (w - 32)) / (pontos.length - 1);
   const y = (v: number) => 12 + ((max - v) / (max - min)) * (h - 24);
   const ini = 82.45;
   const fim = 80.25;
+  const linha = pontos.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label="Gráfico ilustrativo de pesagens com linha de tendência">
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full overflow-visible" role="img" aria-label="Gráfico ilustrativo de pesagens com linha de tendência">
+      <defs>
+        <linearGradient id="nx-tend" x1="0" x2="1">
+          <stop offset="0" stopColor="#2bd67b" />
+          <stop offset="1" stopColor="#38bdf8" />
+        </linearGradient>
+        <linearGradient id="nx-area" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#38bdf8" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+        </linearGradient>
+        <filter id="nx-brilho-svg">
+          <feGaussianBlur stdDeviation="3" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
       {[0, 1, 2, 3].map((i) => (
-        <line key={i} x1="16" x2={w - 16} y1={12 + (i * (h - 24)) / 3} y2={12 + (i * (h - 24)) / 3} stroke="#e4e4e7" strokeDasharray="3 4" />
+        <line key={i} x1="16" x2={w - 16} y1={12 + (i * (h - 24)) / 3} y2={12 + (i * (h - 24)) / 3} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
       ))}
-      <line x1={x(0)} y1={y(ini)} x2={x(pontos.length - 1)} y2={y(fim)} stroke="#059669" strokeWidth="3" strokeLinecap="round" />
+      <path d={`${linha} L${x(pontos.length - 1)},${h} L${x(0)},${h} Z`} fill="url(#nx-area)" />
+      <path d={linha} fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+      <line x1={x(0)} y1={y(ini)} x2={x(pontos.length - 1)} y2={y(fim)} stroke="url(#nx-tend)" strokeWidth="3" strokeLinecap="round" filter="url(#nx-brilho-svg)" />
       {pontos.map((v, i) => (
-        <circle key={i} cx={x(i)} cy={y(v)} r="3.5" fill="#fff" stroke="#a1a1aa" strokeWidth="1.5" />
+        <circle key={i} cx={x(i)} cy={y(v)} r="3" fill="#04050a" stroke="rgba(255,255,255,0.5)" strokeWidth="1.2" />
       ))}
     </svg>
   );
 }
 
 function CelulaComparativo({ v }: { v: Celula }) {
-  if (v === true) return <Check className="mx-auto h-5 w-5 text-emerald-600" aria-label="Sim" />;
-  if (v === "parcial") return <Minus className="mx-auto h-5 w-5 text-zinc-400" aria-label="Em parte" />;
-  return <X className="mx-auto h-5 w-5 text-zinc-300" aria-label="Não" />;
+  if (v === true)
+    return (
+      <span className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-nx-verde/15 ring-1 ring-nx-verde/40 shadow-[0_0_16px_-2px_rgba(43,214,123,0.6)]">
+        <Check className="h-4 w-4 text-nx-verde" aria-label="Sim" />
+      </span>
+    );
+  if (v === "parcial") return <Minus className="mx-auto h-5 w-5 text-zinc-500" aria-label="Em parte" />;
+  return <X className="mx-auto h-5 w-5 text-zinc-700" aria-label="Não" />;
 }
+
+function Icone({ icone: I }: { icone: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }> }) {
+  return (
+    <span className="relative flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+      <span className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_30%_20%,rgba(43,214,123,0.35),transparent_60%)]" />
+      <I className="relative h-5 w-5" aria-hidden />
+    </span>
+  );
+}
+
+const atraso = (i: number) => ({ "--atraso": `${i * 90}ms` }) as React.CSSProperties;
+
+const faixa = [
+  "Mifflin-St Jeor",
+  "Tabela TACO",
+  "7 dias, de segunda a domingo",
+  "2 opções equivalentes",
+  "Medidas caseiras",
+  "Luna 24h",
+  "Revisão de nutricionista",
+  "Dados no Brasil · LGPD",
+  "Trocas inteligentes",
+  "Ajustes graduais",
+];
 
 /* ------------------------------------------------------------------ */
 /* Página                                                              */
@@ -439,120 +533,126 @@ function CelulaComparativo({ v }: { v: Celula }) {
 
 export default function Inicio() {
   return (
-    <div className={`min-h-screen bg-[#f7f6f2] text-zinc-900`}>
+    <div className="relative min-h-screen overflow-x-clip bg-nx-tinta text-white">
+      <Fundo />
+      <Efeitos />
+
       {/* Navegação */}
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="mx-auto mt-3 flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-zinc-950/70 px-5 text-white shadow-lg shadow-black/20 backdrop-blur-xl sm:mx-auto mx-3">
+      <header className="fixed inset-x-0 top-0 z-40">
+        <div className="nx-entra nx-barra mx-3 mt-3 flex h-14 items-center justify-between rounded-full px-5 sm:mx-auto sm:max-w-6xl">
           <Link href="/" aria-label="NutriX, página inicial" className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-6 w-auto sm:h-7" />
+            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-5 w-auto sm:h-6" />
           </Link>
           <nav className="flex items-center gap-1 text-sm">
-            <a href="#metodo" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
-              Método
-            </a>
-            <a href="#cardapio" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
-              Cardápio
-            </a>
-            <a href="#luna" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
-              Luna
-            </a>
-            <a href="#preco" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
-              Preço
-            </a>
-            <Link href="/entrar" className="px-3 py-2 text-zinc-200 hover:text-white">
+            {[
+              ["#metodo", "Método"],
+              ["#cardapio", "Cardápio"],
+              ["#luna", "Luna"],
+              ["#preco", "Preço"],
+            ].map(([h, t]) => (
+              <a key={h} href={h} className="hidden rounded-full px-3 py-2 text-zinc-400 transition hover:bg-white/5 hover:text-white md:block">
+                {t}
+              </a>
+            ))}
+            <Link href="/entrar" className="px-3 py-2 text-zinc-300 transition hover:text-white">
               Entrar
             </Link>
-            <Link
-              href={LINK_CTA}
-              className="rounded-full bg-emerald-400 px-4 py-2 font-semibold text-zinc-950 transition hover:bg-emerald-300"
-            >
+            <Link href={LINK_CTA} className="nx-botao px-4 py-2 text-sm">
               Assinar
             </Link>
           </nav>
         </div>
       </header>
 
-      <main>
+      <main className="relative z-10">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-zinc-950 text-white">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]" />
-            <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-lime-300/10 blur-[100px]" />
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-          </div>
-
-          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:pb-32 lg:pt-44">
+        <section className="relative overflow-hidden">
+          <div className="nx-piso" aria-hidden />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-20 px-5 pb-28 pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:pb-36 lg:pt-44">
             <div>
-              <Selo>
-                <Sparkles className="h-3.5 w-3.5" aria-hidden /> Nutrição personalizada com inteligência
-              </Selo>
-              <h1 className="mt-7 font-[family-name:var(--font-inter)] font-bold text-5xl leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-                Sua dieta, feita sob medida.{" "}
-                <span className="bg-gradient-to-r from-emerald-300 via-lime-200 to-emerald-400 bg-clip-text text-transparent">
-                  Com as contas certas.
-                </span>
+              <div className="nx-entra">
+                <Selo>Nutrição personalizada com inteligência</Selo>
+              </div>
+              <h1 className={`mt-8 ${TITULO} text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]`} style={{ perspective: "800px" }}>
+                <Palavras className="nx-texto-prata" texto="Sua dieta, feita sob medida." />
+                <Palavras className="nx-texto-luz" texto="Com as contas certas." inicio={5} />
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-300">
-                A NutriX calcula suas metas a partir do seu corpo, objetivo e rotina e monta um cardápio de 7 dias, de segunda a domingo, com
-                comida de verdade, do jeito que você gosta. Cada grama é conferida na tabela brasileira de alimentos e
-                todo plano é revisado por um nutricionista.
+              <p className="nx-entra mt-8 max-w-xl text-lg leading-relaxed text-zinc-400" style={{ "--atraso": "700ms" } as React.CSSProperties}>
+                A NutriX calcula suas metas a partir do seu corpo, objetivo e rotina e monta um cardápio de 7 dias, de segunda a domingo, com comida de
+                verdade, do jeito que você gosta. Cada grama é conferida na tabela brasileira de alimentos e todo plano é revisado por um nutricionista.
               </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href={LINK_CTA}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-base font-semibold text-zinc-950 shadow-[0_0_40px_-8px] shadow-emerald-400/60 transition hover:bg-emerald-300"
-                >
+              <div className="nx-entra mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ "--atraso": "850ms" } as React.CSSProperties}>
+                <Link href={LINK_CTA} className="nx-botao group whitespace-nowrap px-6 py-4 text-[15px] sm:px-8 sm:text-base">
                   Montar meu plano por R$ {PRECO}/mês
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
                 </Link>
-                <a href="#como-funciona" className="inline-flex items-center justify-center px-6 py-4 font-medium text-zinc-300 hover:text-white">
+                <a href="#como-funciona" className="nx-botao-vidro whitespace-nowrap px-7 py-4 font-medium">
                   Ver como funciona
                 </a>
               </div>
-              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-400">
+              <ul className="nx-entra mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-500" style={{ "--atraso": "1000ms" } as React.CSSProperties}>
                 {["Plano revisado por nutricionista", "Acompanhamento semanal", "Sem fidelidade", "Dados no Brasil, conforme a LGPD", "Base de alimentos TACO"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-400" aria-hidden /> {t}
+                    <Check className="h-4 w-4 text-nx-verde" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
             </div>
             <MockupPlano />
           </div>
+        </section>
 
-          {/* Números */}
-          <div className="relative border-t border-white/10 bg-white/[0.02]">
-            <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 lg:grid-cols-4">
-              {numeros.map((n) => (
-                <div key={n.rotulo} className="px-2 text-center lg:border-l lg:border-white/10 lg:first:border-l-0">
-                  <dt className="font-[family-name:var(--font-inter)] font-bold text-4xl text-white sm:text-5xl">{n.valor}</dt>
-                  <dd className="mt-2 text-sm text-zinc-400">{n.rotulo}</dd>
-                </div>
-              ))}
-            </dl>
+        {/* Faixa que corre */}
+        <div className="nx-faixa-mascara relative overflow-hidden border-y border-white/5 bg-white/[0.015] py-5" aria-hidden>
+          <div className="nx-faixa gap-10 pr-10">
+            {[...faixa, ...faixa].map((t, i) => (
+              <span key={i} className="flex items-center gap-10 whitespace-nowrap text-sm uppercase tracking-[0.25em] text-zinc-500">
+                {t}
+                <span className="h-1 w-1 rounded-full bg-nx-verde/60" />
+              </span>
+            ))}
           </div>
+        </div>
+
+        {/* Números */}
+        <section className="relative">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-12 px-5 py-20 lg:grid-cols-4">
+            {numeros.map((n, i) => {
+              const m = n.valor.match(/^(\d+)(.*)$/);
+              return (
+                <div key={n.rotulo} data-revelar style={atraso(i)} className="px-3 text-center lg:border-l lg:border-white/5 lg:first:border-l-0">
+                  <dt className={`${TITULO} nx-texto-prata text-5xl sm:text-7xl`}>
+                    <span data-contar={m?.[1]} data-sufixo={m?.[2]}>
+                      {n.valor}
+                    </span>
+                  </dt>
+                  <dd className="mt-3 text-sm text-zinc-500">{n.rotulo}</dd>
+                </div>
+              );
+            })}
+          </dl>
         </section>
 
         {/* Problema */}
-        <section className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
+        <section className="mx-auto max-w-6xl px-5 py-24 lg:py-36">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <SeloClaro>O problema</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Dieta pronta da internet não foi feita para você.
+            <div data-revelar>
+              <Selo>O problema</Selo>
+              <h2 className={`mt-6 ${H2}`}>
+                <span className="nx-texto-prata">Dieta pronta da internet</span> <span className="nx-texto-luz">não foi feita para você.</span>
               </h2>
             </div>
-            <div className="space-y-6 text-lg leading-relaxed text-zinc-600">
-              <p>
-                Cardápio genérico ignora seu peso, sua rotina, seu horário de trabalho e, principalmente, o que você
-                gosta de comer. Resultado: você segue por alguns dias e desiste.
+            <div className="space-y-6 text-lg leading-relaxed text-zinc-400">
+              <p data-revelar style={atraso(1)}>
+                Cardápio genérico ignora seu peso, sua rotina, seu horário de trabalho e, principalmente, o que você gosta de comer. Resultado: você
+                segue por alguns dias e desiste.
               </p>
-              <p>
-                A NutriX parte de você. Calcula as suas necessidades, monta refeições com alimentos que você aceita e te
-                dá duas opções equivalentes em cada uma, para você ter liberdade sem sair da meta.
+              <p data-revelar style={atraso(2)}>
+                A NutriX parte de você. Calcula as suas necessidades, monta refeições com alimentos que você aceita e te dá duas opções equivalentes
+                em cada uma, para você ter liberdade sem sair da meta.
               </p>
-              <p className="font-medium text-zinc-900">
+              <p data-revelar style={atraso(3)} className="text-2xl font-semibold text-white">
                 Simples por fora, criteriosa por dentro.
               </p>
             </div>
@@ -560,34 +660,39 @@ export default function Inicio() {
         </section>
 
         {/* Acompanhamento profissional */}
-        <section className="px-5 pb-24 lg:pb-32">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-zinc-950 px-8 py-14 text-white sm:px-14 lg:py-20">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-emerald-500/25 blur-[100px]" />
+        <section className="px-5 pb-24 lg:pb-36">
+          <div data-revelar className="nx-vidro relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] px-7 py-14 sm:px-14 lg:py-20">
+            <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.25),transparent)] blur-2xl" />
             <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
               <div>
                 <Selo>
                   <Stethoscope className="h-3.5 w-3.5" aria-hidden /> Acompanhamento profissional
                 </Selo>
-                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                  Todo plano passa pelas mãos de um nutricionista.
+                <h2 className={`mt-6 ${TITULO} text-4xl leading-[1.05] sm:text-5xl`}>
+                  <span className="nx-texto-prata">Todo plano passa pelas mãos de</span> <span className="nx-texto-luz">um nutricionista.</span>
                 </h2>
-                <p className="mt-6 text-lg leading-relaxed text-zinc-300">
-                  A tecnologia faz o trabalho pesado e um profissional revisa o resultado. Nenhum cardápio é liberado
-                  sem essa revisão, e cada ajuste da sua dieta passa pelo mesmo cuidado.
+                <p className="mt-6 text-lg leading-relaxed text-zinc-400">
+                  A tecnologia faz o trabalho pesado e um profissional revisa o resultado. Nenhum cardápio é liberado sem essa revisão, e cada ajuste da
+                  sua dieta passa pelo mesmo cuidado.
                 </p>
               </div>
-              <ol className="grid gap-4">
+              <ol className="relative grid gap-4">
+                <span className="absolute bottom-8 left-[2.15rem] top-8 w-px bg-gradient-to-b from-nx-verde/60 via-nx-ciano/60 to-nx-violeta/60" aria-hidden />
                 {[
                   { icone: Sparkles, t: "A inteligência artificial monta", d: "Combinações variadas com os alimentos que você gosta e aceita." },
                   { icone: Calculator, t: "O motor de cálculo confere", d: "Calorias, macros, equivalência das opções e restrições pela tabela TACO." },
                   { icone: BadgeCheck, t: "O nutricionista revisa e aprova", d: "Só depois disso o plano chega até você, e o mesmo vale para cada ajuste." },
-                ].map(({ icone: Icone, t, d }, i) => (
-                  <li key={t} className={`flex gap-4 rounded-3xl border p-6 ${i === 2 ? "border-emerald-400/40 bg-emerald-400/10" : "border-white/10 bg-white/[0.03]"}`}>
-                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-white/5 text-emerald-300">
-                      <Icone className="h-5 w-5" aria-hidden />
-                    </span>
+                ].map(({ icone, t, d }, i) => (
+                  <li
+                    key={t}
+                    data-revelar
+                    style={atraso(i + 1)}
+                    className={`nx-spot relative flex gap-4 rounded-3xl border p-5 sm:p-6 ${i === 2 ? "nx-borda border-white/10 bg-white/[0.06]" : "border-white/[0.07] bg-black/30"}`}
+                  >
+                    <Icone icone={icone} />
                     <div>
-                      <p className="font-semibold">{t}</p>
+                      <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">Etapa {i + 1}</p>
+                      <p className="mt-1 font-semibold text-white">{t}</p>
                       <p className="mt-1 text-sm leading-relaxed text-zinc-400">{d}</p>
                     </div>
                   </li>
@@ -598,25 +703,18 @@ export default function Inicio() {
         </section>
 
         {/* Como funciona */}
-        <section id="como-funciona" className="scroll-mt-24 bg-white">
+        <section id="como-funciona" className="scroll-mt-24 relative">
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
-            <div className="max-w-2xl">
-              <SeloClaro>Como funciona</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Do questionário ao prato em quatro passos.
-              </h2>
-            </div>
-            <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {passos.map(({ icone: Icone, titulo, texto }, i) => (
-                <li key={titulo} className="group relative rounded-3xl border border-zinc-200 bg-[#f7f6f2] p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-zinc-900/5">
+            <Cabecalho selo="Como funciona" titulo="Do questionário ao prato" destaque="em quatro passos." />
+            <ol className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {passos.map(({ icone, titulo, texto }, i) => (
+                <li key={titulo} data-revelar style={atraso(i)} className="nx-spot nx-sobe nx-vidro group relative rounded-3xl p-7">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-950 text-emerald-400">
-                      <Icone className="h-5 w-5" aria-hidden />
-                    </span>
-                    <span className="font-[family-name:var(--font-inter)] font-bold text-5xl text-zinc-200">0{i + 1}</span>
+                    <Icone icone={icone} />
+                    <span className={`${TITULO} text-6xl text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)]`}>0{i + 1}</span>
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold">{titulo}</h3>
-                  <p className="mt-3 leading-relaxed text-zinc-600">{texto}</p>
+                  <h3 className="mt-7 text-xl font-semibold text-white">{titulo}</h3>
+                  <p className="mt-3 leading-relaxed text-zinc-400">{texto}</p>
                 </li>
               ))}
             </ol>
@@ -624,21 +722,20 @@ export default function Inicio() {
         </section>
 
         {/* Método */}
-        <section id="metodo" className="scroll-mt-24 bg-zinc-950 text-white">
+        <section id="metodo" className="scroll-mt-24 relative">
+          <div className="nx-linha mx-auto max-w-6xl" />
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <div className="lg:sticky lg:top-28 lg:self-start">
-                <Selo>O método NutriX</Selo>
-                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                  Ciência da nutrição, aplicada aos seus números.
-                </h2>
-                <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-                  Nada de chute. Cada meta do seu plano sai de equações reconhecidas e de regras de segurança, e cada
-                  alimento tem seus valores conferidos na Tabela Brasileira de Composição de Alimentos.
-                </p>
-                <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-                  <p className="text-xs uppercase tracking-widest text-zinc-500">Exemplo de metas calculadas</p>
-                  <div className="mt-4 grid grid-cols-3 gap-4 text-center">
+                <Cabecalho
+                  selo="O método NutriX"
+                  titulo="Ciência da nutrição,"
+                  destaque="aplicada aos seus números."
+                  texto="Nada de chute. Cada meta do seu plano sai de equações reconhecidas e de regras de segurança, e cada alimento tem seus valores conferidos na Tabela Brasileira de Composição de Alimentos."
+                />
+                <div data-revelar className="nx-vidro-forte nx-scan mt-10 rounded-3xl p-6">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Exemplo de metas calculadas</p>
+                  <div className="mt-4 grid grid-cols-3 gap-3 text-center">
                     {[
                       ["1.850", "kcal/dia"],
                       ["140 g", "proteína"],
@@ -647,32 +744,32 @@ export default function Inicio() {
                       ["57 g", "gorduras"],
                       ["26 g", "fibras"],
                     ].map(([v, r]) => (
-                      <div key={r} className="rounded-2xl bg-white/5 px-2 py-3">
+                      <div key={r} className="rounded-2xl border border-white/5 bg-white/[0.04] px-2 py-3">
                         <p className="text-lg font-semibold text-white">{v}</p>
-                        <p className="text-xs text-zinc-400">{r}</p>
+                        <p className="text-xs text-zinc-500">{r}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 text-[11px] text-zinc-500">Valores ilustrativos. Os seus são calculados a partir das suas respostas.</p>
+                  <p className="mt-4 text-[11px] text-zinc-600">Valores ilustrativos. Os seus são calculados a partir das suas respostas.</p>
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                {metodo.map(({ icone: Icone, titulo, texto }) => (
-                  <div key={titulo} className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-7">
-                    <Icone className="h-6 w-6 text-emerald-400" aria-hidden />
-                    <h3 className="mt-5 text-lg font-semibold">{titulo}</h3>
+                {metodo.map(({ icone, titulo, texto }, i) => (
+                  <div key={titulo} data-revelar style={atraso(i % 2)} className="nx-spot nx-sobe nx-vidro rounded-3xl p-7">
+                    <Icone icone={icone} />
+                    <h3 className="mt-5 text-lg font-semibold text-white">{titulo}</h3>
                     <p className="mt-2 leading-relaxed text-zinc-400">{texto}</p>
                   </div>
                 ))}
-                <div className="rounded-3xl border border-emerald-400/30 bg-emerald-400/10 p-7 sm:col-span-2">
+                <div data-revelar className="nx-borda nx-spot rounded-3xl bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-7 sm:col-span-2">
                   <div className="flex items-start gap-4">
-                    <Database className="mt-1 h-6 w-6 flex-none text-emerald-300" aria-hidden />
+                    <Icone icone={Database} />
                     <div>
-                      <h3 className="text-lg font-semibold">A IA escolhe, o código confere, o nutricionista aprova</h3>
-                      <p className="mt-2 leading-relaxed text-zinc-300">
-                        A inteligência artificial monta combinações saborosas e variadas. Depois, um motor de cálculo
-                        soma cada alimento pela tabela TACO, confere as metas do dia, a equivalência das opções e as suas
-                        restrições. Por fim, um nutricionista revisa e aprova o plano antes de ele chegar até você.
+                      <h3 className="text-lg font-semibold text-white">A IA escolhe, o código confere, o nutricionista aprova</h3>
+                      <p className="mt-2 leading-relaxed text-zinc-400">
+                        A inteligência artificial monta combinações saborosas e variadas. Depois, um motor de cálculo soma cada alimento pela tabela
+                        TACO, confere as metas do dia, a equivalência das opções e as suas restrições. Por fim, um nutricionista revisa e aprova o plano
+                        antes de ele chegar até você.
                       </p>
                     </div>
                   </div>
@@ -685,61 +782,60 @@ export default function Inicio() {
         {/* Cardápio de 7 dias */}
         <section id="cardapio" className="scroll-mt-24 mx-auto max-w-6xl px-5 py-24 lg:py-32">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <SeloClaro>Seu cardápio</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Segunda a domingo, comida de verdade.
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-                Seu plano cobre os 7 dias da semana, com refeições brasileiras e ingredientes fáceis de achar. Cada
-                refeição tem duas opções equivalentes, gramas, medidas caseiras, modo de preparo e foto.
-              </p>
-            </div>
-            <p className="text-sm text-zinc-500">Exemplo ilustrativo. O seu é montado com base nas suas respostas.</p>
+            <Cabecalho
+              selo="Seu cardápio"
+              titulo="Segunda a domingo,"
+              destaque="comida de verdade."
+              texto="Seu plano cobre os 7 dias da semana, com refeições brasileiras e ingredientes fáceis de achar. Cada refeição tem duas opções equivalentes, gramas, medidas caseiras, modo de preparo e foto."
+            />
+            <p className="text-sm text-zinc-600">Exemplo ilustrativo. O seu é montado com base nas suas respostas.</p>
           </div>
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {dias.map(({ dia, refeicoes, livre }) => (
-              <div key={dia} className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
+            {dias.map(({ dia, refeicoes, livre }, di) => (
+              <div key={dia} data-revelar style={atraso(di % 4)} className="nx-spot nx-sobe nx-vidro rounded-3xl p-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-[family-name:var(--font-inter)] font-bold text-2xl">{dia}</span>
-                  <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-500">4 refeições · 2 opções</span>
+                  <span className={`${TITULO} text-3xl text-white`}>{dia}</span>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-zinc-500">4 refeições · 2 opções</span>
                 </div>
                 <ul className="mt-5 space-y-3">
                   {refeicoes.map((r, i) => (
                     <li key={r} className="flex gap-3">
-                      <span className={`mt-1.5 h-2 w-2 flex-none rounded-full ${livre === i ? "bg-amber-400" : "bg-emerald-500"}`} />
+                      <span
+                        className={`mt-1.5 h-2 w-2 flex-none rounded-full ${livre === i ? "bg-amber-400 shadow-[0_0_10px_#fbbf24]" : "bg-nx-verde shadow-[0_0_10px_#2bd67b]"}`}
+                      />
                       <div>
-                        <p className="text-xs uppercase tracking-wider text-zinc-400">{nomesRefeicao[i]}</p>
-                        <p className={livre === i ? "font-medium text-amber-700" : "text-zinc-800"}>{r}</p>
+                        <p className="text-[11px] uppercase tracking-[0.15em] text-zinc-600">{nomesRefeicao[i]}</p>
+                        <p className={livre === i ? "font-medium text-amber-300" : "text-zinc-200"}>{r}</p>
                       </div>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
-            <div className="flex flex-col justify-between rounded-3xl border border-amber-200 bg-amber-50 p-6">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">Refeição livre</span>
-                <p className="mt-3 text-lg font-bold text-zinc-900">Opcional e no dia que você escolher.</p>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-700">
-                  No questionário você marca se quer uma refeição livre por semana e em qual dia. A NutriX monta o plano
-                  contando com ela. Se não quiser, os 7 dias vêm completos.
+            <div data-revelar style={atraso(3)} className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-amber-300/20 bg-gradient-to-br from-amber-400/[0.12] via-amber-400/[0.03] to-transparent p-6">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-amber-400/20 blur-3xl" />
+              <div className="relative">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">Refeição livre</span>
+                <p className="mt-3 text-lg font-bold text-white">Opcional e no dia que você escolher.</p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  No questionário você marca se quer uma refeição livre por semana e em qual dia. A NutriX monta o plano contando com ela. Se não
+                  quiser, os 7 dias vêm completos.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
               { icone: Scale, t: "Gramas e medidas caseiras", d: "120 g de arroz = 4 colheres de sopa. Cru ou cozido sempre indicado." },
               { icone: ChefHat, t: "Modo de preparo", d: "Passo a passo simples, pensado para a rotina corrida." },
               { icone: RefreshCw, t: "Trocas inteligentes", d: "Faltou um ingrediente? Troque por um equivalente sem sair da meta." },
-            ].map(({ icone: Icone, t, d }) => (
-              <div key={t} className="flex gap-4 rounded-3xl bg-zinc-950 p-6 text-white">
-                <Icone className="h-6 w-6 flex-none text-emerald-400" aria-hidden />
+            ].map(({ icone, t, d }, i) => (
+              <div key={t} data-revelar style={atraso(i)} className="nx-spot flex gap-4 rounded-3xl border border-white/[0.07] bg-black/40 p-6">
+                <Icone icone={icone} />
                 <div>
-                  <p className="font-semibold">{t}</p>
+                  <p className="font-semibold text-white">{t}</p>
                   <p className="mt-1 text-sm leading-relaxed text-zinc-400">{d}</p>
                 </div>
               </div>
@@ -748,22 +844,15 @@ export default function Inicio() {
         </section>
 
         {/* Regras */}
-        <section className="bg-white">
+        <section className="relative">
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
-            <div className="mx-auto max-w-3xl text-center">
-              <SeloClaro>Nossos compromissos</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Regras que o seu plano nunca quebra.
-              </h2>
-            </div>
-            <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-200 md:grid-cols-2 lg:grid-cols-3">
-              {regras.map(({ icone: Icone, titulo, texto }) => (
-                <div key={titulo} className="bg-white p-8">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-                    <Icone className="h-5 w-5" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold">{titulo}</h3>
-                  <p className="mt-2 leading-relaxed text-zinc-600">{texto}</p>
+            <Cabecalho centro selo="Nossos compromissos" titulo="Regras que o seu plano" destaque="nunca quebra." />
+            <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {regras.map(({ icone, titulo, texto }, i) => (
+                <div key={titulo} data-revelar style={atraso(i % 3)} className="nx-spot nx-sobe nx-vidro rounded-3xl p-8">
+                  <Icone icone={icone} />
+                  <h3 className="mt-6 text-lg font-semibold text-white">{titulo}</h3>
+                  <p className="mt-2 leading-relaxed text-zinc-400">{texto}</p>
                 </div>
               ))}
             </div>
@@ -771,20 +860,16 @@ export default function Inicio() {
         </section>
 
         {/* Luna */}
-        <section id="luna" className="scroll-mt-24 relative overflow-hidden bg-zinc-950 text-white">
-          <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-emerald-500/20 blur-[120px]" />
+        <section id="luna" className="scroll-mt-24 relative overflow-hidden">
+          <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(139,124,246,0.22),transparent)] blur-2xl" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 lg:grid-cols-2 lg:py-32">
             <div>
-              <Selo>
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden /> Assistente 24h
-              </Selo>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Conheça a Luna. Ela está com você em cada refeição.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-                Dúvida sobre quantidade, troca de ingrediente ou como preparar um prato? A Luna responde na hora, de dia
-                ou de madrugada, sempre com base no seu plano.
-              </p>
+              <Cabecalho
+                selo="Assistente 24h"
+                titulo="Conheça a Luna."
+                destaque="Ela está com você em cada refeição."
+                texto="Dúvida sobre quantidade, troca de ingrediente ou como preparar um prato? A Luna responde na hora, de dia ou de madrugada, sempre com base no seu plano."
+              />
               <ul className="mt-8 space-y-4">
                 {[
                   "Explica seu plano e suas metas em linguagem simples",
@@ -792,10 +877,10 @@ export default function Inicio() {
                   "Converte gramas em medidas caseiras",
                   "Nunca altera sua dieta sem você saber",
                   "Encaminha dúvidas clínicas para um profissional de saúde",
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-zinc-200">
-                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-400/20">
-                      <Check className="h-3 w-3 text-emerald-300" aria-hidden />
+                ].map((t, i) => (
+                  <li key={t} data-revelar style={atraso(i)} className="flex items-start gap-3 text-zinc-300">
+                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-nx-verde/15 ring-1 ring-nx-verde/40">
+                      <Check className="h-3 w-3 text-nx-verde" aria-hidden />
                     </span>
                     {t}
                   </li>
@@ -809,43 +894,40 @@ export default function Inicio() {
         {/* Evolução */}
         <section className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
           <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div className="order-2 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm lg:order-1">
+            <div data-revelar className="nx-vidro-forte nx-borda order-2 rounded-3xl p-7 lg:order-1">
               <div className="flex items-center justify-between">
-                <p className="font-semibold">Suas pesagens</p>
+                <p className="font-semibold text-white">Suas pesagens</p>
                 <span className="flex items-center gap-2 text-xs text-zinc-500">
-                  <span className="h-0.5 w-5 rounded bg-emerald-600" /> tendência
+                  <span className="h-0.5 w-5 rounded bg-gradient-to-r from-nx-verde to-nx-ciano" /> tendência
                 </span>
               </div>
               <div className="mt-6">
                 <GraficoTendencia />
               </div>
-              <div className="mt-6 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-900">
-                <p className="font-semibold">Análise da NutriX</p>
-                <p className="mt-1 text-emerald-800">
-                  A tendência das últimas semanas está dentro do esperado para o seu objetivo. Nenhum ajuste necessário
-                  agora.
+              <div className="mt-6 rounded-2xl border border-white/5 bg-white/[0.04] p-4 text-sm">
+                <p className="flex items-center gap-2 font-semibold text-white">
+                  <span className="nx-ponto" /> Análise da NutriX
                 </p>
+                <p className="mt-1 text-zinc-400">A tendência das últimas semanas está dentro do esperado para o seu objetivo. Nenhum ajuste necessário agora.</p>
               </div>
-              <p className="mt-3 text-center text-[11px] text-zinc-400">Gráfico ilustrativo</p>
+              <p className="mt-3 text-center text-[11px] text-zinc-600">Gráfico ilustrativo</p>
             </div>
             <div className="order-1 lg:order-2">
-              <SeloClaro>Acompanhamento contínuo</SeloClaro>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                O peso oscila. O seu plano não entra em pânico.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-zinc-600">
-                Retenção de líquido, sal, sono e ciclo menstrual mexem na balança todos os dias. Por isso a NutriX olha a
-                tendência de várias pesagens, considera como foi a sua adesão e só então decide se é hora de ajustar.
-              </p>
-              <ul className="mt-8 space-y-3 text-zinc-700">
+              <Cabecalho
+                selo="Acompanhamento contínuo"
+                titulo="O peso oscila."
+                destaque="O seu plano não entra em pânico."
+                texto="Retenção de líquido, sal, sono e ciclo menstrual mexem na balança todos os dias. Por isso a NutriX olha a tendência de várias pesagens, considera como foi a sua adesão e só então decide se é hora de ajustar."
+              />
+              <ul className="mt-8 space-y-3 text-zinc-300">
                 {[
                   "Mínimo de três pesagens em duas semanas antes de qualquer ajuste",
                   "Mudanças pequenas e graduais nas calorias",
                   "Se a adesão foi baixa, primeiro ajudamos você a seguir o plano",
                   "Histórico completo de peso, medidas e planos anteriores",
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <Check className="mt-1 h-4 w-4 flex-none text-emerald-600" aria-hidden /> {t}
+                ].map((t, i) => (
+                  <li key={t} data-revelar style={atraso(i)} className="flex items-start gap-3">
+                    <Check className="mt-1 h-4 w-4 flex-none text-nx-verde" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
@@ -854,26 +936,29 @@ export default function Inicio() {
         </section>
 
         {/* Para quem é */}
-        <section className="bg-white">
+        <section className="relative">
           <div className="mx-auto max-w-6xl px-5 py-24 lg:py-32">
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
               <div>
-                <SeloClaro>Para quem é</SeloClaro>
-                <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                  Um plano para cada objetivo.
-                </h2>
-                <p className="mt-6 text-lg leading-relaxed text-zinc-600">
-                  Escolha o seu objetivo no questionário. A NutriX ajusta calorias, proteínas e a distribuição das
-                  refeições para ele.
-                </p>
-                <p className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
-                  A NutriX é indicada para adultos saudáveis. Gestantes, lactantes, menores de idade e pessoas com
-                  doenças como diabetes, doença renal ou transtornos alimentares devem ter acompanhamento profissional.
+                <Cabecalho
+                  selo="Para quem é"
+                  titulo="Um plano para"
+                  destaque="cada objetivo."
+                  texto="Escolha o seu objetivo no questionário. A NutriX ajusta calorias, proteínas e a distribuição das refeições para ele."
+                />
+                <p data-revelar className="mt-6 rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-sm leading-relaxed text-amber-100/90">
+                  A NutriX é indicada para adultos saudáveis. Gestantes, lactantes, menores de idade e pessoas com doenças como diabetes, doença renal ou
+                  transtornos alimentares devem ter acompanhamento profissional.
                 </p>
               </div>
               <div className="flex flex-wrap content-start gap-3">
-                {objetivos.map((o) => (
-                  <span key={o} className="rounded-full border border-zinc-200 bg-[#f7f6f2] px-5 py-3 text-base text-zinc-800">
+                {objetivos.map((o, i) => (
+                  <span
+                    key={o}
+                    data-revelar
+                    style={atraso(i)}
+                    className="nx-vidro rounded-full px-5 py-3 text-base text-zinc-200 transition hover:border-nx-verde/40 hover:text-white hover:shadow-[0_0_30px_-8px_rgba(43,214,123,0.6)]"
+                  >
                     {o}
                   </span>
                 ))}
@@ -884,19 +969,15 @@ export default function Inicio() {
 
         {/* Comparativo */}
         <section className="mx-auto max-w-5xl px-5 py-24 lg:py-32">
-          <div className="text-center">
-            <SeloClaro>Comparativo</SeloClaro>
-            <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-              Por que a NutriX é diferente.
-            </h2>
-          </div>
-          <div className="mt-14 overflow-x-auto rounded-3xl border border-zinc-200 bg-white shadow-sm">
+          <Cabecalho centro selo="Comparativo" titulo="Por que a NutriX" destaque="é diferente." />
+          <div data-revelar className="nx-vidro mt-14 overflow-x-auto rounded-3xl">
             <table className="w-full min-w-[560px] text-sm">
               <thead>
-                <tr className="border-b border-zinc-200">
+                <tr className="border-b border-white/10">
                   <th className="p-5 text-left font-medium text-zinc-500">Recurso</th>
-                  <th className="bg-zinc-950 p-5 text-center font-semibold text-white">
-                    <span className="tracking-[0.2em]">NUTRIX</span>
+                  <th className="relative p-5 text-center font-semibold text-white">
+                    <span className="absolute inset-x-2 inset-y-0 rounded-t-2xl bg-gradient-to-b from-nx-verde/15 to-transparent" aria-hidden />
+                    <span className="relative tracking-[0.25em]">NUTRIX</span>
                   </th>
                   <th className="p-5 text-center font-medium text-zinc-500">Dieta da internet</th>
                   <th className="p-5 text-center font-medium text-zinc-500">Planilha por conta própria</th>
@@ -904,9 +985,9 @@ export default function Inicio() {
               </thead>
               <tbody>
                 {comparativo.map((l) => (
-                  <tr key={l.item} className="border-b border-zinc-100 last:border-0">
-                    <td className="p-5 text-zinc-800">{l.item}</td>
-                    <td className="bg-zinc-950/[0.03] p-5">
+                  <tr key={l.item} className="border-b border-white/5 transition last:border-0 hover:bg-white/[0.02]">
+                    <td className="p-5 text-zinc-300">{l.item}</td>
+                    <td className="bg-white/[0.03] p-5">
                       <CelulaComparativo v={l.nutrix} />
                     </td>
                     <td className="p-5">
@@ -923,19 +1004,19 @@ export default function Inicio() {
         </section>
 
         {/* Segurança */}
-        <section className="bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-24 lg:py-28">
-            <div className="grid gap-6 md:grid-cols-3">
+        <section className="relative">
+          <div className="mx-auto max-w-6xl px-5 py-16 lg:py-24">
+            <div className="grid gap-4 md:grid-cols-3">
               {[
                 { icone: ServerCog, t: "Servidores no Brasil", d: "Seus dados ficam armazenados em São Paulo." },
                 { icone: Lock, t: "Só você acessa", d: "Regras de acesso no banco garantem que ninguém vê os dados de outra pessoa." },
                 { icone: ShieldCheck, t: "Conforme a LGPD", d: "Consentimento claro, uso só para o seu plano e exclusão quando você pedir." },
-              ].map(({ icone: Icone, t, d }) => (
-                <div key={t} className="flex gap-4 rounded-3xl border border-zinc-200 p-7">
-                  <Icone className="h-6 w-6 flex-none text-emerald-700" aria-hidden />
+              ].map(({ icone, t, d }, i) => (
+                <div key={t} data-revelar style={atraso(i)} className="nx-spot nx-vidro flex gap-4 rounded-3xl p-7">
+                  <Icone icone={icone} />
                   <div>
-                    <p className="font-semibold">{t}</p>
-                    <p className="mt-1 leading-relaxed text-zinc-600">{d}</p>
+                    <p className="font-semibold text-white">{t}</p>
+                    <p className="mt-1 leading-relaxed text-zinc-400">{d}</p>
                   </div>
                 </div>
               ))}
@@ -944,41 +1025,35 @@ export default function Inicio() {
         </section>
 
         {/* Preço */}
-        <section id="preco" className="scroll-mt-24 relative overflow-hidden bg-zinc-950 text-white">
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/25 blur-[140px]" />
+        <section id="preco" className="scroll-mt-24 relative overflow-hidden">
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(43,214,123,0.2),rgba(56,189,248,0.12),transparent)] blur-2xl" />
           <div className="relative mx-auto max-w-6xl px-5 py-24 lg:py-32">
-            <div className="mx-auto max-w-2xl text-center">
-              <Selo>Assinatura</Selo>
-              <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-                Tudo isso por menos de {"R$\u00a0" + PRECO_DIA} por dia.
-              </h2>
-            </div>
-            <div className="mx-auto mt-14 max-w-lg rounded-[2rem] bg-gradient-to-b from-emerald-300/60 via-white/10 to-white/5 p-px">
-              <div className="rounded-[2rem] bg-zinc-900 p-8 sm:p-10">
+            <Cabecalho centro selo="Assinatura" titulo="Tudo isso por menos de" destaque={`R$ ${PRECO_DIA} por dia.`} />
+            <div data-revelar className="nx-borda mx-auto mt-14 max-w-lg rounded-[2rem]">
+              <div className="nx-vidro-forte relative overflow-hidden rounded-[2rem] p-8 sm:p-10">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
                 <div className="flex items-center justify-between">
                   <p className="text-lg font-semibold">NutriX mensal</p>
-                  <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-300">Plano completo</span>
+                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-200">Plano completo</span>
                 </div>
                 <p className="mt-6 flex items-baseline gap-2">
-                  <span className="text-lg text-zinc-400">R$</span>
-                  <span className="font-[family-name:var(--font-inter)] font-bold text-7xl">{PRECO}</span>
-                  <span className="text-zinc-400">/mês</span>
+                  <span className="text-lg text-zinc-500">R$</span>
+                  <span className={`${TITULO} nx-texto-prata text-7xl sm:text-8xl`}>{PRECO}</span>
+                  <span className="text-zinc-500">/mês</span>
                 </p>
-                <p className="mt-2 text-sm text-zinc-400">Cobrança automática no cartão. Cancele quando quiser.</p>
-                <ul className="mt-8 space-y-3.5">
+                <p className="mt-2 text-sm text-zinc-500">Cobrança automática no cartão. Cancele quando quiser.</p>
+                <div className="nx-linha my-8" />
+                <ul className="space-y-3.5">
                   {incluso.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-zinc-200">
-                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-400/20">
-                        <Check className="h-3 w-3 text-emerald-300" aria-hidden />
+                    <li key={item} className="flex items-start gap-3 text-zinc-300">
+                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-nx-verde/15 ring-1 ring-nx-verde/40">
+                        <Check className="h-3 w-3 text-nx-verde" aria-hidden />
                       </span>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={LINK_CTA}
-                  className="mt-10 flex items-center justify-center gap-2 rounded-full bg-emerald-400 px-8 py-4 text-lg font-semibold text-zinc-950 transition hover:bg-emerald-300"
-                >
+                <Link href={LINK_CTA} className="nx-botao mt-10 flex w-full px-8 py-4 text-lg">
                   Assinar agora <ArrowRight className="h-5 w-5" aria-hidden />
                 </Link>
                 <p className="mt-4 flex items-center justify-center gap-2 text-xs text-zinc-500">
@@ -991,22 +1066,17 @@ export default function Inicio() {
 
         {/* FAQ */}
         <section className="mx-auto max-w-3xl px-5 py-24 lg:py-32">
-          <div className="text-center">
-            <SeloClaro>Dúvidas</SeloClaro>
-            <h2 className="mt-6 font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-5xl">
-              Perguntas frequentes.
-            </h2>
-          </div>
-          <div className="mt-14 divide-y divide-zinc-200 rounded-3xl border border-zinc-200 bg-white">
+          <Cabecalho centro selo="Dúvidas" titulo="Perguntas" destaque="frequentes." />
+          <div className="mt-14 space-y-3">
             {perguntas.map(({ p, r }) => (
-              <details key={p} className="group px-6 py-5 sm:px-8">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              <details key={p} data-revelar className="nx-vidro group rounded-2xl px-6 py-5 transition open:bg-white/[0.06] sm:px-8">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium text-white [&::-webkit-details-marker]:hidden">
                   {p}
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition group-open:rotate-45">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-zinc-400 transition duration-300 group-open:rotate-45 group-open:border-nx-verde/50 group-open:text-nx-verde">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 leading-relaxed text-zinc-600">{r}</p>
+                <p className="mt-4 leading-relaxed text-zinc-400">{r}</p>
               </details>
             ))}
           </div>
@@ -1014,29 +1084,27 @@ export default function Inicio() {
 
         {/* CTA final */}
         <section className="px-5 pb-24">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-emerald-600 via-emerald-700 to-zinc-950 px-8 py-16 text-center text-white sm:px-16 sm:py-24">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-lime-300/20 blur-3xl" />
-            <h2 className="relative mx-auto max-w-3xl font-[family-name:var(--font-inter)] font-bold text-4xl leading-tight tracking-tight sm:text-6xl">
-              Comece hoje a comer do seu jeito, com método.
-            </h2>
-            <p className="relative mx-auto mt-6 max-w-xl text-lg text-emerald-50/80">
-              Responda o questionário em poucos minutos e receba seu plano de 7 dias.
-            </p>
-            <Link
-              href={LINK_CTA}
-              className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-lg font-semibold text-zinc-950 transition hover:bg-emerald-50"
-            >
-              Quero meu plano por R$ {PRECO}/mês <ArrowRight className="h-5 w-5" aria-hidden />
-            </Link>
+          <div data-revelar className="nx-borda relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]">
+            <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-b from-[#0b1320] to-nx-tinta px-8 py-20 text-center sm:px-16 sm:py-28">
+              <div className="nx-piso" aria-hidden />
+              <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.3),rgba(43,214,123,0.15),transparent)] blur-2xl" />
+              <h2 className={`relative mx-auto max-w-3xl ${TITULO} text-4xl leading-[1.05] sm:text-6xl`}>
+                <span className="nx-texto-prata">Comece hoje a comer do seu jeito,</span> <span className="nx-texto-luz">com método.</span>
+              </h2>
+              <p className="relative mx-auto mt-6 max-w-xl text-lg text-zinc-400">Responda o questionário em poucos minutos e receba seu plano de 7 dias.</p>
+              <Link href={LINK_CTA} className="nx-botao relative mt-10 px-8 py-4 text-lg">
+                Quero meu plano por R$ {PRECO}/mês <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-zinc-950 text-zinc-400">
+      <footer className="relative z-10 border-t border-white/5 bg-black/40 text-zinc-500 backdrop-blur">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-8 w-auto" />
+            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-7 w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               Nutrição personalizada com cálculos reconhecidos e valores da Tabela Brasileira de Composição de Alimentos.
             </p>
@@ -1059,7 +1127,7 @@ export default function Inicio() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10">
+        <div className="border-t border-white/5">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" aria-hidden /> Dados protegidos conforme a LGPD.

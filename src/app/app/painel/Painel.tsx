@@ -32,6 +32,7 @@ import { aplicarDesfazer, aplicarTroca, totalItens, type DiaSalvo, type PedidoTr
 import type { ResultadoTroca } from "../actions";
 import { ABREV_DIAS, DICAS_GERAIS, DICAS_OBJETIVO, NOMES_DIAS, fmt, kcalItem, listaDeCompras, textoPeso } from "./conteudo";
 import TrocarAlimento, { type AlvoTroca } from "./TrocarAlimento";
+import Palavras from "@/components/cinema/Palavras";
 
 export interface MetaPainel {
   kcal: number;
@@ -67,9 +68,9 @@ export interface PropsPainel {
 }
 
 const COR = {
-  proteina: { barra: "bg-emerald-400", texto: "text-emerald-300", traco: "#34d399" },
-  carbo: { barra: "bg-lime-300", texto: "text-lime-200", traco: "#bef264" },
-  gordura: { barra: "bg-amber-300", texto: "text-amber-200", traco: "#fcd34d" },
+  proteina: { barra: "bg-nx-verde", texto: "text-nx-verde", traco: "#2bd67b" },
+  carbo: { barra: "bg-nx-ciano", texto: "text-nx-ciano", traco: "#38bdf8" },
+  gordura: { barra: "bg-nx-violeta", texto: "text-nx-violeta", traco: "#8b7cf6" },
 };
 
 function iconeRefeicao(nome: string) {
@@ -157,27 +158,21 @@ export default function Painel(p: PropsPainel) {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-48 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]" />
-          <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-lime-300/10 blur-[100px]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-        </div>
+        <div className="nx-piso opacity-60" aria-hidden />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-12 pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-16 lg:pt-36">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden /> Seu plano está pronto
+            <span className="nx-selo nx-entra">
+              <span className="nx-ponto" aria-hidden /> Seu plano está pronto
             </span>
-            <h1 className="mt-6 font-[family-name:var(--font-inter)] text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              {p.nome ? `Olá, ${p.nome}.` : "Olá!"}{" "}
-              <span className="bg-gradient-to-r from-emerald-300 via-lime-200 to-emerald-400 bg-clip-text text-transparent">
-                Sua semana já está no prato.
-              </span>
+            <h1 className="mt-6 font-[family-name:var(--font-inter)] text-[2.6rem] font-bold leading-[1.03] tracking-[-0.035em] sm:text-6xl lg:text-7xl" style={{ perspective: "800px" }}>
+              <Palavras className="nx-texto-prata" texto={p.nome ? `Olá, ${p.nome}.` : "Olá!"} />
+              <Palavras className="nx-texto-luz" texto="Sua semana já está no prato." inicio={2} />
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            <p className="nx-entra mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg" style={{ "--atraso": "600ms" } as React.CSSProperties}>
               Cardápio de segunda a domingo para <strong className="font-semibold text-white">{p.objetivo.nome.toLowerCase()}</strong>, com 2
               opções equivalentes em cada refeição. Faltou algum alimento em casa? Troque por outro e a NutriX recalcula as quantidades na hora.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2 text-xs text-zinc-300">
+            <ul className="nx-entra mt-6 flex flex-wrap gap-2 text-xs text-zinc-300" style={{ "--atraso": "750ms" } as React.CSSProperties}>
               {[
                 [CalendarDays, `Montado em ${p.montadoEm}`],
                 [BadgeCheck, "Conferido pela tabela TACO"],
@@ -185,8 +180,8 @@ export default function Painel(p: PropsPainel) {
               ].map(([Icone, t]) => {
                 const I = Icone as typeof Check;
                 return (
-                  <li key={t as string} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-                    <I className="h-3.5 w-3.5 text-emerald-300" aria-hidden /> {t as string}
+                  <li key={t as string} className="nx-vidro inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
+                    <I className="h-3.5 w-3.5 text-nx-verde" aria-hidden /> {t as string}
                   </li>
                 );
               })}
@@ -194,12 +189,12 @@ export default function Painel(p: PropsPainel) {
           </div>
 
           {/* Meta diária */}
-          <div className="relative">
-            <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-tr from-emerald-500/25 via-lime-300/10 to-transparent blur-2xl" />
-            <div className="relative rounded-[2rem] border border-white/10 bg-zinc-900/80 p-6 shadow-2xl shadow-black/50 backdrop-blur">
+          <div className="nx-entra relative" style={{ "--atraso": "400ms" } as React.CSSProperties}>
+            <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.22),rgba(43,214,123,0.1),transparent)] blur-2xl" />
+            <div data-tilt="6" className="nx-borda nx-vidro-forte relative rounded-[2rem] p-6">
               <div className="flex items-center justify-between">
                 <p className="text-[11px] uppercase tracking-widest text-zinc-500">Sua meta diária</p>
-                <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-[11px] font-medium text-emerald-300">Calculada para você</span>
+                <span className="rounded-full bg-nx-verde/15 px-3 py-1 text-[11px] font-medium text-nx-verde">Calculada para você</span>
               </div>
               <div className="mt-5 flex items-center gap-4 sm:gap-6">
                 <Rosca
@@ -241,7 +236,7 @@ export default function Painel(p: PropsPainel) {
                 </div>
                 <div className="rounded-2xl bg-white/5 p-4">
                   <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-zinc-500">
-                    <Leaf className="h-3.5 w-3.5 text-lime-300" aria-hidden /> Fibras
+                    <Leaf className="h-3.5 w-3.5 text-nx-ciano" aria-hidden /> Fibras
                   </p>
                   <p className="mt-1 text-xl font-semibold text-white">{fmt(m.fibraG)} g</p>
                   <p className="text-[11px] text-zinc-500">para saciedade e intestino</p>
@@ -274,14 +269,14 @@ export default function Painel(p: PropsPainel) {
       </section>
 
       {/* Cardápio */}
-      <section id="cardapio" className="scroll-mt-24 border-t border-white/5 bg-zinc-950">
+      <section id="cardapio" className="scroll-mt-24 border-t border-white/5">
         <div className="mx-auto max-w-6xl px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">Cardápio da semana</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-nx-verde">Cardápio da semana</p>
               <h2 className="mt-3 font-[family-name:var(--font-inter)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {NOMES_DIAS[dia.dia - 1]}
-                {dia.dia === p.hoje && <span className="ml-3 align-middle text-sm font-medium text-emerald-300">hoje</span>}
+                {dia.dia === p.hoje && <span className="ml-3 align-middle text-sm font-medium text-nx-verde">hoje</span>}
               </h2>
             </div>
             <p className="max-w-sm text-sm text-zinc-400">Escolha a opção A ou B de cada refeição: as duas têm as mesmas calorias. O resumo ao lado acompanha a sua escolha.</p>
@@ -299,12 +294,12 @@ export default function Painel(p: PropsPainel) {
                     key={d.dia}
                     onClick={() => setDiaSel(d.dia)}
                     className={`relative w-[4.6rem] rounded-2xl border px-2 py-3 text-center transition sm:w-auto ${
-                      ativo ? "border-emerald-400/60 bg-emerald-400/10 text-white" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
+                      ativo ? "border-white/30 bg-white/[0.09] text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
                     }`}
                   >
                     <span className="block text-sm font-semibold">{ABREV_DIAS[d.dia - 1]}</span>
-                    <span className={`mt-0.5 block text-[11px] ${ativo ? "text-emerald-200" : "text-zinc-500"}`}>{fmt(kc)} kcal</span>
-                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-emerald-400 px-2 text-[10px] font-semibold text-zinc-950">hoje</span>}
+                    <span className={`mt-0.5 block text-[11px] ${ativo ? "text-zinc-100" : "text-zinc-500"}`}>{fmt(kc)} kcal</span>
+                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-white px-2 text-[10px] font-semibold text-zinc-950 shadow-[0_0_12px_rgba(56,189,248,0.8)]">hoje</span>}
                     {livre && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-300" title="Tem refeição livre" />}
                   </button>
                 );
@@ -346,12 +341,12 @@ export default function Painel(p: PropsPainel) {
                   </p>
                   <p className="text-sm text-zinc-400">de {fmt(m.kcal)}</p>
                 </div>
-                <Barra valor={totalDia.kcal} meta={m.kcal} cor="bg-gradient-to-r from-emerald-400 to-lime-300" grossa />
+                <Barra valor={totalDia.kcal} meta={m.kcal} cor="bg-gradient-to-r from-nx-verde to-nx-ciano" grossa />
                 <div className="mt-5 space-y-3">
                   <BarraMacro nome="Proteínas" valor={totalDia.proteinaG} meta={m.proteinaG} cor={COR.proteina.barra} />
                   <BarraMacro nome="Carboidratos" valor={totalDia.carboidratoG} meta={m.carboidratoG} cor={COR.carbo.barra} />
                   <BarraMacro nome="Gorduras" valor={totalDia.gorduraG} meta={m.gorduraG} cor={COR.gordura.barra} />
-                  <BarraMacro nome="Fibras" valor={totalDia.fibraG} meta={m.fibraG} cor="bg-teal-300" />
+                  <BarraMacro nome="Fibras" valor={totalDia.fibraG} meta={m.fibraG} cor="bg-zinc-300" />
                 </div>
                 {totalDia.porRefeicao.some((x) => x.livre) && (
                   <p className="mt-4 text-xs text-amber-200/80">Hoje tem refeição livre: ela fica fora da conta.</p>
@@ -364,7 +359,7 @@ export default function Painel(p: PropsPainel) {
                       x.livre ? null : (
                         <div
                           key={i}
-                          className={["bg-emerald-400", "bg-lime-300", "bg-amber-300", "bg-teal-300", "bg-emerald-200", "bg-lime-500"][i % 6]}
+                          className={["bg-nx-verde", "bg-nx-ciano", "bg-nx-violeta", "bg-sky-600", "bg-emerald-700", "bg-indigo-400"][i % 6]}
                           style={{ width: `${(x.kcal / Math.max(totalDia.kcal, 1)) * 100}%` }}
                         />
                       ),
@@ -374,7 +369,7 @@ export default function Painel(p: PropsPainel) {
                     {totalDia.porRefeicao.map((x, i) => (
                       <li key={i} className="flex items-center justify-between text-zinc-400">
                         <span className="flex items-center gap-2">
-                          <span className={`h-2 w-2 rounded-full ${x.livre ? "bg-amber-300/40" : ["bg-emerald-400", "bg-lime-300", "bg-amber-300", "bg-teal-300", "bg-emerald-200", "bg-lime-500"][i % 6]}`} />
+                          <span className={`h-2 w-2 rounded-full ${x.livre ? "bg-amber-300/40" : ["bg-nx-verde", "bg-nx-ciano", "bg-nx-violeta", "bg-sky-600", "bg-emerald-700", "bg-indigo-400"][i % 6]}`} />
                           {x.nome}
                         </span>
                         <span className="text-zinc-300">{x.livre ? "livre" : `${fmt(x.kcal)} kcal`}</span>
@@ -396,7 +391,7 @@ export default function Painel(p: PropsPainel) {
       </section>
 
       {/* Suplementos, dicas */}
-      <section className="border-t border-white/5 bg-zinc-950">
+      <section className="border-t border-white/5">
         <div className="mx-auto grid max-w-6xl gap-5 px-5 py-14 lg:grid-cols-3">
           <Bloco icone={Pill} titulo="Suplementos">
             <ul className="space-y-3 text-sm text-zinc-300">
@@ -434,7 +429,7 @@ export default function Painel(p: PropsPainel) {
             <ul className="space-y-2.5 text-sm text-zinc-300">
               {(DICAS_OBJETIVO[p.objetivo.valor] ?? DICAS_OBJETIVO.reeducacao_alimentar!).map((d) => (
                 <li key={d} className="flex gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 flex-none text-emerald-300" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 flex-none text-nx-verde" aria-hidden />
                   {d}
                 </li>
               ))}
@@ -445,7 +440,7 @@ export default function Painel(p: PropsPainel) {
             <ul className="space-y-2.5 text-sm text-zinc-300">
               {DICAS_GERAIS.map((d) => (
                 <li key={d} className="flex gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 flex-none text-emerald-300" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 flex-none text-nx-verde" aria-hidden />
                   {d}
                 </li>
               ))}
@@ -461,11 +456,11 @@ export default function Painel(p: PropsPainel) {
       </section>
 
       {/* Lista de compras */}
-      <section id="compras" className="scroll-mt-24 border-t border-white/5 bg-zinc-950">
+      <section id="compras" className="scroll-mt-24 border-t border-white/5">
         <div className="mx-auto max-w-6xl px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">Lista de compras</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-nx-verde">Lista de compras</p>
               <h2 className="mt-3 font-[family-name:var(--font-inter)] text-3xl font-bold tracking-tight text-white">Tudo o que você vai comer na semana</h2>
             </div>
             <p className="max-w-md text-sm text-zinc-400">
@@ -478,7 +473,7 @@ export default function Painel(p: PropsPainel) {
       </section>
 
       {/* Como foi calculado */}
-      <section className="border-t border-white/5 bg-zinc-950">
+      <section className="border-t border-white/5">
         <div className="mx-auto max-w-6xl px-5 py-14">
           <Detalhes titulo="Como o seu plano foi calculado">
             <div className="grid gap-6 text-sm leading-relaxed text-zinc-400 sm:grid-cols-2">
@@ -532,10 +527,10 @@ export default function Painel(p: PropsPainel) {
           <div
             role="status"
             className={`flex items-center gap-2 rounded-full border px-5 py-3 text-sm shadow-2xl backdrop-blur ${
-              aviso?.tipo === "erro" ? "border-red-400/30 bg-red-950/90 text-red-100" : "border-emerald-400/30 bg-zinc-900/95 text-white"
+              aviso?.tipo === "erro" ? "border-red-400/30 bg-red-950/90 text-red-100" : "border-white/15 bg-nx-noite/90 text-white"
             }`}
           >
-            {salvando ? <RefreshCw className="h-4 w-4 animate-spin text-emerald-300" aria-hidden /> : <Check className="h-4 w-4 text-emerald-300" aria-hidden />}
+            {salvando ? <RefreshCw className="h-4 w-4 animate-spin text-nx-verde" aria-hidden /> : <Check className="h-4 w-4 text-nx-verde" aria-hidden />}
             {salvando ? "Salvando..." : aviso?.texto}
           </div>
         </div>
@@ -570,9 +565,9 @@ function Rosca({ partes, children }: { partes: { v: number; cor: string }[]; chi
 
 function Numero({ icone: I, rotulo, valor, nota }: { icone: typeof Flame; rotulo: string; valor: string; nota: string }) {
   return (
-    <div className="bg-zinc-950/90 p-5">
+    <div className="bg-nx-tinta/70 p-5">
       <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-zinc-500">
-        <I className="h-3.5 w-3.5 text-emerald-300" aria-hidden /> {rotulo}
+        <I className="h-3.5 w-3.5 text-nx-verde" aria-hidden /> {rotulo}
       </p>
       <p className="mt-2 text-xl font-semibold text-white sm:text-2xl">{valor}</p>
       <p className="mt-0.5 text-xs text-zinc-500">{nota}</p>
@@ -649,10 +644,10 @@ function CartaoRefeicao({
   const outra = opcoes[sel === 0 ? 1 : 0];
   const tOutra = outra ? totalItens(outra.itens) : null;
   return (
-    <article className="rounded-3xl border border-white/10 bg-zinc-900/60 p-5 shadow-xl shadow-black/20 sm:p-6">
+    <article data-revelar className="nx-spot nx-vidro rounded-3xl p-5 sm:p-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-nx-verde/10 text-nx-verde ring-1 ring-nx-verde/20">
             <Icone className="h-5 w-5" aria-hidden />
           </span>
           <div>
@@ -681,11 +676,11 @@ function CartaoRefeicao({
               key={i}
               onClick={() => onSel(i)}
               className={`rounded-xl px-3 py-2 font-medium transition ${
-                i === sel ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-400/40" : "text-zinc-400 hover:text-white"
+                i === sel ? "bg-white/10 text-white ring-1 ring-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]" : "text-zinc-400 hover:text-white"
               }`}
             >
               Opção {i === 0 ? "A" : "B"}
-              {o.originalItens && <span className="ml-1.5 text-[10px] text-emerald-300/80">• ajustada</span>}
+              {o.originalItens && <span className="ml-1.5 text-[10px] text-nx-verde/80">• ajustada</span>}
             </button>
           ))}
         </div>
@@ -702,7 +697,7 @@ function CartaoRefeicao({
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-[15px] text-zinc-100">
                   {info?.nome ?? it.alimentoId}
-                  {trocado && <span className="rounded-full border border-emerald-400/40 px-2 py-0.5 text-[10px] font-medium text-emerald-300">trocado</span>}
+                  {trocado && <span className="rounded-full border border-nx-verde/40 px-2 py-0.5 text-[10px] font-medium text-nx-verde">trocado</span>}
                 </p>
                 <p className="mt-0.5 text-[11px] text-zinc-500">
                   <span className="whitespace-nowrap">{fmt(mm.kcal)} kcal</span> · <span className="whitespace-nowrap">P {fmt(mm.proteinaG)} g</span> ·{" "}
@@ -720,7 +715,7 @@ function CartaoRefeicao({
                 onClick={() => onTrocar(sel, k)}
                 disabled={ocupado}
                 aria-label={`Trocar ${info?.nome ?? "alimento"}`}
-                className="flex h-9 flex-none items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-zinc-300 transition hover:border-emerald-400/50 hover:text-emerald-200 disabled:opacity-40"
+                className="flex h-9 flex-none items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-zinc-300 transition hover:border-nx-verde/50 hover:text-zinc-100 disabled:opacity-40"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden />
                 <span className="hidden sm:inline">Trocar</span>
@@ -736,7 +731,7 @@ function CartaoRefeicao({
             ["Proteínas", t.proteinaG, COR.proteina],
             ["Carbos", t.carboidratoG, COR.carbo],
             ["Gorduras", t.gorduraG, COR.gordura],
-            ["Fibras", t.fibraG, { barra: "bg-teal-300", texto: "text-teal-200" }],
+            ["Fibras", t.fibraG, { barra: "bg-zinc-300", texto: "text-zinc-200" }],
           ].map(([n, v, c]) => (
             <div key={n as string}>
               <p className={`text-base font-semibold ${(c as { texto: string }).texto}`}>{fmt(v as number)} g</p>
@@ -807,7 +802,7 @@ function Agua({ aguaMl, atualLitros }: { aguaMl: number; atualLitros?: number | 
 function Bloco({ icone: I, titulo, children }: { icone: typeof Flame; titulo: string; children: ReactNode }) {
   return (
     <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-6">
-      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
+      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-nx-verde/10 text-nx-verde ring-1 ring-nx-verde/20">
         <I className="h-5 w-5" aria-hidden />
       </span>
       <h3 className="mt-4 text-lg font-semibold text-white">{titulo}</h3>
@@ -830,7 +825,7 @@ function ListaCompras({ grupos }: { grupos: ReturnType<typeof listaDeCompras> })
       {grupos.map((g) => (
         <div key={g.titulo} className="mb-5 break-inside-avoid rounded-3xl border border-white/10 bg-white/[0.03] p-5">
           <p className="flex items-center gap-2 text-sm font-semibold text-white">
-            <ShoppingBasket className="h-4 w-4 text-emerald-300" aria-hidden /> {g.titulo}
+            <ShoppingBasket className="h-4 w-4 text-nx-verde" aria-hidden /> {g.titulo}
           </p>
           <ul className="mt-3 space-y-1">
             {g.itens.map((it) => {
@@ -839,7 +834,7 @@ function ListaCompras({ grupos }: { grupos: ReturnType<typeof listaDeCompras> })
                 <li key={it.id}>
                   <button onClick={() => alternar(it.id)} className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-white/5">
                     <span
-                      className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ok ? "border-emerald-400 bg-emerald-400 text-zinc-950" : "border-white/20"}`}
+                      className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ok ? "border-nx-verde bg-nx-verde text-zinc-950" : "border-white/20"}`}
                     >
                       {ok && <Check className="h-3.5 w-3.5" aria-hidden />}
                     </span>
@@ -865,7 +860,7 @@ function Detalhes({ titulo, children }: { titulo: string; children: ReactNode })
     <div className="rounded-3xl border border-white/10 bg-white/[0.03]">
       <button onClick={() => setAberto((a) => !a)} className="flex w-full items-center justify-between gap-4 p-6 text-left">
         <span className="flex items-center gap-3 text-lg font-semibold text-white">
-          <Flame className="h-5 w-5 text-emerald-300" aria-hidden /> {titulo}
+          <Flame className="h-5 w-5 text-nx-verde" aria-hidden /> {titulo}
         </span>
         <ChevronDown className={`h-5 w-5 text-zinc-400 transition ${aberto ? "rotate-180" : ""}`} aria-hidden />
       </button>

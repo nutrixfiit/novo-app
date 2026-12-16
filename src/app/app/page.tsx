@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import "@fontsource/inter/800.css";
-import { ArrowRight, ClipboardList, Sparkles } from "lucide-react";
+import { ArrowRight, ClipboardList } from "lucide-react";
+import Efeitos from "@/components/cinema/Efeitos";
+import Fundo from "@/components/cinema/Fundo";
 import { PAGAMENTO_ATIVO } from "@/lib/config";
 import { alimentosPermitidos } from "@/lib/gerador/montar";
 import { restricoesDoUsuario } from "@/lib/gerador/restricoes";
@@ -27,7 +29,7 @@ function Aviso({ tipo, children }: { tipo: "ok" | "atencao"; children: React.Rea
   return (
     <p
       className={`rounded-2xl border p-4 text-sm leading-relaxed ${
-        tipo === "ok" ? "border-emerald-400/25 bg-zinc-900/80 text-zinc-200" : "border-amber-300/30 bg-amber-300/[0.06] text-amber-100"
+        tipo === "ok" ? "border-nx-verde/25 bg-nx-noite/80 text-zinc-200 backdrop-blur" : "border-amber-300/30 bg-amber-300/[0.06] text-amber-100"
       }`}
     >
       {children}
@@ -92,7 +94,7 @@ export default async function AreaDoUsuario({
   );
 
   const secaoAssinatura = PAGAMENTO_ATIVO && (
-    <div className="mt-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+    <div className="nx-vidro mt-5 rounded-3xl p-6">
       <h2 className="text-lg font-semibold text-white">Assinatura</h2>
       {assinatura ? (
         <p className="mt-2 text-sm text-zinc-400">
@@ -104,7 +106,7 @@ export default async function AreaDoUsuario({
       )}
       {assinatura && (
         <form action={abrirPortal} className="mt-4">
-          <button className="rounded-full border border-white/15 px-5 py-2 text-sm font-medium text-zinc-200 hover:bg-white/5">
+          <button className="nx-botao-vidro px-5 py-2 text-sm font-medium">
             Gerenciar assinatura (cartão, faturas, cancelar)
           </button>
         </form>
@@ -113,12 +115,15 @@ export default async function AreaDoUsuario({
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
+    <div className="relative min-h-screen overflow-x-clip bg-nx-tinta text-white">
+      <Fundo />
+      <Efeitos />
+      <div className="relative z-10">
       <header className="fixed inset-x-0 top-0 z-40">
-        <div className="mx-3 mt-3 flex h-14 items-center justify-between rounded-full border border-white/10 bg-zinc-950/70 px-5 shadow-lg shadow-black/20 backdrop-blur-xl sm:mx-auto sm:max-w-6xl">
+        <div className="nx-barra mx-3 mt-3 flex h-14 items-center justify-between rounded-full px-5 sm:mx-auto sm:max-w-6xl">
           <Link href="/" aria-label="Início">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-6 w-auto" />
+            <img src="/logo-nutrix-escuro.svg" alt="NutriX" className="h-5 w-auto sm:h-6" />
           </Link>
           <nav className="flex items-center gap-1 text-sm">
             {conteudo && (
@@ -135,7 +140,7 @@ export default async function AreaDoUsuario({
               Refazer questionário
             </Link>
             <form action="/auth/sair" method="post">
-              <button className="rounded-full border border-white/15 px-4 py-1.5 text-zinc-200 hover:bg-white/5">Sair</button>
+              <button className="nx-botao-vidro px-4 py-1.5">Sair</button>
             </form>
           </nav>
         </div>
@@ -186,13 +191,14 @@ export default async function AreaDoUsuario({
         />
       ) : (
         <main className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-[120px]" />
+          <div className="nx-piso opacity-60" aria-hidden />
           <div className="relative mx-auto max-w-3xl px-5 pb-20 pt-32">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden /> Quase lá
+            <span className="nx-selo nx-entra">
+              <span className="nx-ponto" aria-hidden /> Quase lá
             </span>
-            <h1 className="mt-6 font-[family-name:var(--font-inter)] text-4xl font-bold tracking-tight sm:text-5xl">
-              {primeiroNome ? `${primeiroNome}, falta` : "Falta"} só montar o seu plano.
+            <h1 className="mt-6 font-[family-name:var(--font-inter)] text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
+              <span className="nx-texto-prata">{primeiroNome ? `${primeiroNome}, falta` : "Falta"}</span>{" "}
+              <span className="nx-texto-luz">só montar o seu plano.</span>
             </h1>
             <div className="mt-6 space-y-3">
               {avisos}
@@ -201,12 +207,12 @@ export default async function AreaDoUsuario({
               )}
             </div>
             {anamnese && (
-              <div className="mt-8 rounded-3xl border border-white/10 bg-zinc-900/70 p-6">
+              <div className="nx-borda nx-vidro-forte mt-8 rounded-3xl p-6">
                 <p className="flex items-center gap-2 text-sm text-zinc-400">
-                  <ClipboardList className="h-4 w-4 text-emerald-300" aria-hidden /> Questionário respondido em {dataBR(anamnese.created_at)}
+                  <ClipboardList className="h-4 w-4 text-nx-verde" aria-hidden /> Questionário respondido em {dataBR(anamnese.created_at)}
                 </p>
                 <form action={montarMeuPlano} className="mt-5">
-                  <button className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 font-semibold text-zinc-950 hover:bg-emerald-300">
+                  <button className="nx-botao px-6 py-3">
                     Montar meu plano de 7 dias <ArrowRight className="h-4 w-4" aria-hidden />
                   </button>
                 </form>
@@ -216,6 +222,7 @@ export default async function AreaDoUsuario({
           </div>
         </main>
       )}
+      </div>
     </div>
   );
 }
