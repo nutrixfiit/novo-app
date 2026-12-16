@@ -32,6 +32,8 @@ import { aplicarDesfazer, aplicarTroca, totalItens, type DiaSalvo, type PedidoTr
 import type { ResultadoTroca } from "../actions";
 import { ABREV_DIAS, DICAS_GERAIS, DICAS_OBJETIVO, NOMES_DIAS, fmt, kcalItem, listaDeCompras, textoPeso } from "./conteudo";
 import TrocarAlimento, { type AlvoTroca } from "./TrocarAlimento";
+import ModoPreparo from "./ModoPreparo";
+import Marmita from "./Marmita";
 import Palavras from "@/components/cinema/Palavras";
 
 export interface MetaPainel {
@@ -455,6 +457,9 @@ export default function Painel(p: PropsPainel) {
         </div>
       </section>
 
+      {/* Marmita da semana */}
+      <Marmita dias={dias} escolhas={escolhas} />
+
       {/* Lista de compras */}
       <section id="compras" className="scroll-mt-24 border-t border-white/5">
         <div className="mx-auto max-w-6xl px-5 py-14">
@@ -724,6 +729,8 @@ function CartaoRefeicao({
           );
         })}
       </ul>
+
+      <ModoPreparo itens={op.itens} nomeRefeicao={nome} />
 
       <footer className="mt-3 rounded-2xl bg-white/[0.04] p-4">
         <div className="grid grid-cols-4 gap-2 text-center text-xs">
