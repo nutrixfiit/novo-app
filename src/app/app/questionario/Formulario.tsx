@@ -103,7 +103,7 @@ const CAMPOS_ETAPA: Record<string, number> = {
 function Rotulo({ children, dica }: { children: React.ReactNode; dica?: string }) {
   return (
     <div className="mb-2">
-      <p className="font-medium text-zinc-900">{children}</p>
+      <p className="font-medium text-white">{children}</p>
       {dica && <p className="mt-0.5 text-sm text-zinc-500">{dica}</p>}
     </div>
   );
@@ -119,7 +119,7 @@ function Entrada(props: React.InputHTMLAttributes<HTMLInputElement> & { sufixo?:
     <div className="relative">
       <input
         {...resto}
-        className={`w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-zinc-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 ${sufixo ? "pr-14" : ""} ${className ?? ""}`}
+        className={`nx-campo ${sufixo ? "pr-14" : ""} ${className ?? ""}`}
       />
       {sufixo && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-zinc-400">{sufixo}</span>}
     </div>
@@ -150,14 +150,14 @@ function Opcoes<T extends string | number>({
             aria-checked={ativo}
             onClick={() => onChange(o.valor)}
             className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left transition ${
-              ativo ? "border-emerald-500 bg-emerald-50 ring-4 ring-emerald-500/10" : "border-zinc-200 bg-white hover:border-zinc-300"
+              ativo ? "border-nx-verde/60 bg-nx-verde/[0.07] ring-4 ring-nx-verde/10 shadow-[0_0_30px_-12px_rgba(43,214,123,0.8)]" : "border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.05]"
             }`}
           >
-            <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full border ${ativo ? "border-emerald-600 bg-emerald-600" : "border-zinc-300"}`}>
-              {ativo && <Check className="h-3 w-3 text-white" />}
+            <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full border ${ativo ? "border-nx-verde bg-nx-verde shadow-[0_0_10px_#2bd67b]" : "border-white/25"}`}>
+              {ativo && <Check className="h-3 w-3 text-zinc-950" />}
             </span>
             <span>
-              <span className="block font-medium text-zinc-900">{o.nome}</span>
+              <span className="block font-medium text-white">{o.nome}</span>
               {o.desc && <span className="mt-0.5 block text-sm text-zinc-500">{o.desc}</span>}
             </span>
           </button>
@@ -181,7 +181,7 @@ function Chips({ opcoes, valor, onChange }: { opcoes: readonly string[]; valor: 
               aria-pressed={ativo}
               onClick={() => onChange(ativo ? valor.filter((v) => v !== o) : [...valor, o])}
               className={`rounded-full border px-4 py-2 text-sm transition ${
-                ativo ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"
+                ativo ? "border-white bg-white text-zinc-950 shadow-[0_0_24px_-6px_rgba(56,189,248,0.7)]" : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white"
               }`}
             >
               {o}
@@ -204,7 +204,7 @@ function Tags({ valor, onChange, placeholder, tom = "verde" }: { valor: string[]
     if (novos.length) onChange([...valor, ...novos]);
     setTexto("");
   };
-  const cor = tom === "vermelho" ? "bg-red-50 text-red-700 border-red-200" : "bg-emerald-50 text-emerald-800 border-emerald-200";
+  const cor = tom === "vermelho" ? "bg-red-500/10 text-red-200 border-red-400/30" : "bg-nx-verde/10 text-zinc-100 border-nx-verde/30";
   return (
     <div>
       <div className="flex gap-2">
@@ -219,7 +219,7 @@ function Tags({ valor, onChange, placeholder, tom = "verde" }: { valor: string[]
             }
           }}
         />
-        <button type="button" onClick={adicionar} className="flex-none rounded-xl border border-zinc-200 bg-white px-4 text-zinc-600 hover:bg-zinc-50" aria-label="Adicionar">
+        <button type="button" onClick={adicionar} className="flex-none rounded-xl border border-white/10 bg-white/[0.04] px-4 text-zinc-300 transition hover:bg-white/10 hover:text-white" aria-label="Adicionar">
           <Plus className="h-5 w-5" />
         </button>
       </div>
@@ -255,6 +255,33 @@ function SimNao({ valor, onChange }: { valor: boolean; onChange: (v: boolean) =>
 
 function Bloco({ children }: { children: React.ReactNode }) {
   return <div className="space-y-2">{children}</div>;
+}
+
+/** Tela de carregamento enquanto o plano é montado (alguns segundos). */
+function Montando() {
+  const passos = ["Calculando suas metas", "Escolhendo os alimentos que você gosta", "Conferindo cada grama na tabela TACO", "Montando os 7 dias"];
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-nx-tinta/85 px-6 backdrop-blur-xl" role="status" aria-live="polite">
+      <div className="relative flex flex-col items-center text-center">
+        <div className="relative h-44 w-44">
+          <div className="nx-orbita gira absolute inset-0" />
+          <div className="nx-orbita gira lenta absolute inset-6" />
+          <div className="absolute inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.5),rgba(43,214,123,0.25),transparent)] blur-md" />
+          <div className="absolute inset-[4.2rem] rounded-full bg-white shadow-[0_0_40px_10px_rgba(56,189,248,0.5)]" />
+        </div>
+        <p className="mt-8 font-[family-name:var(--font-inter)] text-2xl font-bold tracking-[-0.02em]">
+          <span className="nx-texto-luz">Montando seu plano</span>
+        </p>
+        <ul className="mt-6 space-y-2 text-sm text-zinc-400">
+          {passos.map((t, i) => (
+            <li key={t} className="nx-entra flex items-center justify-center gap-2" style={{ "--atraso": `${i * 1200}ms` } as React.CSSProperties}>
+              <span className="nx-ponto" /> {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
 }
 
 /* ---------------------------------------------------------------- */
@@ -336,20 +363,27 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
       {/* Progresso */}
       <div className="mb-8">
         <div className="flex items-center justify-between text-sm">
-          <span className="font-medium text-emerald-700">
+          <span className="font-medium text-zinc-200">
             Etapa {etapa + 1} de {ETAPAS.length}
           </span>
           <span className="text-zinc-500">{ETAPAS[etapa]!.titulo}</span>
         </div>
-        <div className="mt-3 h-2 rounded-full bg-zinc-200">
-          <div className="h-2 rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+        <div className="mt-3 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${ETAPAS.length}, minmax(0, 1fr))` }}>
+          {ETAPAS.map((e, i) => (
+            <div key={e.id} className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+              <div className={`h-full rounded-full transition-all duration-700 ease-out ${i <= etapa ? "nx-progresso w-full" : "w-0"}`} />
+            </div>
+          ))}
         </div>
+        <span className="sr-only">{pct}% concluído</span>
       </div>
 
-      <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">
-        <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">{ETAPAS[etapa]!.titulo}</h2>
+      <div className="nx-borda nx-vidro-forte rounded-[2rem] p-6 sm:p-10">
+        <h2 key={`t${etapa}`} className="nx-entra font-[family-name:var(--font-inter)] text-2xl font-bold tracking-[-0.03em] sm:text-4xl">
+          <span className="nx-texto-prata">{ETAPAS[etapa]!.titulo}</span>
+        </h2>
 
-        <div className="mt-8 space-y-8">
+        <div key={etapa} className="nx-entra mt-8 space-y-8" style={{ "--atraso": "120ms" } as React.CSSProperties}>
           {etapa === 0 && (
             <>
               <Bloco>
@@ -404,7 +438,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
                       ["coxaCm", "Coxa"],
                     ] as const
                   ).map(([k, nome]) => (
-                    <label key={k} className="text-sm text-zinc-600">
+                    <label key={k} className="text-sm text-zinc-400">
                       {nome}
                       <div className="mt-1">
                         <Entrada type="number" inputMode="decimal" value={String(r.medidas?.[k] ?? "")} onChange={(e) => setMedida(k, e.target.value)} sufixo="cm" />
@@ -561,7 +595,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
 
           {etapa === 3 && (
             <>
-              <p className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-900">
+              <p className="rounded-2xl border border-nx-verde/20 bg-nx-verde/[0.06] p-4 text-sm text-zinc-200">
                 Quanto mais você contar, mais o cardápio fica com a sua cara. Marque o que gosta e acrescente o que faltar.
               </p>
               <Bloco>
@@ -593,7 +627,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
 
           {etapa === 4 && (
             <>
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+              <div className="rounded-2xl border border-amber-300/25 bg-amber-300/[0.06] p-4 text-sm text-amber-100">
                 <p className="font-semibold">Regra da NutriX</p>
                 <p className="mt-1">
                   Tudo o que você colocar aqui sai de todas as refeições, de todas as opções e de todas as substituições.
@@ -628,9 +662,9 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
                         type="button"
                         aria-pressed={ativo}
                         onClick={() => set("alergias", ativo ? (r.alergias ?? []).filter((x) => x !== a.valor) : [...(r.alergias ?? []), a.valor])}
-                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${ativo ? "border-red-400 bg-red-50 text-red-800" : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"}`}
+                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${ativo ? "border-red-400/60 bg-red-500/10 text-red-200" : "border-white/10 bg-white/[0.025] text-zinc-300 hover:border-white/25"}`}
                       >
-                        <span className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ativo ? "border-red-500 bg-red-500" : "border-zinc-300"}`}>
+                        <span className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ativo ? "border-red-500 bg-red-500" : "border-white/25"}`}>
                           {ativo && <Check className="h-3 w-3 text-white" />}
                         </span>
                         {a.nome}
@@ -666,10 +700,10 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
                         type="button"
                         aria-pressed={ativo}
                         onClick={() => set("condicoes", ativo ? (r.condicoes ?? []).filter((x) => x !== c.valor) : [...(r.condicoes ?? []), c.valor])}
-                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${ativo ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"}`}
+                        className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${ativo ? "border-nx-verde/60 bg-nx-verde/[0.07] text-white" : "border-white/10 bg-white/[0.025] text-zinc-300 hover:border-white/25"}`}
                       >
-                        <span className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ativo ? "border-emerald-600 bg-emerald-600" : "border-zinc-300"}`}>
-                          {ativo && <Check className="h-3 w-3 text-white" />}
+                        <span className={`flex h-5 w-5 flex-none items-center justify-center rounded-md border ${ativo ? "border-nx-verde bg-nx-verde" : "border-white/25"}`}>
+                          {ativo && <Check className="h-3 w-3 text-zinc-950" />}
                         </span>
                         {c.nome}
                       </button>
@@ -677,7 +711,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
                   })}
                 </div>
                 {alertaSaude && (
-                  <div className="mt-3 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                  <div className="mt-3 flex gap-3 rounded-2xl border border-amber-300/25 bg-amber-300/[0.06] p-4 text-sm text-amber-100">
                     <AlertTriangle className="h-5 w-5 flex-none" />
                     <p>
                       Para essa condição, recomendamos que você também tenha acompanhamento individual com seu médico ou
@@ -715,7 +749,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
                   </Bloco>
                 </>
               )}
-              <p className="rounded-2xl bg-zinc-50 p-4 text-sm text-zinc-600">
+              <p className="rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-sm text-zinc-400">
                 O whey só entra no seu plano se você usa e gosta. Caso contrário, toda a proteína vem da comida.
               </p>
               <Bloco>
@@ -731,7 +765,7 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
 
           {etapa === 7 && (
             <>
-              <p className="text-zinc-600">
+              <p className="text-zinc-400">
                 Seu plano cobre os 7 dias da semana, de segunda a domingo. Se quiser, você pode ter uma refeição livre por
                 semana, em que come o que quiser. Ela é opcional.
               </p>
@@ -778,33 +812,33 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
         </div>
 
         {etapa === 8 && (
-          <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-zinc-200 p-4">
+          <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 p-4">
             <input
               type="checkbox"
-              className="mt-1 h-5 w-5 accent-emerald-600"
+              className="mt-1 h-5 w-5 accent-[#2bd67b]"
               checked={r.confirmaVeracidade === true}
               onChange={(e) => set("confirmaVeracidade", e.target.checked as true)}
             />
-            <span className="text-sm text-zinc-700">
+            <span className="text-sm text-zinc-300">
               Confirmo que as informações são verdadeiras e entendo que meu plano é revisado por um nutricionista antes de
               ser liberado. Meus dados são usados só para montar e acompanhar meu plano, conforme a LGPD.
             </span>
           </label>
         )}
         <Erro msg={erros.confirmaVeracidade} />
-        {erros._geral && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{erros._geral}</p>}
+        {erros._geral && <p className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-300">{erros._geral}</p>}
 
-        <div className="mt-10 flex items-center justify-between gap-3 border-t border-zinc-100 pt-6">
+        <div className="mt-10 flex items-center justify-between gap-3 border-t border-white/5 pt-6">
           <button
             type="button"
             onClick={() => setEtapa((x) => Math.max(0, x - 1))}
             disabled={etapa === 0 || enviando}
-            className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-medium text-zinc-600 hover:bg-zinc-100 disabled:invisible"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-medium text-zinc-400 transition hover:bg-white/5 hover:text-white disabled:invisible"
           >
             <ArrowLeft className="h-4 w-4" /> Voltar
           </button>
           {etapa < ETAPAS.length - 1 ? (
-            <button type="button" onClick={avancar} className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-7 py-3 font-semibold text-white hover:bg-zinc-800">
+            <button type="button" onClick={avancar} className="nx-botao px-7 py-3">
               Continuar <ArrowRight className="h-4 w-4" />
             </button>
           ) : (
@@ -812,13 +846,14 @@ export default function Formulario({ nomeInicial = "" }: { nomeInicial?: string 
               type="button"
               onClick={enviar}
               disabled={enviando}
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3 font-semibold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60"
+              className="nx-botao px-7 py-3"
             >
               {enviando ? "Montando seu plano..." : "Enviar e montar meu plano"} <Check className="h-4 w-4" />
             </button>
           )}
         </div>
       </div>
+      {enviando && <Montando />}
     </div>
   );
 }
@@ -848,12 +883,12 @@ function Revisao({ r, irPara }: { r: R; irPara: (i: number) => void }) {
   ];
   return (
     <div className="space-y-4">
-      <p className="text-zinc-600">Confira suas respostas. Você pode voltar e ajustar qualquer etapa.</p>
+      <p className="text-zinc-400">Confira suas respostas. Você pode voltar e ajustar qualquer etapa.</p>
       {secoes.map((s) => (
-        <div key={s.titulo} className="rounded-2xl border border-zinc-200 p-5">
+        <div key={s.titulo} className="rounded-2xl border border-white/10 p-5">
           <div className="flex items-center justify-between">
-            <p className="font-semibold text-zinc-900">{s.titulo}</p>
-            <button type="button" onClick={() => irPara(s.etapa)} className="text-sm font-medium text-emerald-700 hover:underline">
+            <p className="font-semibold text-white">{s.titulo}</p>
+            <button type="button" onClick={() => irPara(s.etapa)} className="text-sm font-medium text-nx-verde hover:underline">
               Editar
             </button>
           </div>
@@ -861,7 +896,7 @@ function Revisao({ r, irPara }: { r: R; irPara: (i: number) => void }) {
             {s.linhas.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4">
                 <dt className="text-zinc-500">{k}</dt>
-                <dd className="text-right text-zinc-900">{v || "—"}</dd>
+                <dd className="text-right text-white">{v || "—"}</dd>
               </div>
             ))}
           </dl>
