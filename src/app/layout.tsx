@@ -25,7 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        {/* Liga as animações de entrada antes da pintura, para não piscar. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('cine')" }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
