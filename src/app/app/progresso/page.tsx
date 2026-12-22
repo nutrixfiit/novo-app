@@ -25,7 +25,7 @@ export default async function PaginaProgresso() {
     supabase.from("profiles").select("nome").eq("id", user.id).maybeSingle(),
     supabase
       .from("anamneses")
-      .select("created_at, peso_kg, medidas, objetivo, rotina")
+      .select("created_at, sexo, peso_kg, medidas, objetivo, rotina")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(1)
@@ -79,6 +79,9 @@ export default async function PaginaProgresso() {
             <a href="#evolucao" className="hidden px-3 py-2 text-zinc-300 hover:text-white sm:block">
               Evolução
             </a>
+            <a href="#compartilhar" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
+              Compartilhar
+            </a>
             <a href="#fotos" className="hidden px-3 py-2 text-zinc-300 hover:text-white md:block">
               Fotos
             </a>
@@ -93,6 +96,7 @@ export default async function PaginaProgresso() {
           userId={user.id}
           nome={perfil?.nome?.split(" ")[0]}
           objetivo={OBJETIVOS.find((o) => o.valor === anamnese.objetivo)?.nome ?? "seu objetivo"}
+          atleta={anamnese.sexo === "masculino" ? "m" : "f"}
           inicio={{ data: dataSP(anamnese.created_at), pesoKg: Number(anamnese.peso_kg), medidas: (anamnese.medidas ?? {}) as Record<string, number> }}
           pesoDesejadoKg={rotina.peso_desejado_kg != null ? Number(rotina.peso_desejado_kg) : null}
           kcalAtual={meta?.kcal ?? null}

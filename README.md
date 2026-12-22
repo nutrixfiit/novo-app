@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Cartão de conquistas
+
+Na página Progresso, a pessoa cria um vídeo de 8 s (ou imagem) no formato story e abre o menu de compartilhar do celular. Tudo é gerado no aparelho; nada vai para o servidor.
+
+- `src/lib/cartao/resumo.ts`: números e frases (só dos check-ins). Peso e cintura começam desligados; fotos nunca entram.
+- `src/components/cartao/`: cenas 3D (corrida, metal, galáxia), desenho e gravação em MP4.
+- `public/cartao/corredor-*.bin`: corpo e movimento do atleta, gerados por `scripts/gerar_corredor.py`. Corpo, roupa, cabelo e tênis vêm do MakeHuman (CC0); o ciclo de corrida vem do Mixamo (uso comercial livre de royalties).
