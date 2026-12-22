@@ -7,6 +7,8 @@ import Palavras from "@/components/cinema/Palavras";
 import { criarClienteNavegador } from "@/lib/supabase/client";
 import { MAX_FOTOS, MEDIDAS, type ChaveMedida } from "@/lib/progresso/ajustar";
 import type { DadosCheckin, ResultadoCheckin } from "./actions";
+import { resumir, type Atleta } from "@/lib/cartao/resumo";
+import Compartilhar from "./Compartilhar";
 import GraficoPeso from "./GraficoPeso";
 
 export interface Registro {
@@ -30,6 +32,8 @@ interface Props {
   userId: string;
   nome?: string;
   objetivo: string;
+  /** Quem corre no cartão de conquistas; a pessoa pode trocar. */
+  atleta: Atleta;
   inicio: { data: string; pesoKg: number; medidas: Record<string, number> };
   pesoDesejadoKg: number | null;
   kcalAtual: number | null;
@@ -85,6 +89,16 @@ export default function Progresso(p: Props) {
       ...p.registros.filter((r) => r.pesoKg != null && r.data !== p.inicio.data).map((r) => ({ data: r.data, pesoKg: r.pesoKg!, rotulo: dataCurta(r.data) })),
     ],
     [p.inicio, p.registros],
+  );
+
+  const resumo = useMemo(
+    () =>
+      resumir(
+        { data: p.inicio.data, pesoKg: p.inicio.pesoKg, cinturaCm: p.inicio.medidas.cinturaCm ?? null },
+        p.registros.map((r) => ({ data: r.data, adesao: r.adesao, pesoKg: r.pesoKg, cinturaCm: r.medidas.cinturaCm ?? null })),
+        p.hoje,
+      ),
+    [p.inicio, p.registros, p.hoje],
   );
 
   return (
@@ -170,6 +184,8 @@ export default function Progresso(p: Props) {
           </div>
         </div>
       </section>
+
+      {resumo && <Compartilhar resumo={resumo} atletaInicial={p.atleta} />}
 
       <Fotos registros={p.registros} apagarFoto={p.apagarFoto} aoApagar={() => router.refresh()} />
     </>
@@ -261,6 +277,9 @@ function Checkin(
           </div>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#compartilhar" className={`${resultado.ajustado ? "nx-botao-vidro" : "nx-botao"} px-5 py-2.5 text-sm`}>
+            Compartilhar minha conquista
+          </a>
           {resultado.ajustado && (
             <a href="/app#cardapio" className="nx-botao px-5 py-2.5 text-sm">
               Ver o plano ajustado
