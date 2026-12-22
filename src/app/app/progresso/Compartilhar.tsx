@@ -19,14 +19,16 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
   // Peso e cintura são dados sensíveis: começam sempre desligados.
   const [mostrar, setMostrar] = useState<Record<Campo, boolean>>({ dias: true, semanas: true, plano: true, peso: false, cintura: false });
   const [visivel, setVisivel] = useState(false);
-  const [estado, setEstado] = useState<"carregando" | "pronto" | "erro">("carregando");
+  // O cartão fica no estado (e não numa ref) para a prévia recomeçar sempre que ele troca.
+  const [cartao, setCartao] = useState<Cartao | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  const estado = falhou ? "erro" : cartao ? "pronto" : "carregando";
   const [progresso, setProgresso] = useState<number | null>(null);
   const [arquivo, setArquivo] = useState<File | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
 
   const caixa = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
-  const cartao = useRef<Cartao | null>(null);
   const gravando = useRef<AbortController | null>(null);
 
   const t = useMemo(() => textos(estilo, resumo, mostrar), [estilo, resumo, mostrar]);
@@ -49,34 +51,33 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
     let vivo = true;
     let meu: Cartao | null = null;
     const canvas = tela.current;
-    setEstado("carregando");
+    setCartao(null);
+    setFalhou(false);
     import("@/components/cartao/desenho")
       .then(({ Cartao }) => Cartao.criar(canvas, { estilo, atleta, adesoes: resumo.adesoes, textos: tRef.current }))
       .then((c) => {
         if (!vivo) return c.soltar();
-        meu = cartao.current = c;
+        meu = c;
         c.textos = tRef.current;
         c.desenhar(5, true);
-        setEstado("pronto");
+        setCartao(c);
       })
       .catch((e) => {
         console.error("cartão", e);
-        if (vivo) setEstado("erro");
+        if (vivo) setFalhou(true);
       });
     return () => {
       vivo = false;
       gravando.current?.abort();
       if (meu) meu.soltar();
-      cartao.current = null;
     };
   }, [jaVisto, estilo, atleta, resumo.adesoes]);
 
   // Prévia animada, a 30 quadros por segundo, só enquanto está na tela.
   useEffect(() => {
-    if (estado !== "pronto" || !visivel || progresso != null) return;
+    if (!cartao || !visivel || progresso != null) return;
     const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const c = cartao.current;
-    if (!c) return;
+    const c = cartao;
     c.textos = t;
     if (parado) return c.desenhar(5, true);
     const t0 = performance.now();
@@ -90,7 +91,7 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
       id = requestAnimationFrame(passo);
     });
     return () => cancelAnimationFrame(id);
-  }, [estado, visivel, progresso, t, estilo, atleta]);
+  }, [cartao, visivel, progresso, t]);
 
   function mudar(f: () => void) {
     setArquivo(null);
@@ -99,7 +100,7 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
   }
 
   async function criar(tipo: "video" | "imagem") {
-    const c = cartao.current;
+    const c = cartao;
     if (!c || progresso != null) return;
     setAviso(null);
     setArquivo(null);
@@ -169,7 +170,7 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
                 type="button"
                 disabled={ocupado}
                 aria-pressed={estilo === e.id}
-                onClick={() => estilo !== e.id && mudar(() => setEstilo(e.id))}
+                onClick={() => estilo !== e.id && mudar(() => (setCartao(null), setEstilo(e.id)))}
                 className={`rounded-2xl border p-3 text-left transition disabled:opacity-50 ${estilo === e.id ? "border-nx-verde/60 bg-nx-verde/10" : "border-white/10 bg-white/[0.03] hover:border-white/25"}`}
               >
                 <span className="block text-sm font-semibold text-white">{e.nome}</span>
@@ -182,7 +183,7 @@ export default function Compartilhar({ resumo, atletaInicial }: { resumo: Resumo
             <div className="mt-5 flex items-center gap-2" role="group" aria-label="Quem corre no cartão">
               <span className="mr-1 text-sm text-zinc-400">Quem corre</span>
               {(["f", "m"] as const).map((a) => (
-                <Ficha key={a} ligado={atleta === a} disabled={ocupado} onClick={() => atleta !== a && mudar(() => setAtleta(a))}>
+                <Ficha key={a} ligado={atleta === a} disabled={ocupado} onClick={() => atleta !== a && mudar(() => (setCartao(null), setAtleta(a)))}>
                   {a === "f" ? "Mulher" : "Homem"}
                 </Ficha>
               ))}
