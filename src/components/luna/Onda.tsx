@@ -19,7 +19,7 @@ export default function Onda({ estado, nivel, className = "" }: { estado: Estado
     const L = 640;
     const A = 160;
     const cor = c.createLinearGradient(0, 0, L, 0);
-    [[0, "rgba(43,214,123,0)"], [0.25, "rgba(43,214,123,.55)"], [0.5, "rgba(190,255,228,.95)"], [0.75, "rgba(56,189,248,.55)"], [1, "rgba(56,189,248,0)"]].forEach(([p, v]) =>
+    [[0, "rgba(0,245,110,0)"], [0.25, "rgba(0,245,110,.55)"], [0.5, "rgba(190,255,214,.95)"], [0.75, "rgba(0,245,110,.55)"], [1, "rgba(0,245,110,0)"]].forEach(([p, v]) =>
       cor.addColorStop(p as number, v as string),
     );
     let alt = 0.16;

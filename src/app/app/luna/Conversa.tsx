@@ -236,14 +236,14 @@ export default function Conversa({ nome, anteriores }: { nome?: string; anterior
                 key={i}
                 className={
                   m.eu
-                    ? "ml-auto max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-emerald-700/70 px-4 py-2.5 text-white"
+                    ? "ml-auto max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-[#00f56e] px-4 py-2.5 font-medium text-[#02140a]"
                     : "max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/[0.07] bg-white/[0.06] px-4 py-2.5 text-zinc-100"
                 }
               >
                 {m.texto}
               </p>
             ))}
-            {parcial && <p className="ml-auto max-w-[82%] rounded-2xl rounded-br-md border border-dashed border-emerald-400/40 px-4 py-2.5 text-emerald-100">{parcial}</p>}
+            {parcial && <p className="ml-auto max-w-[82%] rounded-2xl rounded-br-md border border-dashed border-[#00f56e]/60 px-4 py-2.5 text-[#b8ffd4]">{parcial}</p>}
             {!mensagens.length && !parcial && (
               <div className="flex flex-wrap justify-center gap-2">
                 {SUGESTOES.map((s) => (

@@ -29,11 +29,11 @@ void main(){
   float dobra = pow(1. - abs(f), 5.);
   float m = .5 + .5 * sin(q.y * 2. - q.x * 1.3 + 1.2);
 
-  vec3 fundo = vec3(.004, .085, .13);
-  vec3 petroleo = vec3(.0, .30, .33);
-  vec3 verde = vec3(.03, .62, .43);
-  vec3 menta = vec3(.48, 1., .80);
-  vec3 ciano = vec3(.08, .62, .78);
+  vec3 fundo = vec3(.0, .07, .05);
+  vec3 petroleo = vec3(.0, .42, .20);
+  vec3 verde = vec3(.0, 2.1, .42); // vira #00F56E depois do ajuste de tom
+  vec3 menta = vec3(.55, 2.2, 1.0);
+  vec3 acento = vec3(2.2, .42, .05); // laranja metálico #FF6B1A, só como reflexo (par do --luna-acento em luna.css)
 
   float luz = clamp(dot(N, normalize(vec3(.45, .65, .62))), 0., 1.);
   vec3 c = mix(fundo, petroleo, smoothstep(.0, .6, m));
@@ -42,8 +42,11 @@ void main(){
   c += menta * pow(luz, 7.) * .5;
 
   float fres = pow(1. - z, 2.6);
-  c += mix(ciano, verde, .5 + .5*N.y) * fres * (.6 + .6*n);
-  c += ciano * smoothstep(-.2, -1., N.y) * smoothstep(.2, .85, z) * .28;
+  float baixo = smoothstep(.1, -.75, N.y + N.x*-.45);
+  c = mix(c, c*.35, baixo * fres);
+  c += mix(verde, acento, baixo) * fres * (.6 + .6*n + .7*baixo);
+  // Filete de metal polido na borda de baixo
+  c += acento * baixo * pow(max(0., 1. - abs(z - .42)*4.5), 3.) * .7;
 
   // Reflexos de vidro
   float e1 = pow(clamp(dot(N, normalize(vec3(-.42, .62, .66))), 0., 1.), 60.);
