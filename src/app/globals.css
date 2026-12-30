@@ -689,7 +689,7 @@ select.nx-campo option {
   position: absolute;
   width: 110rem;
   height: 110rem;
-  left: calc(50% - 8rem);
+  left: calc(50% - 6rem);
   top: -62rem;
   border-radius: 9999px;
   box-shadow:
@@ -728,7 +728,7 @@ select.nx-campo option {
 }
 @media (min-width: 1024px) {
   .nx-cena { height: 100%; }
-  .nx-feixe { left: 42%; top: -52rem; }
+  .nx-feixe { left: 41%; top: -31rem; }
   .nx-avatar {
     top: 0;
     left: auto;
