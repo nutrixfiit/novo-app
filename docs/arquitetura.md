@@ -26,7 +26,7 @@ Questionário ──> Motor de cálculo (metas) ──> IA monta cardápio (só 
 | Gerador de cardápio | Claude via API, com saída estruturada (JSON) e ciclo gerar → validar → corrigir | A fazer |
 | App | Web app responsivo (Next.js), instalável no celular (PWA) | A fazer |
 | Imagens dos pratos | Geração por IA com cache por prato (mesmo prato = mesma imagem) | A fazer |
-| Luna | Claude com ferramentas que leem plano/histórico e usam o motor de substituição | A fazer |
+| Luna | Claude com o plano e o histórico no contexto e a ferramenta `calcular_troca` (motor de substituição); tela em `/app/luna`, voz pelo navegador | Pronto |
 
 ## Ordem sugerida
 1. Motor de cálculo e validador ✅
