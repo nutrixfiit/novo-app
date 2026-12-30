@@ -62,7 +62,7 @@ export default async function AreaDoUsuario({
     supabase.rpc("assinatura_ativa"),
     supabase
       .from("anamneses")
-      .select("created_at, sexo, idade, peso_kg, altura_cm, objetivo, nivel_atividade, rotina, suplementos, whey_usa_e_gosta, refeicao_livre, refeicao_livre_dia")
+      .select("created_at, idade, peso_kg, altura_cm, objetivo, nivel_atividade, rotina, suplementos, whey_usa_e_gosta, refeicao_livre, refeicao_livre_dia")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(1)
@@ -176,7 +176,6 @@ export default async function AreaDoUsuario({
       {conteudo && meta && anamnese ? (
         <Painel
           nome={primeiroNome}
-          sexo={anamnese.sexo === "feminino" ? "feminino" : "masculino"}
           semana={datasDaSemana()}
           objetivo={{ valor: anamnese.objetivo, nome: OBJETIVOS.find((o) => o.valor === anamnese.objetivo)?.nome ?? "seu objetivo" }}
           meta={{

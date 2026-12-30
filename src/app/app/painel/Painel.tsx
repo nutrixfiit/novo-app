@@ -52,8 +52,6 @@ export interface MetaPainel {
 
 export interface PropsPainel {
   nome?: string;
-  /** Do questionário: define o avatar do topo. */
-  sexo: "masculino" | "feminino";
   /** Datas (AAAA-MM-DD) de segunda a domingo da semana atual. */
   semana: string[];
   objetivo: { valor: string; nome: string };
@@ -213,7 +211,6 @@ export default function Painel(p: PropsPainel) {
       <Topo
         nome={p.nome}
         objetivo={p.objetivo.nome}
-        sexo={p.sexo}
         dias={dias.map((d) => d.dia)}
         semana={p.semana}
         hoje={p.hoje}

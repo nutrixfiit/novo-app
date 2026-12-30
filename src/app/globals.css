@@ -647,7 +647,7 @@ select.nx-campo option {
 }
 
 /* ================================================================== */
-/* Painel: preto com luz verde, avatar ao fundo e cartões de vidro     */
+/* Painel: preto com luz verde e cartões de vidro                     */
 /* O ciano e o violeta do resto do site viram branco e verdes aqui.    */
 /* ================================================================== */
 .nx-tema-verde {
@@ -704,43 +704,9 @@ select.nx-campo option {
   from { opacity: 0.65; transform: translate3d(0, 0, 0); }
   to { opacity: 1; transform: translate3d(-1.2rem, 0.8rem, 0); }
 }
-.nx-avatar {
-  position: absolute;
-  top: 3.5rem;
-  left: 50%;
-  height: 40rem;
-  width: auto;
-  max-width: none;
-  opacity: 0.8;
-  transform: translateX(-50%);
-  -webkit-mask-image: radial-gradient(ellipse 49% 56% at 50% 44%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 49% 56% at 50% 44%, #000 45%, transparent 100%);
-  animation: nx-avatar 12s ease-in-out infinite alternate;
-}
-@keyframes nx-avatar {
-  from { scale: 1; }
-  to { scale: 1.035; }
-}
-.nx-cena-sombra {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(2, 5, 4, 0.55) 0%, rgba(2, 5, 4, 0.12) 22%, rgba(2, 5, 4, 0.3) 100%);
-}
 @media (min-width: 1024px) {
   .nx-cena { height: 100%; }
-  .nx-feixe { left: 41%; top: -31rem; }
-  .nx-avatar {
-    top: 0;
-    left: auto;
-    right: max(-2rem, calc(50% - 40rem));
-    height: 100%;
-    opacity: 1;
-    transform: none;
-  }
-  .nx-cena-sombra {
-    background:
-      linear-gradient(90deg, rgba(2, 5, 4, 0.75) 0%, rgba(2, 5, 4, 0.35) 45%, transparent 65%);
-  }
+  .nx-feixe { left: 46%; top: -58rem; }
 }
 
 /* Vidro do painel: cartão fosco e lente com borda clara */
@@ -762,6 +728,6 @@ select.nx-campo option {
 .nx-anel-ponta { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-feixe, .nx-avatar { animation: none; }
+  .nx-feixe { animation: none; }
   .nx-anel-arco, .nx-anel-ponta { transition: none; }
 }

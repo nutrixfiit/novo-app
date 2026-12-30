@@ -24,7 +24,6 @@ export interface ProximaRefeicao {
 export interface PropsTopo {
   nome?: string;
   objetivo: string;
-  sexo: "masculino" | "feminino";
   dias: number[];
   /** Datas (AAAA-MM-DD) de segunda a domingo da semana atual. */
   semana: string[];
@@ -38,21 +37,19 @@ export interface PropsTopo {
   onFeita: (indice: number) => void;
 }
 
-/** Primeira tela do painel: avatar ao fundo, dias, anel de calorias, macros e próxima refeição. */
+/** Primeira tela do painel: dias, anel de calorias, macros e próxima refeição. */
 export default function Topo(p: PropsTopo) {
   const restam = p.planejado.kcal - p.consumido.kcal;
   const ehHoje = p.diaSel === p.hoje;
   return (
     <section className="relative isolate overflow-hidden">
       <div className="nx-cena" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/avatar/${p.sexo}.webp`} alt="" className="nx-avatar" fetchPriority="high" />
-        <div className="nx-cena-sombra" />
         <div className="nx-feixe" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-24 lg:pb-16 lg:pt-28">
-        <div className="lg:max-w-[33rem]">
+        <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
           <div className="flex items-center justify-between gap-4">
             <div>
               <h1 className="font-[family-name:var(--font-inter)] text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -92,6 +89,8 @@ export default function Topo(p: PropsTopo) {
             <Lado valor={Math.max(0, restam)} rotulo="Restam" />
           </div>
 
+          </div>
+          <div>
           {/* Macros */}
           <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-4">
             <Macro icone={Wheat} nome="Carboidratos" valor={p.consumido.carboidratoG} meta={p.planejado.carboidratoG} />
@@ -111,7 +110,7 @@ export default function Topo(p: PropsTopo) {
             {p.proxima ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/avatar/prato.webp" alt="" width={96} height={96} className="h-20 w-20 flex-none rounded-full object-cover brightness-75 sm:h-24 sm:w-24" />
+                <img src="/prato.webp" alt="" width={96} height={96} className="h-20 w-20 flex-none rounded-full object-cover brightness-75 sm:h-24 sm:w-24" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-zinc-300">
                     {[p.proxima.horario && `≈ ${p.proxima.horario}`, p.proxima.livre ? "fora da conta" : `${fmt(p.proxima.totais.kcal)} kcal`].filter(Boolean).join(" · ")}
@@ -141,6 +140,7 @@ export default function Topo(p: PropsTopo) {
                 <Check className="h-5 w-5 flex-none text-nx-verde" aria-hidden /> Todas as refeições do dia foram marcadas como feitas.
               </p>
             )}
+          </div>
           </div>
         </div>
       </div>
