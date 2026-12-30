@@ -35,16 +35,16 @@ void main(){
   float ponta = pow(clamp(ao*.5+.5, 0., 1.), 42.);
   float px = 1.6/res.y;
   float fio = smoothstep(px*2.2, 0., abs(d)) * ilum;
-  float halo = exp(-abs(d)*46.)*.55*ilum + exp(-abs(d)*13.)*.3*ponta;
+  float halo = exp(-abs(d)*40.)*.8*ilum + exp(-abs(d)*10.)*.42*ponta;
   float fumaca = fbm(q*2.6 + vec2(t*.03, -t*.02));
   float dentro = d < 0. ? exp(d*3.4) * (.35 + .75*fumaca) * ilum : 0.;
-  float fora = d > 0. ? exp(-d*7.) * .16 * ilum : 0.;
+  float fora = d > 0. ? exp(-d*6.) * .2 * ilum : 0.;
   vec3 fundo = vec3(.008,.016,.012);
-  vec3 musgo = vec3(.07,.36,.21), verde = vec3(.17,.84,.48), claro = vec3(.86,1.,.93);
-  vec3 cor = fundo + (musgo*dentro*1.05 + musgo*fora + mix(verde, claro, ponta)*halo + claro*fio*(.55+ponta)) * pose.w;
+  vec3 musgo = vec3(.0,.62,.27), verde = vec3(.0,.96,.43), claro = vec3(.62,1.,.80);
+  vec3 cor = fundo + (musgo*dentro*1.05 + musgo*fora + mix(verde, claro, ponta*.35)*halo + claro*fio*(.55+ponta)) * pose.w;
   // segundo arco, só um reflexo distante
   float d2 = length(p - vec2(-c.x*1.1 , -c.y*.8 - .2)) - r*1.18;
-  cor += verde * (exp(-abs(d2)*70.)*.07 + (d2<0.? exp(d2*4.)*.035 : 0.)) * pose.w;
+  cor += verde * (exp(-abs(d2)*70.)*.12 + (d2<0.? exp(d2*4.)*.035 : 0.)) * pose.w;
   cor += (h(gl_FragCoord.xy + fract(t)) - .5) * .014;
   gl_FragColor = vec4(cor, 1.);
 }`;
