@@ -68,7 +68,7 @@ export default function TrocarAlimento({
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={`Trocar ${infoAtual?.nome}`}>
       <button className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onFechar} aria-label="Fechar" />
       <div className="nx-entra nx-vidro-forte relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] sm:rounded-[2rem]">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[30rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.3),rgba(43,214,123,0.12),transparent)] blur-2xl" />
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[30rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,245,110,0.25),rgba(0,245,110,0.08),transparent)] blur-2xl" />
 
         {/* Cabeçalho */}
         <div className="relative flex items-start justify-between gap-4 p-6 pb-4">
@@ -108,7 +108,7 @@ export default function TrocarAlimento({
                 <button
                   onClick={() => setNovoId(c.alimento.id)}
                   className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition ${
-                    sel ? "border-nx-verde/50 bg-nx-verde/[0.07] shadow-[0_0_30px_-12px_rgba(43,214,123,0.8)]" : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                    sel ? "border-nx-verde/50 bg-nx-verde/[0.07] shadow-[0_0_30px_-12px_rgba(0,245,110,0.8)]" : "border-white/10 bg-white/[0.02] hover:border-white/20"
                   }`}
                 >
                   <span

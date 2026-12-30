@@ -34,7 +34,7 @@ import { ABREV_DIAS, DICAS_GERAIS, DICAS_OBJETIVO, NOMES_DIAS, fmt, kcalItem, li
 import TrocarAlimento, { type AlvoTroca } from "./TrocarAlimento";
 import ModoPreparo from "./ModoPreparo";
 import Marmita from "./Marmita";
-import Palavras from "@/components/cinema/Palavras";
+import Topo from "./Topo";
 
 export interface MetaPainel {
   kcal: number;
@@ -52,6 +52,8 @@ export interface MetaPainel {
 
 export interface PropsPainel {
   nome?: string;
+  /** Datas (AAAA-MM-DD) de segunda a domingo da semana atual. */
+  semana: string[];
   objetivo: { valor: string; nome: string };
   meta: MetaPainel;
   dados: { pesoKg: number; alturaCm: number; idade: number; atividade: string; pesoDesejadoKg?: number | null };
@@ -70,9 +72,9 @@ export interface PropsPainel {
 }
 
 const COR = {
-  proteina: { barra: "bg-nx-verde", texto: "text-nx-verde", traco: "#2bd67b" },
-  carbo: { barra: "bg-nx-ciano", texto: "text-nx-ciano", traco: "#38bdf8" },
-  gordura: { barra: "bg-nx-violeta", texto: "text-nx-violeta", traco: "#8b7cf6" },
+  proteina: { barra: "bg-nx-verde", texto: "text-nx-verde" },
+  carbo: { barra: "bg-nx-ciano", texto: "text-nx-ciano" },
+  gordura: { barra: "bg-nx-violeta", texto: "text-nx-violeta" },
 };
 
 function iconeRefeicao(nome: string) {
@@ -114,6 +116,55 @@ export default function Painel(p: PropsPainel) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dia, escolhas]);
 
+  // Refeições marcadas como feitas: ficam no aparelho, por data (como os copos de água)
+  const chaveFeitas = `nutrix-feitas-${p.semana[dia.dia - 1]}`;
+  const [feitas, setFeitas] = useState<Record<string, number[]>>({});
+  useEffect(() => {
+    const lidas: Record<string, number[]> = {};
+    for (const data of p.semana) {
+      const chave = `nutrix-feitas-${data}`;
+      try {
+        const v: unknown = JSON.parse(localStorage.getItem(chave) ?? "[]");
+        if (Array.isArray(v)) lidas[chave] = v.filter((n): n is number => Number.isInteger(n));
+      } catch {
+        // valor inválido ou armazenamento bloqueado: começa sem marcações
+      }
+    }
+    setFeitas(lidas);
+  }, [p.semana]);
+  const feitasDia = feitas[chaveFeitas] ?? [];
+  const podeMarcar = dia.dia <= p.hoje;
+
+  function alternarFeita(ri: number) {
+    const nova = feitasDia.includes(ri) ? feitasDia.filter((x) => x !== ri) : [...feitasDia, ri];
+    setFeitas((f) => ({ ...f, [chaveFeitas]: nova }));
+    try {
+      localStorage.setItem(chaveFeitas, JSON.stringify(nova));
+    } catch {
+      // sem armazenamento, a marcação vale só até fechar a página
+    }
+  }
+
+  const totaisDe = (ri: number) => totalItens(dia.refeicoes[ri]?.opcoes[escolha(dia.dia, ri)]?.itens ?? []);
+  const consumido = { kcal: 0, proteinaG: 0, carboidratoG: 0, gorduraG: 0 };
+  dia.refeicoes.forEach((r, ri) => {
+    if (r.livre || !feitasDia.includes(ri)) return;
+    const t = totaisDe(ri);
+    for (const k of ["kcal", "proteinaG", "carboidratoG", "gorduraG"] as const) consumido[k] += t[k];
+  });
+  const indiceProxima = dia.refeicoes.findIndex((_, ri) => !feitasDia.includes(ri));
+  const refProxima = dia.refeicoes[indiceProxima];
+  const proxima = refProxima
+    ? {
+        indice: indiceProxima,
+        nome: refProxima.nome,
+        horario: p.horarios[indiceProxima],
+        livre: !!refProxima.livre,
+        alimentos: (refProxima.opcoes[escolha(dia.dia, indiceProxima)]?.itens ?? []).map((it) => infoItem(it.alimentoId)?.nome ?? it.alimentoId),
+        totais: totaisDe(indiceProxima),
+      }
+    : null;
+
   const compras = useMemo(() => listaDeCompras(dias, escolha), [dias, escolhas]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function confirmarTroca(pedido: PedidoTroca) {
@@ -153,103 +204,43 @@ export default function Painel(p: PropsPainel) {
   const kcalC = m.carboidratoG * 4;
   const kcalG = m.gorduraG * 9;
   const kcalMacros = kcalP + kcalC + kcalG || 1;
-  const copos = Math.ceil(m.aguaMl / 250);
   const ajusteKcal = Math.round(m.kcal - m.get);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="nx-piso opacity-60" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pb-12 pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:pb-16 lg:pt-36">
-          <div>
-            <span className="nx-selo nx-entra">
-              <span className="nx-ponto" aria-hidden /> Seu plano está pronto
-            </span>
-            <h1 className="mt-6 font-[family-name:var(--font-inter)] text-[2.6rem] font-bold leading-[1.03] tracking-[-0.035em] sm:text-6xl lg:text-7xl" style={{ perspective: "800px" }}>
-              <Palavras className="nx-texto-prata" texto={p.nome ? `Olá, ${p.nome}.` : "Olá!"} />
-              <Palavras className="nx-texto-luz" texto="Sua semana já está no prato." inicio={2} />
-            </h1>
-            <p className="nx-entra mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg" style={{ "--atraso": "600ms" } as React.CSSProperties}>
-              Cardápio de segunda a domingo para <strong className="font-semibold text-white">{p.objetivo.nome.toLowerCase()}</strong>, com 2
-              opções equivalentes em cada refeição. Faltou algum alimento em casa? Troque por outro e a NutriX recalcula as quantidades na hora.
-            </p>
-            <ul className="nx-entra mt-6 flex flex-wrap gap-2 text-xs text-zinc-300" style={{ "--atraso": "750ms" } as React.CSSProperties}>
-              {[
+      <Topo
+        nome={p.nome}
+        objetivo={p.objetivo.nome}
+        dias={dias.map((d) => d.dia)}
+        semana={p.semana}
+        hoje={p.hoje}
+        diaSel={dia.dia}
+        onDia={setDiaSel}
+        planejado={totalDia}
+        consumido={consumido}
+        proxima={proxima}
+        podeMarcar={podeMarcar}
+        onFeita={alternarFeita}
+      />
+
+      <section className="relative">
+        {/* Números do cálculo */}
+        <div className="relative mx-auto max-w-6xl px-5 pb-14">
+          <ul className="mb-5 flex flex-wrap gap-2 text-xs text-zinc-300">
+            {(
+              [
                 [CalendarDays, `Montado em ${p.montadoEm}`],
                 [BadgeCheck, "Conferido pela tabela TACO"],
                 [Check, "Revisão pela equipe de nutricionistas"],
-              ].map(([Icone, t]) => {
-                const I = Icone as typeof Check;
-                return (
-                  <li key={t as string} className="nx-vidro inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
-                    <I className="h-3.5 w-3.5 text-nx-verde" aria-hidden /> {t as string}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Meta diária */}
-          <div className="nx-entra relative" style={{ "--atraso": "400ms" } as React.CSSProperties}>
-            <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.22),rgba(43,214,123,0.1),transparent)] blur-2xl" />
-            <div data-tilt="6" className="nx-borda nx-vidro-forte relative rounded-[2rem] p-6">
-              <div className="flex items-center justify-between">
-                <p className="text-[11px] uppercase tracking-widest text-zinc-500">Sua meta diária</p>
-                <span className="rounded-full bg-nx-verde/15 px-3 py-1 text-[11px] font-medium text-nx-verde">Calculada para você</span>
-              </div>
-              <div className="mt-5 flex items-center gap-4 sm:gap-6">
-                <Rosca
-                  partes={[
-                    { v: kcalP / kcalMacros, cor: COR.proteina.traco },
-                    { v: kcalC / kcalMacros, cor: COR.carbo.traco },
-                    { v: kcalG / kcalMacros, cor: COR.gordura.traco },
-                  ]}
-                >
-                  <span className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{fmt(m.kcal)}</span>
-                  <span className="text-xs text-zinc-400">kcal por dia</span>
-                </Rosca>
-                <ul className="flex-1 space-y-3 text-sm">
-                  {[
-                    ["Proteínas", m.proteinaG, kcalP, COR.proteina],
-                    ["Carboidratos", m.carboidratoG, kcalC, COR.carbo],
-                    ["Gorduras", m.gorduraG, kcalG, COR.gordura],
-                  ].map(([nome, g, kc, cor]) => (
-                    <li key={nome as string}>
-                      <div className="flex items-baseline justify-between">
-                        <span className="flex items-center gap-2 text-zinc-300">
-                          <span className={`h-2 w-2 rounded-full ${(cor as typeof COR.proteina).barra}`} />
-                          {nome as string}
-                        </span>
-                        <span className="whitespace-nowrap font-semibold text-white">{fmt(g as number)} g</span>
-                      </div>
-                      <p className="pl-4 text-[11px] text-zinc-500">{Math.round(((kc as number) / kcalMacros) * 100)}% das calorias</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-white/5 p-4">
-                  <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-zinc-500">
-                    <Droplets className="h-3.5 w-3.5 text-sky-300" aria-hidden /> Água
-                  </p>
-                  <p className="mt-1 text-xl font-semibold text-white">{fmt(m.aguaMl / 1000, 1)} L</p>
-                  <p className="text-[11px] text-zinc-500">≈ {copos} copos de 250 ml</p>
-                </div>
-                <div className="rounded-2xl bg-white/5 p-4">
-                  <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-zinc-500">
-                    <Leaf className="h-3.5 w-3.5 text-nx-ciano" aria-hidden /> Fibras
-                  </p>
-                  <p className="mt-1 text-xl font-semibold text-white">{fmt(m.fibraG)} g</p>
-                  <p className="text-[11px] text-zinc-500">para saciedade e intestino</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Números do cálculo */}
-        <div className="relative mx-auto max-w-6xl px-5 pb-14">
+                [Droplets, `Água: ${fmt(m.aguaMl / 1000, 1)} L por dia`],
+                [Leaf, `Fibras: ${fmt(m.fibraG)} g por dia`],
+              ] as [typeof Check, string][]
+            ).map(([I, t]) => (
+              <li key={t} className="nx-vidro inline-flex items-center gap-1.5 rounded-full px-3 py-1.5">
+                <I className="h-3.5 w-3.5 text-nx-verde" aria-hidden /> {t}
+              </li>
+            ))}
+          </ul>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
             <Numero icone={Flame} rotulo="Gasto em repouso" valor={`${fmt(m.tmb)} kcal`} nota={m.formula === "katch_mcardle" ? "Katch-McArdle" : "Mifflin-St Jeor"} />
             <Numero icone={Target} rotulo="Gasto total do dia" valor={`${fmt(m.get)} kcal`} nota={`com atividade ${p.dados.atividade.toLowerCase()}`} />
@@ -296,12 +287,12 @@ export default function Painel(p: PropsPainel) {
                     key={d.dia}
                     onClick={() => setDiaSel(d.dia)}
                     className={`relative w-[4.6rem] rounded-2xl border px-2 py-3 text-center transition sm:w-auto ${
-                      ativo ? "border-white/30 bg-white/[0.09] text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
+                      ativo ? "border-white/30 bg-white/[0.09] text-white shadow-[0_0_30px_-8px_rgba(0,245,110,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
                     }`}
                   >
                     <span className="block text-sm font-semibold">{ABREV_DIAS[d.dia - 1]}</span>
                     <span className={`mt-0.5 block text-[11px] ${ativo ? "text-zinc-100" : "text-zinc-500"}`}>{fmt(kc)} kcal</span>
-                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-white px-2 text-[10px] font-semibold text-zinc-950 shadow-[0_0_12px_rgba(56,189,248,0.8)]">hoje</span>}
+                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2"><span className="nx-destaque block rounded-full px-2 text-[10px] font-semibold">hoje</span></span>}
                     {livre && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-300" title="Tem refeição livre" />}
                   </button>
                 );
@@ -315,10 +306,12 @@ export default function Painel(p: PropsPainel) {
               {dia.refeicoes.map((r, ri) => (
                 <li key={`${dia.dia}-${ri}`}>
                   {r.livre ? (
-                    <RefeicaoLivre nome={r.nome} horario={p.horarios[ri]} />
+                    <RefeicaoLivre feita={feitasDia.includes(ri)} onFeita={podeMarcar ? () => alternarFeita(ri) : undefined} nome={r.nome} horario={p.horarios[ri]} />
                   ) : (
                     <CartaoRefeicao
                       nome={r.nome}
+                      feita={feitasDia.includes(ri)}
+                      onFeita={podeMarcar ? () => alternarFeita(ri) : undefined}
                       horario={p.horarios[ri]}
                       opcoes={r.opcoes}
                       sel={escolha(dia.dia, ri)}
@@ -546,28 +539,6 @@ export default function Painel(p: PropsPainel) {
 
 /* ------------------------------------------------------------------ */
 
-function Rosca({ partes, children }: { partes: { v: number; cor: string }[]; children: ReactNode }) {
-  const r = 52;
-  const c = 2 * Math.PI * r;
-  let acum = 0;
-  return (
-    <div className="relative h-28 w-28 flex-none sm:h-36 sm:w-36">
-      <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
-        <circle cx="64" cy="64" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="12" />
-        {partes.map((pt, i) => {
-          const len = Math.max(0, pt.v * c - 3);
-          const el = (
-            <circle key={i} cx="64" cy="64" r={r} fill="none" stroke={pt.cor} strokeWidth="12" strokeDasharray={`${len} ${c - len}`} strokeDashoffset={-acum} strokeLinecap="butt" />
-          );
-          acum += pt.v * c;
-          return el;
-        })}
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>
-    </div>
-  );
-}
-
 function Numero({ icone: I, rotulo, valor, nota }: { icone: typeof Flame; rotulo: string; valor: string; nota: string }) {
   return (
     <div className="bg-nx-tinta/70 p-5">
@@ -603,7 +574,21 @@ function BarraMacro({ nome, valor, meta, cor }: { nome: string; valor: number; m
   );
 }
 
-function RefeicaoLivre({ nome, horario }: { nome: string; horario?: string }) {
+function BotaoFeita({ nome, feita, onFeita }: { nome: string; feita: boolean; onFeita?: () => void }) {
+  if (!onFeita) return null;
+  return (
+    <button
+      onClick={onFeita}
+      aria-pressed={feita}
+      aria-label={`${nome}: marcar como feita`}
+      className={`flex h-11 w-11 flex-none items-center justify-center rounded-full transition ${feita ? "bg-nx-verde text-zinc-950" : "nx-lente text-white"}`}
+    >
+      <Check className="h-5 w-5" aria-hidden />
+    </button>
+  );
+}
+
+function RefeicaoLivre({ nome, horario, feita, onFeita }: { nome: string; horario?: string; feita: boolean; onFeita?: () => void }) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-amber-300/25 bg-gradient-to-br from-amber-300/10 via-amber-300/[0.03] to-transparent p-6">
       <div className="flex items-center gap-3">
@@ -614,6 +599,9 @@ function RefeicaoLivre({ nome, horario }: { nome: string; horario?: string }) {
           <p className="text-[11px] uppercase tracking-widest text-amber-200/70">{horario ? `≈ ${horario} · ` : ""}Refeição livre</p>
           <p className="text-lg font-semibold text-white">{nome}</p>
         </div>
+        <span className="ml-auto">
+          <BotaoFeita nome={nome} feita={feita} onFeita={onFeita} />
+        </span>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-zinc-300">
         Hoje esta refeição é sua: coma o que tiver vontade, com tranquilidade e sem exagero. As outras refeições do dia seguem o plano normalmente.
@@ -624,6 +612,8 @@ function RefeicaoLivre({ nome, horario }: { nome: string; horario?: string }) {
 
 function CartaoRefeicao({
   nome,
+  feita,
+  onFeita,
   horario,
   opcoes,
   sel,
@@ -634,6 +624,9 @@ function CartaoRefeicao({
   ocupado,
 }: {
   nome: string;
+  feita: boolean;
+  /** Ausente nos dias que ainda não chegaram. */
+  onFeita?: () => void;
   horario?: string;
   opcoes: DiaSalvo["refeicoes"][number]["opcoes"];
   sel: number;
@@ -671,6 +664,7 @@ function CartaoRefeicao({
             </span>
             <span className="block text-[11px] text-zinc-500">{Math.round((t.kcal / metaKcal) * 100)}% do dia</span>
           </span>
+          <BotaoFeita nome={nome} feita={feita} onFeita={onFeita} />
         </div>
       </header>
 
