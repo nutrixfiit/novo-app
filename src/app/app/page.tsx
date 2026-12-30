@@ -25,6 +25,13 @@ function diaDeHoje(): number {
   return d === 0 ? 7 : d;
 }
 
+/** Datas (AAAA-MM-DD) de segunda a domingo da semana atual, no horário de São Paulo. */
+function datasDaSemana(): string[] {
+  const hoje = Date.parse(new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }));
+  const segunda = hoje - (diaDeHoje() - 1) * 86_400_000;
+  return Array.from({ length: 7 }, (_, i) => new Date(segunda + i * 86_400_000).toISOString().slice(0, 10));
+}
+
 function Aviso({ tipo, children }: { tipo: "ok" | "atencao"; children: React.ReactNode }) {
   return (
     <p
@@ -55,7 +62,7 @@ export default async function AreaDoUsuario({
     supabase.rpc("assinatura_ativa"),
     supabase
       .from("anamneses")
-      .select("created_at, idade, peso_kg, altura_cm, objetivo, nivel_atividade, rotina, suplementos, whey_usa_e_gosta, refeicao_livre, refeicao_livre_dia")
+      .select("created_at, sexo, idade, peso_kg, altura_cm, objetivo, nivel_atividade, rotina, suplementos, whey_usa_e_gosta, refeicao_livre, refeicao_livre_dia")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(1)
@@ -129,7 +136,7 @@ export default async function AreaDoUsuario({
   );
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-nx-tinta text-white">
+    <div className="nx-tema-verde relative min-h-screen overflow-x-clip bg-nx-tinta text-white">
       <Fundo />
       <Efeitos />
       <div className="relative z-10">
@@ -169,6 +176,8 @@ export default async function AreaDoUsuario({
       {conteudo && meta && anamnese ? (
         <Painel
           nome={primeiroNome}
+          sexo={anamnese.sexo === "feminino" ? "feminino" : "masculino"}
+          semana={datasDaSemana()}
           objetivo={{ valor: anamnese.objetivo, nome: OBJETIVOS.find((o) => o.valor === anamnese.objetivo)?.nome ?? "seu objetivo" }}
           meta={{
             kcal: meta.kcal,
