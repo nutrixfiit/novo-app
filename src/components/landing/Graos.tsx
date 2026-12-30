@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { corDestaque } from "./destaque";
 
 /**
  * Milhares de grãos que se juntam para formar os números da dieta.
@@ -15,8 +16,8 @@ const NUMEROS = [
 
 const V = `attribute vec3 a; uniform vec2 res; uniform float px; varying float b;
 void main(){ gl_Position = vec4(a.xy/res*2.-1., 0., 1.); gl_Position.y *= -1.; gl_PointSize = px*(.7+a.z*1.1); b = a.z; }`;
-const F = `precision mediump float; varying float b;
-void main(){ float d = length(gl_PointCoord-.5); float o = smoothstep(.5,.1,d); vec3 c = mix(vec3(.0,.96,.43), vec3(.72,1.,.86), b*b); gl_FragColor = vec4(c*o*(.62+.38*b), o*(.62+.38*b)); }`;
+const F = `precision mediump float; varying float b; uniform vec3 destaque;
+void main(){ float d = length(gl_PointCoord-.5); float o = smoothstep(.5,.1,d); vec3 c = mix(vec3(.0,.96,.43), vec3(.72,1.,.86), b*b); if (fract(b*37.) > .84) c = destaque*1.15; gl_FragColor = vec4(c*o*(.62+.38*b), o*(.62+.38*b)); }`;
 
 export default function Graos() {
   const secao = useRef<HTMLElement>(null);
@@ -67,6 +68,7 @@ export default function Graos() {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     const uRes = gl.getUniformLocation(prog, "res"), uPx = gl.getUniformLocation(prog, "px");
+    gl.uniform3fv(gl.getUniformLocation(prog, "destaque"), corDestaque(cv));
 
     const formar = (texto: string) => {
       const c = document.createElement("canvas");

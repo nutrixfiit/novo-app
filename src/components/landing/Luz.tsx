@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { corDestaque } from "./destaque";
 
 /**
  * Fundo vivo da página de vendas: um grande arco de luz verde desenhado em WebGL.
@@ -13,7 +14,7 @@ const VERTICE = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }
 
 const FRAGMENTO = `
 precision highp float;
-uniform vec2 res; uniform float t; uniform vec4 pose; uniform vec2 mouse;
+uniform vec2 res; uniform float t; uniform vec4 pose; uniform vec2 mouse; uniform vec3 destaque;
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -42,6 +43,10 @@ void main(){
   vec3 fundo = vec3(.008,.016,.012);
   vec3 musgo = vec3(.0,.62,.27), verde = vec3(.0,.96,.43), claro = vec3(.62,1.,.80);
   vec3 cor = fundo + (musgo*dentro*1.05 + musgo*fora + mix(verde, claro, ponta*.35)*halo + claro*fio*(.55+ponta)) * pose.w;
+  // a ponta do arco esfria do verde para a cor de destaque, como metal quente
+  float cauda = smoothstep(.12, .62, sin(ang - foco)) * pow(clamp(ao*.5+.5, 0., 1.), 3.5);
+  cor *= 1. - .8*min(1., cauda*2.2)*exp(-abs(d)*9.); // tira o verde de baixo, senão a soma vira amarelo
+  cor += (destaque*(exp(-abs(d)*42.)*.75 + exp(-abs(d)*11.)*.2) + mix(destaque, vec3(1.,.9,.78), .6)*smoothstep(px*2., 0., abs(d))*.8) * cauda * pose.w;
   // segundo arco, só um reflexo distante
   float d2 = length(p - vec2(-c.x*1.1 , -c.y*.8 - .2)) - r*1.18;
   cor += verde * (exp(-abs(d2)*70.)*.12 + (d2<0.? exp(d2*4.)*.035 : 0.)) * pose.w;
@@ -78,6 +83,7 @@ export default function Luz() {
     gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
     const u = (nome: string) => gl.getUniformLocation(prog, nome);
     const uRes = u("res"), uT = u("t"), uPose = u("pose"), uMouse = u("mouse");
+    gl.uniform3fv(u("destaque"), corDestaque(cv));
 
     const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let pontos: Ponto[] = [];
