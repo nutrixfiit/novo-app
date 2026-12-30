@@ -76,7 +76,7 @@ export default function Topo(p: PropsTopo) {
                 >
                   <span className="text-[13px]">{ABREV_DIAS[d - 1]}</span>
                   <span className={`text-lg leading-none ${ativo ? "font-semibold" : ""}`}>{Number(p.semana[d - 1]?.slice(8))}</span>
-                  {d === p.hoje && <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-white" />}
+                  {d === p.hoje && <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[var(--nx-destaque)]" />}
                 </button>
               );
             })}
@@ -98,7 +98,7 @@ export default function Topo(p: PropsTopo) {
             <Macro icone={Dumbbell} nome="Proteínas" valor={p.consumido.proteinaG} meta={p.planejado.proteinaG} />
           </div>
 
-          <a href="#cardapio" className="nx-lente mt-4 flex h-14 items-center justify-center gap-2 rounded-full text-base text-white">
+          <a href="#cardapio" className="nx-destaque mt-4 flex h-14 items-center justify-center gap-2 rounded-full text-base font-semibold">
             Ver cardápio {ehHoje ? "de hoje" : `de ${NOMES_DIAS[p.diaSel - 1]!.toLowerCase()}`} <ArrowDown className="h-4 w-4" aria-hidden />
           </a>
 
@@ -129,7 +129,7 @@ export default function Topo(p: PropsTopo) {
                   <button
                     onClick={() => p.onFeita(p.proxima!.indice)}
                     aria-label={`Marcar ${p.proxima.nome} como feita`}
-                    className="nx-lente flex h-12 w-12 flex-none items-center justify-center rounded-full text-white hover:bg-nx-verde/30"
+                    className="nx-destaque flex h-12 w-12 flex-none items-center justify-center rounded-full"
                   >
                     <Check className="h-5 w-5" aria-hidden />
                   </button>
@@ -170,7 +170,7 @@ function Anel({ valor, meta }: { valor: number; meta: number }) {
           cy="112"
           r={r}
           fill="none"
-          stroke="#fff"
+          stroke="#00f56e"
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -179,12 +179,12 @@ function Anel({ valor, meta }: { valor: number; meta: number }) {
           style={{ opacity: f > 0 ? 1 : 0 } as CSSProperties}
         />
         <g className="nx-anel-ponta" style={{ transform: `rotate(${f * 360}deg)`, transformOrigin: "112px 112px" }}>
-          <circle cx={112 + r} cy="112" r="5.5" fill="#fff" />
+          <circle cx={112 + r} cy="112" r="5.5" fill="#00f56e" />
           <circle cx={112 + r} cy="112" r="2.4" fill="#06110b" />
         </g>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden>
-        <Flame className="h-6 w-6 text-zinc-200" />
+        <Flame className="h-6 w-6 text-[var(--nx-destaque)]" />
         <span className="mt-1 text-4xl font-semibold tracking-tight text-white">{fmt(valor)}</span>
         <span className="mt-0.5 text-sm text-zinc-200">kcal consumidas</span>
       </div>
@@ -195,10 +195,10 @@ function Anel({ valor, meta }: { valor: number; meta: number }) {
 function Macro({ icone: I, nome, valor, meta }: { icone: typeof Flame; nome: string; valor: number; meta: number }) {
   return (
     <div className="nx-cartao flex flex-col items-center rounded-3xl px-2.5 py-5 text-center sm:px-5 sm:py-6">
-      <I className="h-6 w-6 text-zinc-300" aria-hidden />
+      <I className="h-6 w-6 text-nx-verde" aria-hidden />
       <p className="mt-3 text-[13px] text-white sm:text-base">{nome}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-        <div className="h-full rounded-full bg-white transition-[width] duration-700" style={{ width: `${Math.min(100, (valor / Math.max(meta, 1)) * 100)}%` }} />
+        <div className="nx-barra-viva h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.min(100, (valor / Math.max(meta, 1)) * 100)}%` }} />
       </div>
       <p className="mt-3 whitespace-nowrap text-[13px] text-zinc-100 sm:text-[15px]">
         {fmt(valor)} / {fmt(meta)} g

@@ -651,27 +651,33 @@ select.nx-campo option {
 /* O ciano e o violeta do resto do site viram branco e verdes aqui.    */
 /* ================================================================== */
 .nx-tema-verde {
+  --color-nx-verde: #00f56e;
+  /* Cor de destaque (botões e avisos), em metal polido: para testar outra, troque só estas três linhas */
+  --nx-destaque: #ff6b1a;
+  --nx-destaque-luz: #ffc08a;
+  --nx-destaque-sombra: #c23a00;
   --color-nx-tinta: #030705;
   --color-nx-noite: #07100b;
   --color-nx-ciano: #dff3e6;
-  --color-nx-violeta: #4aa77c;
-  --color-sky-200: #d6f5e2;
-  --color-sky-300: #a9e6c3;
-  --color-sky-400: #5fcf94;
+  --color-nx-violeta: #00b352;
+  --color-sky-200: #c9ffdf;
+  --color-sky-300: #6bffab;
+  --color-sky-400: #00f56e;
   --color-sky-600: #7f9c8c;
-  --color-emerald-700: #1f6b49;
+  --color-emerald-700: #007a3a;
   --color-indigo-400: #b9cfc2;
 }
 .nx-tema-verde .nx-fundo {
   background:
-    radial-gradient(90% 60% at 100% 30%, rgba(38, 110, 72, 0.28) 0%, transparent 65%),
-    radial-gradient(80% 50% at 0% 90%, rgba(24, 78, 51, 0.3) 0%, transparent 65%),
+    radial-gradient(90% 60% at 100% 30%, rgba(0, 190, 85, 0.26) 0%, transparent 65%),
+    radial-gradient(80% 50% at 0% 90%, rgba(0, 140, 63, 0.26) 0%, transparent 65%),
     #020504;
 }
 .nx-tema-verde .nx-barra { background: linear-gradient(180deg, rgba(12, 22, 16, 0.88), rgba(5, 11, 8, 0.82)); }
+.nx-tema-verde .nx-ponto { background: #00f56e; box-shadow: 0 0 12px #00f56e; }
 .nx-tema-verde .nx-aurora { display: none; }
 .nx-tema-verde .nx-spot::after {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(150, 230, 185, 0.12), transparent 60%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 245, 110, 0.14), transparent 60%);
 }
 
 .nx-cena {
@@ -693,10 +699,10 @@ select.nx-campo option {
   top: -62rem;
   border-radius: 9999px;
   box-shadow:
-    inset 2px -2px 3px rgba(226, 255, 237, 0.95),
-    inset 14px -14px 50px rgba(120, 220, 165, 0.55),
-    inset 60px -60px 220px rgba(45, 130, 85, 0.5),
-    -10px 10px 60px rgba(90, 200, 140, 0.35);
+    inset 2px -2px 3px rgba(225, 255, 238, 1),
+    inset 14px -14px 50px rgba(0, 245, 110, 0.85),
+    inset 60px -60px 220px rgba(0, 200, 90, 0.6),
+    -10px 10px 70px rgba(0, 245, 110, 0.5);
   mix-blend-mode: screen;
   animation: nx-feixe 9s ease-in-out infinite alternate;
 }
@@ -711,7 +717,7 @@ select.nx-campo option {
 
 /* Vidro do painel: cartão fosco e lente com borda clara */
 .nx-cartao {
-  background: linear-gradient(150deg, rgba(190, 230, 206, 0.15), rgba(120, 160, 138, 0.07) 60%), rgba(8, 18, 13, 0.5);
+  background: linear-gradient(150deg, rgba(120, 255, 180, 0.15), rgba(0, 200, 90, 0.07) 60%), rgba(8, 18, 13, 0.5);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
 }
@@ -720,14 +726,54 @@ select.nx-campo option {
   border: 1px solid rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -8px 18px rgba(160, 230, 190, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -8px 18px rgba(0, 245, 110, 0.14);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 .nx-lente:hover { border-color: rgba(255, 255, 255, 0.5); }
-.nx-anel-arco { transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); filter: drop-shadow(0 0 8px rgba(190, 255, 215, 0.6)); }
+.nx-tema-verde .nx-botao,
+.nx-destaque {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    176deg,
+    var(--nx-destaque-luz) 0%,
+    #ff8a3d 20%,
+    var(--nx-destaque) 47%,
+    #ee5608 52%,
+    #ff7a2b 74%,
+    var(--nx-destaque-sombra) 100%
+  );
+  color: #140700;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 244, 232, 0.95),
+    inset 0 -1px 1px rgba(255, 190, 140, 0.55),
+    0 0 0 1px rgba(255, 150, 80, 0.35),
+    0 10px 40px -8px color-mix(in srgb, var(--nx-destaque) 85%, transparent);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+/* Reflexo que corre pelo metal */
+.nx-tema-verde .nx-botao::after,
+.nx-destaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 240, 225, 0.75) 48%, rgba(255, 255, 255, 0.25) 53%, transparent 60%);
+  transform: translateX(-100%);
+  animation: nx-metal 5s ease-in-out infinite;
+}
+@keyframes nx-metal {
+  0%, 45% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+.nx-destaque:hover { filter: brightness(1.1); }
+.nx-destaque:active { transform: scale(0.98); }
+.nx-barra-viva { background: #00f56e; box-shadow: 0 0 12px rgba(0, 245, 110, 0.7); }
+.nx-anel-arco { transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); filter: drop-shadow(0 0 8px rgba(0, 245, 110, 0.85)); }
 .nx-anel-ponta { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-feixe { animation: none; }
+  .nx-feixe, .nx-tema-verde .nx-botao::after, .nx-destaque::after { animation: none; }
   .nx-anel-arco, .nx-anel-ponta { transition: none; }
 }

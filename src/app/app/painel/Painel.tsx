@@ -287,12 +287,12 @@ export default function Painel(p: PropsPainel) {
                     key={d.dia}
                     onClick={() => setDiaSel(d.dia)}
                     className={`relative w-[4.6rem] rounded-2xl border px-2 py-3 text-center transition sm:w-auto ${
-                      ativo ? "border-white/30 bg-white/[0.09] text-white shadow-[0_0_30px_-8px_rgba(150,230,185,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
+                      ativo ? "border-white/30 bg-white/[0.09] text-white shadow-[0_0_30px_-8px_rgba(0,245,110,0.6),inset_0_1px_0_rgba(255,255,255,0.15)]" : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
                     }`}
                   >
                     <span className="block text-sm font-semibold">{ABREV_DIAS[d.dia - 1]}</span>
                     <span className={`mt-0.5 block text-[11px] ${ativo ? "text-zinc-100" : "text-zinc-500"}`}>{fmt(kc)} kcal</span>
-                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-white px-2 text-[10px] font-semibold text-zinc-950 shadow-[0_0_12px_rgba(150,230,185,0.8)]">hoje</span>}
+                    {d.dia === p.hoje && <span className="absolute -top-2 left-1/2 -translate-x-1/2"><span className="nx-destaque block rounded-full px-2 text-[10px] font-semibold">hoje</span></span>}
                     {livre && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-amber-300" title="Tem refeição livre" />}
                   </button>
                 );
