@@ -24,16 +24,19 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const protegida = request.nextUrl.pathname.startsWith("/app") || request.nextUrl.pathname.startsWith("/assinar");
+  const protegida = ["/app", "/assinar", "/admin/planos"].some((p) => request.nextUrl.pathname.startsWith(p));
   if (protegida && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/entrar";
-    url.searchParams.set("depois", request.nextUrl.pathname);
+    url.search = "";
+    url.searchParams.set("depois", request.nextUrl.pathname + request.nextUrl.search);
+    // Quem chega para assinar normalmente ainda não tem conta.
+    if (request.nextUrl.pathname.startsWith("/assinar")) url.searchParams.set("modo", "cadastrar");
     return NextResponse.redirect(url);
   }
   return response;
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/assinar/:path*", "/entrar", "/auth/:path*"],
+  matcher: ["/app/:path*", "/assinar/:path*", "/entrar", "/auth/:path*", "/admin/planos"],
 };
