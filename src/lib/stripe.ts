@@ -13,5 +13,6 @@ export function stripe(): Stripe {
   return cliente;
 }
 
-export const PRECO_MENSAL_ID = process.env.STRIPE_PRICE_ID ?? "";
+/** Opcional: produto do Stripe que agrupa as assinaturas. Sem ele, o Stripe cria um produto por plano na hora. */
+export const PRODUTO_ID = process.env.STRIPE_PRODUCT_ID ?? "";
 export const URL_SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
