@@ -419,6 +419,9 @@ html[data-cena3d="nao"] .ani-experiencia .sem-3d { display: block; }
   .ani-pilares .grade { grid-template-columns: 1fr 1.3fr 1fr; }
 }
 
+/* "Ç" em cima de "Ê": este título precisa de mais entrelinha */
+.ani .ani-experiencia h2 { line-height: 1.16; }
+
 @media (max-width: 899px) {
   .ani { font-size: 1rem; }
   .ani-topo { height: 60px; }
